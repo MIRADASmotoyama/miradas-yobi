@@ -1,0 +1,41 @@
+"""授業のセリフを AivisSpeech Engine で音声にする。
+使い方: python3 tools/aivis_audio.py lessons/キー.json [--force]
+  audio/lessons/キー/ に mp3 を作る（あるファイルは作り直さない。--force で作り直す）。
+  そのあと python3 tools/pack_tool.py audio lessons/キー.json でセリフにつなぐ。"""
+import json, os, re, subprocess, sys, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(__file__))
+from pack_tool import load, lines, yomi, plain
+from kana_cmp import fold
+B = 'http://127.0.0.1:10101'
+# 声：ミラ博士＝阿井田 茂、ミオ＝まお、ソウタ＝にせ（どれも ACML 1.0）
+VOICE = {'mira': 1310138976, 'mio': 888753760, 'sota': 1937616896}
+# カリキュラムごとに変える声：新聞探究のミラ博士＝らせつん（標準）
+VOICE_BY_CUR = {'shinbun': {'mira': 893625024}}
+def voice(who, cur=None): return VOICE_BY_CUR.get(cur, {}).get(who) or VOICE.get(who, VOICE['mira'])
+def clean(s):
+    s = re.sub(r'<[^>]+>', '', s); s = re.sub(r'[「」『』]', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+def say(s):  # 読む文。漢字のまま読ませる（アクセントが自然になる）。読みがふりがなと合わないときは、ふりがなで読む
+    return clean(plain(s))
+def query(text, sid):
+    return json.load(urllib.request.urlopen(urllib.request.Request(B + '/audio_query?' + urllib.parse.urlencode({'text': text, 'speaker': sid}), method='POST')))
+def kana(q): return ''.join(m['text'] for ap in q['accent_phrases'] for m in ap['moras'])
+def tts(line, sid, out, log):
+    text = say(line); q = query(text, sid)
+    if '{' in line and not re.search(r'[0-9０-９%％]', plain(line)) and fold(kana(q)) != fold(clean(yomi(line))):
+        log.append('%s\t%s\t読みがちがうので、ふりがなで読んだ（エンジン：%s）' % (os.path.basename(out), text, kana(q)))
+        text = clean(yomi(line)); q = query(text, sid)
+    synth_to(q, sid, out)
+def synth_to(q, sid, out):
+    w = urllib.request.urlopen(urllib.request.Request(B + '/synthesis?speaker=%d' % sid, data=json.dumps(q).encode(), headers={'Content-Type': 'application/json'})).read()
+    tmp = out + '.wav'; open(tmp, 'wb').write(w)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-ac', '1', '-ar', '24000', '-b:a', '48k', out], check=True); os.remove(tmp)
+if __name__ == '__main__':
+    p = sys.argv[1]; force = '--force' in sys.argv; pack = load(p)
+    d = 'audio/lessons/%s' % pack['key']; os.makedirs(d, exist_ok=True); n = 0; log = []
+    for fn, l in lines(pack):
+        out = os.path.join(d, fn)
+        if os.path.exists(out) and not force: continue
+        tts(l[1], VOICE.get(l[0], VOICE['mira']), out, log); n += 1; print(fn, l[0], say(l[1])[:40], flush=True)
+    print('作った音声：', n, '本')
+    for x in log: print('確認：', x)

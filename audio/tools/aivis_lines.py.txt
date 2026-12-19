@@ -1,0 +1,27 @@
+"""サイトの全セリフ（alllines.json）を AivisSpeech で音声にする。cache/<hash>.mp3 に作る（あるものは作らない）。"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from aivis_audio import voice, clean, query, kana, synth_to
+from pack_tool import plain, yomi
+from kana_cmp import fold
+C = os.environ.get('CACHE', 'cache')
+def lid(who, text):  # アプリと同じ番号（FNV-1a 32bit、UTF-16）
+    h = 0x811c9dc5; s = (who + '\u0001' + text).encode('utf-16-le')
+    for i in range(0, len(s), 2):
+        h ^= s[i] | (s[i + 1] << 8); h = (h * 0x01000193) & 0xffffffff
+    return '%08x' % h
+if __name__ == '__main__':
+    d = json.load(open(sys.argv[1])); os.makedirs(C, exist_ok=True)
+    seen = {}; log = open(C + '/_log.tsv', 'a', encoding='utf-8')
+    for l in d:
+        for w, t in l['lines']: seen[lid(w, t)] = (w, t, l.get('cur'))
+    todo = [(h, w, t, c) for h, (w, t, c) in seen.items() if not os.path.exists(C + '/%s.mp3' % h)]
+    print('全部', len(seen), 'のこり', len(todo), flush=True)
+    for i, (h, w, t, c) in enumerate(todo, 1):
+        sid = voice(w, c); text = clean(plain(t)); q = query(text, sid)
+        if '{' in t and not re.search(r'[0-9０-９%％]', plain(t)) and fold(kana(q)) != fold(clean(yomi(t))):
+            log.write('%s\t%s\t%s\t%s\n' % (h, w, text, kana(q))); log.flush()
+            text = clean(yomi(t)); q = query(text, sid)
+        synth_to(q, sid, C + '/%s.mp3' % h)
+        if i % 25 == 0: print(i, '/', len(todo), flush=True)
+    print('おわり', flush=True)

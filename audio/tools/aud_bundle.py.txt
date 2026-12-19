@@ -1,0 +1,15 @@
+"""cache/<番号>.mp3 を、授業ごとに1ファイル audio/lessons/<キー>.json にまとめる。index.json の "audio" に入れるキーを出す。"""
+import json, os, sys, base64
+sys.path.insert(0, os.path.dirname(__file__))
+from aivis_lines import lid
+d = json.load(open(sys.argv[1])); os.makedirs('audio/lessons', exist_ok=True); keys = []
+for l in d:
+    hs = sorted({lid(w, t) for w, t in l['lines']}); have = [h for h in hs if os.path.exists('cache/%s.mp3' % h)]
+    if not hs or (len(have) < len(hs) and not ('--partial' in sys.argv and have)): print('まだ', l['key'], len(have), '/', len(hs)); continue
+    import subprocess
+    def enc(h):  # 32kbps モノラルに軽くする
+        return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'cache/%s.mp3' % h, '-ac', '1', '-ar', '24000', '-b:a', '32k', '-f', 'mp3', '-'], check=True, capture_output=True).stdout
+    f = {h: base64.b64encode(enc(h)).decode() for h in have}
+    json.dump({'t': 'audio/mpeg', 'f': f}, open('audio/lessons/%s.json' % l['key'], 'w'), separators=(',', ':'))
+    keys.append(l['key']); print('OK', l['key'], len(f), '%.1fMB' % (os.path.getsize('audio/lessons/%s.json' % l['key']) / 1e6))
+json.dump(keys, open('audio/keys.json', 'w'))

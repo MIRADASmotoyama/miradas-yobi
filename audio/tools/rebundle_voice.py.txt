@@ -1,0 +1,17 @@
+"""1人の声だけ作り直したとき：今の audio/lessons/<キー>.json の中の、そのキャラのセリフだけを CACHE の新しい音声に入れかえる。
+使い方: CACHE=cache_mira python3 tools/rebundle_voice.py mira_shinbun.json mira（作り直す授業のセリフだけの一覧を渡す）"""
+import json, os, sys, base64, subprocess
+sys.path.insert(0, os.path.dirname(__file__))
+from aivis_lines import lid, C
+d = json.load(open(sys.argv[1])); who = sys.argv[2]
+def enc(p): return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-ac', '1', '-ar', '24000', '-b:a', '32k', '-f', 'mp3', '-'], check=True, capture_output=True).stdout
+ok = True
+for l in d:
+    fp = 'audio/lessons/%s.json' % l['key']; b = json.load(open(fp)); n = 0
+    for w, t in l['lines']:
+        if w != who: continue
+        h = lid(w, t); src = C + '/%s.mp3' % h
+        if not os.path.exists(src): print('ない', l['key'], h); ok = False; continue
+        b['f'][h] = base64.b64encode(enc(src)).decode(); n += 1
+    json.dump(b, open(fp, 'w'), separators=(',', ':')); print(l['key'], n, '%.1fMB' % (os.path.getsize(fp) / 1e6))
+sys.exit(0 if ok else 1)

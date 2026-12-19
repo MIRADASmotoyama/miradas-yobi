@@ -1,0 +1,16 @@
+import re
+V={}
+for row,v in [('アカサタナハマヤラワガザダバパァャ','ア'),('イキシチニヒミリギジヂビピィ','イ'),('ウクスツヌフムユルグズヅブプゥュッ','ウ'),('エケセテネヘメレゲゼデベペェ','エ'),('オコソトノホモヨロヲゴゾドボポォョ','オ')]:
+    for c in row: V[c]=v
+def kat(s): return ''.join(chr(ord(c)+96) if 'ぁ'<=c<='ゖ' else c for c in s)
+def fold(s):
+    s=re.sub(r'[^ァ-ヶー]','',kat(s)); o=[]
+    for c in s:
+        pv=V.get(o[-1]) if o else None
+        if c=='ー' and pv: c=pv
+        elif c=='ウ' and pv=='オ': c='オ'
+        elif c=='イ' and pv=='エ': c='エ'
+        o.append(c)
+    s=''.join(o)
+    for a,b in [('ハ','ワ'),('ヘ','エ'),('ヲ','オ'),('ヅ','ズ'),('ヂ','ジ')]: s=s.replace(a,b)
+    return s

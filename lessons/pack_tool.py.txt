@@ -1,0 +1,136 @@
+"""スライド画像の授業（パック）の道具。
+使い方（app のフォルダで）:
+  python3 tools/pack_tool.py ruby   lessons/キー.json          … 文にふりがな 漢字{よみ} をつける（上書き。つけたあと目で確かめる）
+  python3 tools/pack_tool.py check  lessons/キー.json          … 形と画像・音声ファイルの確かめ（cur-<id>.json はカリキュラムの確かめ）
+  python3 tools/pack_tool.py script lessons/キー.json 出力.csv  … 音声づくり用の台本（ファイル名・キャラ・セリフ・読み）
+  python3 tools/pack_tool.py bundle lessons/キー.json          … img/lessons/キー/*.webp を1つのファイル img/lessons/キー.json にまとめる（公開はこのファイルだけ）
+  python3 tools/pack_tool.py audio  lessons/キー.json          … （古いやり方）audio/lessons/キー/ にある音声を、セリフにつなぐ
+"""
+import sys, json, os, re, subprocess, tempfile, csv
+K = r'一-鿿々〆ヶ'
+def load(p): return json.load(open(p, encoding='utf-8'))
+def dump(p, d): json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+def lines(pack):
+    """音声の単位（ファイル名, キャラ, セリフ, そのセリフが入っているリスト）"""
+    out = []
+    for i, s in enumerate(pack.get('slides', []), 1):
+        for j, l in enumerate(s.get('talk', []), 1): out.append(('%02d-%d.mp3' % (i, j), l))
+        for j, l in enumerate((s.get('quiz') or {}).get('talk', []), 1): out.append(('%02dq-%d.mp3' % (i, j), l))
+    for i, r in enumerate(pack.get('review', []), 1):
+        for j, l in enumerate(r.get('talk', []), 1): out.append(('r%d-%d.mp3' % (i, j), l))
+    return out
+def texts(pack):
+    """ふりがなをつける文の場所（入れ物, キー）"""
+    out = [(pack, k) for k in ('title', 'mins', 'hook', 'hookSub') if pack.get(k)]
+    def q(o):
+        for k in ('title', 'q', 'hint', 'why', 'think'):
+            if o.get(k): out.append((o, k))
+        if isinstance(o.get('scene'), dict) and o['scene'].get('t'): out.append((o['scene'], 't'))
+        for op in o.get('opts', []): out.append((op, 't'))
+        for l in o.get('talk', []): out.append((l, 1))
+    for s in pack.get('slides', []):
+        for k in ('title', 'ch'):
+            if s.get(k): out.append((s, k))
+        for l in s.get('talk', []): out.append((l, 1))
+        if s.get('quiz'): q(s['quiz'])
+    for r in pack.get('review', []):
+        if r.get('type') == 'case':
+            for k in ('title', 'who', 'scene', 'q', 'hint', 'model'):
+                if r.get(k): out.append((r, k))
+            for i in range(len(r.get('points', []))): out.append((r['points'], i))
+            for l in r.get('talk', []): out.append((l, 1))
+        else: q(r)
+    return out
+def ruby(p):
+    pack = load(p); ts = texts(pack)
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, 'a.js'), os.path.join(d, 'b.js')
+        open(a, 'w', encoding='utf-8').write('\n'.join("'" + str(o[k]).replace('\\', '\\\\').replace("'", "\\'").replace('\n', ' ') + "'" for o, k in ts))
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'autoruby.py'), a, b], check=True, stdout=subprocess.DEVNULL)
+        res = open(b, encoding='utf-8').read().split('\n')
+    assert len(res) == len(ts)
+    for (o, k), r in zip(ts, res): o[k] = r[1:-1].replace("\\'", "'").replace('\\\\', '\\')
+    dump(p, pack); print('ふりがなをつけました：', len(ts), 'か所。読みのまちがいを目で確かめてください。')
+def plain(s): return re.sub(r'\{[^}]*\}', '', s)
+def yomi(s): return re.sub(r'[%s]+\{([^}]*)\}' % K, r'\1', s)
+def check(p):
+    pack = load(p); er = []; key = pack.get('key', '')
+    if os.path.basename(p) != key + '.json': er.append('ファイル名と key がちがう')
+    if not re.fullmatch(r'[a-z0-9_-]+', key): er.append('key は半角の英小文字・数字・-・_ だけ')
+    import glob
+    mine = [load(f).get('id') for f in glob.glob('lessons/cur-*.json')]
+    if pack.get('cur') not in CURS + mine: er.append('cur は %s のどれか（新しいカリキュラムは lessons/cur-<id>.json を先に作る）' % '・'.join(CURS + mine))
+    if not (1 <= int(pack.get('no', 0)) <= 8): er.append('no は 1〜8')
+    if not pack.get('slides'): er.append('slides がない')
+    bn = set(json.load(open('img/lessons/%s.json' % key)).get('f', {})) if os.path.exists('img/lessons/%s.json' % key) else set()
+    for i, s in enumerate(pack.get('slides', []), 1):
+        if s.get('img') and s['img'] not in bn and not os.path.exists('img/lessons/%s/%s' % (key, s['img'])): er.append('スライド%d：画像がない %s' % (i, s['img']))
+        if s.get('img') and not s.get('alt'): er.append('スライド%d：alt（スライドの内容を文で）がない' % i)
+        if not s.get('talk'): er.append('スライド%d：解説（talk）がない' % i)
+        for l in s.get('talk', []):
+            if l[0] not in ('mira', 'mio', 'sota'): er.append('スライド%d：キャラは mira・mio・sota' % i)
+            if l[0] in ('mio', 'sota') and re.search(r'です(?!む)|ます|ません|ください|でした|でしょう', re.sub(r'「[^」]*」', '', plain(l[1]))): er.append('スライド%d：ミオとソウタは友だち口調（です・ますを使わない）：%s…' % (i, plain(l[1])[:20]))
+            if len(plain(l[1])) > 90: er.append('スライド%d：セリフが長い（90字まで）：%s…' % (i, plain(l[1])[:20]))
+        qz = s.get('quiz')
+        if qz and sum(1 for o in qz.get('opts', []) if o.get('ok')) != 1: er.append('スライド%d：クイズの正解（ok）は1つ' % i)
+        if qz and not (qz.get('hint') and qz.get('why')): er.append('スライド%d：クイズに hint と why がいる' % i)
+    for i, r in enumerate(pack.get('review', []), 1):
+        if r.get('type') == 'case':
+            if not (r.get('scene') and r.get('q')): er.append('ふくしゅう%d：scene と q がいる' % i)
+            if not r.get('points'): er.append('ふくしゅう%d：points（考えるポイント）がいる' % i)
+        else:
+            if sum(1 for o in r.get('opts', []) if o.get('ok')) != 1: er.append('ふくしゅう%d：正解（ok）は1つ' % i)
+            if not (r.get('hint') and r.get('why')): er.append('ふくしゅう%d：hint と why がいる' % i)
+    for f, l in lines(pack):
+        if len(l) > 2 and l[2] and not os.path.exists('audio/lessons/%s/%s' % (key, l[2])): er.append('音声がない %s' % l[2])
+    print('\n'.join(er) if er else 'OK：%s（スライド%d枚・ふくしゅう%d問・セリフ%d本）' % (key, len(pack['slides']), len(pack.get('review', [])), len(lines(pack))))
+    return not er
+def script(p, out):
+    pack = load(p); NAME = {'mira': 'ミラ博士', 'mio': 'ミオ', 'sota': 'ソウタ'}
+    with open(out, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f); w.writerow(['ファイル名', 'キャラ', 'セリフ（画面の文）', '読み（ひらがな。この通りに読む）'])
+        for fn, l in lines(pack): w.writerow([fn, NAME.get(l[0], l[0]), plain(l[1]), yomi(l[1])])
+    print('台本を書き出しました：', out, len(lines(pack)), '本')
+def audio(p):
+    pack = load(p); n = 0
+    for fn, l in lines(pack):
+        has = os.path.exists('audio/lessons/%s/%s' % (pack['key'], fn))
+        del l[2:]
+        if has: l.append(fn); n += 1
+    dump(p, pack); print('音声をつなぎました：', n, '/', len(lines(pack)), '本（ないセリフは端末の読み上げ）')
+def checkcur(p):
+    d = load(p); er = []
+    if os.path.basename(p) != 'cur-%s.json' % d.get('id', ''): er.append('ファイル名は cur-<id>.json')
+    if not re.fullmatch(r'[a-z][a-z0-9]{1,11}', str(d.get('id', ''))): er.append('id は半角の英小文字で始まる英数字（2〜12文字）')
+    if d.get('id') in CURS: er.append('id が、もとからあるカリキュラムと同じ')
+    if d.get('grade') not in ('kiso', 'shokyu', 'chukyu', 'jokyu'): er.append('grade は kiso・shokyu・chukyu・jokyu')
+    if not d.get('name'): er.append('name がない')
+    ss = d.get('sessions') or []
+    if not (1 <= len(ss) <= 8): er.append('sessions は1〜8回')
+    for i, x in enumerate(ss, 1):
+        if not x.get('t'): er.append('第%d回：t（題名）がない' % i)
+    print('\n'.join(er) if er else 'OK：カリキュラム %s（%d回）' % (d['id'], len(ss)))
+    return not er
+def bundle(p):
+    """画像を授業ごとに1ファイルにまとめる。サイトに置けるファイルは全部で512個までなので、1枚ずつ置かない"""
+    import base64
+    pack = load(p); key = pack['key']; d = 'img/lessons/%s' % key; f = {}; miss = []
+    for s in pack.get('slides', []):
+        if not s.get('img'): continue
+        fp = os.path.join(d, s['img'])
+        if os.path.exists(fp): f[s['img']] = base64.b64encode(open(fp, 'rb').read()).decode()
+        else: miss.append(s['img'])
+    if miss: print('画像がない：', ' '.join(miss)); return False
+    json.dump({'t': 'image/webp', 'f': f}, open('img/lessons/%s.json' % key, 'w'), separators=(',', ':'))
+    pack['imgPack'] = 1; dump(p, pack)
+    print('まとめました：img/lessons/%s.json（%d枚・%.1fMB）。公開は lessons/%s.json と、このファイルだけ' % (key, len(f), os.path.getsize('img/lessons/%s.json' % key) / 1e6, key))
+    return True
+CURS = ['money', 'stock', 'asset', 'career', 'kisoa', 'kisob', 'kisoc', 'kisod', 'kisoe']
+if __name__ == '__main__':
+    c = sys.argv[1] if len(sys.argv) > 1 else ''
+    if c == 'ruby': ruby(sys.argv[2])
+    elif c == 'check': sys.exit(0 if (checkcur if os.path.basename(sys.argv[2]).startswith('cur-') else check)(sys.argv[2]) else 1)
+    elif c == 'script': script(sys.argv[2], sys.argv[3])
+    elif c == 'audio': audio(sys.argv[2])
+    elif c == 'bundle': sys.exit(0 if bundle(sys.argv[2]) else 1)
+    else: print(__doc__)

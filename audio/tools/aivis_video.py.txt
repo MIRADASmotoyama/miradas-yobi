@@ -1,0 +1,35 @@
+"""授業の中の動画（VIDEO の台本）の声を AivisSpeech で作り、台本ごとに audio/video/<台本>.json にまとめる。
+videolines.json は、ブラウザで台本を流して集めた [声, 文] の一覧（test/dump4.js）。
+声の名前はアプリの vname() と同じ：CAST の声と同じなら mira/mio/sota/nar、ちがえば x:<pitch>:<rate>"""
+import json, os, re, sys, base64, subprocess
+sys.path.insert(0, os.path.dirname(__file__))
+from aivis_audio import voice, clean, query, kana, synth_to
+from aivis_lines import lid
+from pack_tool import plain, yomi
+from kana_cmp import fold
+CAST = {'mira': (1.0, 1.0, 0), 'mio': (1.45, 1.06, 1), 'sota': (1.12, 1.0, 2), 'nar': (1.0, 0.95, 0)}
+# 動画の声：ナレーション＝TANAKA、動画だけの人は声の高さで選ぶ（どれも ACML 1.0）
+VOICE_V = {'nar': 1628969216, 'x:0.9:1': 417974880, 'x:1.1:1': 1143949696, 'x:0.8:0.95': 606865152, 'x:1.3:1': 1878365376, 'x:1.3:1.05': 1878365376}
+def vname(v):
+    if not v.startswith('obj:'): return v
+    o = json.loads(v[4:])
+    for k, (p, r, pk) in CAST.items():
+        if o.get('pitch') == p and o.get('rate') == r and o.get('pick', pk) == pk: return k
+    f = lambda x: ('%g' % x)
+    return 'x:%s:%s' % (f(o.get('pitch', 1)), f(o.get('rate', 1)))
+def sid_of(n): return VOICE_V.get(n) or voice(n)
+if __name__ == '__main__':
+    d = json.load(open(sys.argv[1])); os.makedirs('cache_v', exist_ok=True); os.makedirs('audio/video', exist_ok=True); ids = []
+    for v in d:
+        f = {}
+        for w, t in v['rec']:
+            n = vname(w); h = lid(n, t); mp = 'cache_v/%s.mp3' % h
+            if not os.path.exists(mp):
+                s = sid_of(n); text = clean(plain(t)); q = query(text, s)
+                if '{' in t and not re.search(r'[0-9０-９%％]', plain(t)) and fold(kana(q)) != fold(clean(yomi(t))):
+                    print('ふりがなで読む：', text, kana(q)); q = query(clean(yomi(t)), s)
+                synth_to(q, s, mp)
+            f[h] = base64.b64encode(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp, '-ac', '1', '-ar', '24000', '-b:a', '32k', '-f', 'mp3', '-'], check=True, capture_output=True).stdout).decode()
+        json.dump({'t': 'audio/mpeg', 'f': f}, open('audio/video/%s.json' % v['id'], 'w'), separators=(',', ':'))
+        ids.append(v['id']); print('OK', v['id'], len(f), flush=True)
+    json.dump(sorted(set(ids)), open('audio/video_ids.json', 'w'))
