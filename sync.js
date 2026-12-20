@@ -131,9 +131,15 @@
         card(`<h2>先生のログイン</h2><input id="yE" type="email" placeholder="メールアドレス" autocomplete="username"><input id="yP" type="password" placeholder="パスワード（8文字以上）" autocomplete="current-password">
           <div class="err" id="yErr"></div><div class="row"><button class="go" id="yIn">ログイン</button><button id="yUp">はじめて登録する</button></div>`);
         const go = async up => { const e = w.querySelector('#yE').value.trim(), p = w.querySelector('#yP').value, er = w.querySelector('#yErr'); er.textContent = '';
-          const r = up ? await sb.auth.signUp({ email: e, password: p }) : await sb.auth.signInWithPassword({ email: e, password: p });
-          if (r.error) { er.textContent = r.error.message; return; }
-          if (up && !r.data.session) { er.textContent = '確認メールを送りました。メールのリンクを開いてから、ログインしてください。'; return; }
+          if (!e || p.length < 8) { er.textContent = 'メールアドレスと、8文字以上のパスワードを入れてください。'; return; }
+          const bs = w.querySelectorAll('#yIn, #yUp'); bs.forEach(x => x.disabled = true);
+          const back = location.href.split('#')[0];
+          const r = up ? await sb.auth.signUp({ email: e, password: p, options: { emailRedirectTo: back } }) : await sb.auth.signInWithPassword({ email: e, password: p });
+          bs.forEach(x => x.disabled = false);
+          if (r.error) { const m = r.error.message || '';
+            er.textContent = /Invalid login/i.test(m) ? 'メールアドレスかパスワードがちがいます。' : /not confirmed/i.test(m) ? 'まだメールの確認が終わっていません。届いたメールのリンクを開いてください。'
+              : /already registered/i.test(m) ? 'このメールは登録ずみです。「ログイン」を押してください。' : /rate|seconds|429/i.test(m) ? '少し時間をおいてから、もう一度押してください。' : m; return; }
+          if (up && !r.data.session) { er.textContent = '確認メールを送りました。メールのリンクを開いたら、このページにもどって「ログイン」を押してください（リンク先がエラーになっても、確認は終わっています）。'; return; }
           home(); };
         w.querySelector('#yIn').addEventListener('click', () => go(false)); w.querySelector('#yUp').addEventListener('click', () => go(true));
       }
