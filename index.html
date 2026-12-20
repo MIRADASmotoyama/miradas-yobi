@@ -3561,6 +3561,39 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
 .tk-sp .sp-ans{background:#e9b53c;color:#0f264d;border-color:#e9b53c}
 @media (max-width:700px){.tk-sp .sp-opts{grid-template-columns:1fr}.tk-sp .sp-ch{display:none}}
 
+
+/* v17：授業報告書（ミラダスの様式・A4） */
+.lr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:820px;margin:16px auto 10px;padding:0 16px}
+.lr-bar label{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.lr-bar select,.lr-bar input{height:42px;border-radius:10px;border:2px solid #c4d0e2;padding:0 10px;font:700 15px inherit;font-family:inherit;background:#fff}
+.lr-sheet{--lr:#3d5470;background:#fff;color:#2b3442;width:min(794px,100%);margin:0 auto 40px;box-sizing:border-box;padding:56px 72px 48px;box-shadow:0 2px 14px rgba(15,38,77,.12);font-family:'Noto Sans JP','M PLUS Rounded 1c',sans-serif}
+.lr-sheet h1{margin:0;text-align:center;font-size:30px;letter-spacing:.06em;color:var(--lr);font-weight:800}
+.lr-lead{text-align:center;font-size:13.5px;margin:12px 0 18px;color:#444}
+.lr-t{width:100%;border-collapse:collapse;font-size:14px}
+.lr-t th,.lr-t td{border:1px solid #8a94a3;vertical-align:top;padding:6px 8px;height:28px}
+.lr-t th{background:#f4f6fa;font-weight:500;text-align:left;width:90px;color:#333}
+.lr-t td.lr-nm{text-align:left;font-size:16px;font-weight:700}.lr-t td.lr-nm span{float:right;font-weight:400;font-size:14px;margin-top:10px}
+.lr-t.next th{width:130px}.lr-t input,.lr-t textarea{width:100%;border:0;font:inherit;font-size:15px;background:transparent;resize:vertical;padding:0;color:inherit}
+.lr-sheet h2{margin:16px 0 6px;font-size:20px;color:var(--lr);font-weight:800;display:flex;align-items:center;gap:8px}
+.lr-sheet h2::before{content:'';width:10px;height:10px;background:var(--lr);display:inline-block}
+.lr-box{display:block;width:100%;box-sizing:border-box;border:1px solid #8a94a3;padding:10px 12px;font:inherit;font-size:15px;line-height:1.8;color:inherit;resize:vertical}
+.lr-box.tall{height:250px}.lr-box.taller{height:330px}
+.lr-t input:focus,.lr-t textarea:focus,.lr-box:focus{outline:2px solid #e9b53c;outline-offset:-2px}
+.yb-lr{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+@media (max-width:700px){.lr-sheet{padding:28px 18px}.lr-sheet h1{font-size:22px}.lr-box.tall,.lr-box.taller{height:220px}}
+@media print{
+  @page{size:A4;margin:0}
+  .page.lr .tbar,.page.lr .noprint,.ft,.gt,#yobiSt,.toast{display:none!important}
+  body:has(.page.lr){background:#fff!important}
+  .page.lr{padding:0!important;margin:0!important}
+  .lr-sheet{box-shadow:none;width:210mm;height:296mm;overflow:hidden;margin:0;padding:13mm 18mm 10mm}
+  .lr-sheet h1{font-size:24pt}.lr-lead{margin:3mm 0 4mm}.lr-sheet h2{margin:4mm 0 1.5mm;font-size:15pt}
+  .lr-box,.lr-t textarea{resize:none}.lr-box.tall{height:62mm}.lr-box.taller{height:84mm}
+  .lr-t input:focus,.lr-t textarea:focus,.lr-box:focus{outline:0}
+  .page.lr>*:not(.lr-sheet){display:none!important}
+  .lr-sheet input::placeholder,.lr-sheet textarea::placeholder{color:transparent}
+}
+
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
 @media (min-width:1024px){
@@ -16939,6 +16972,79 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
      ・生徒＝この端末を使う人＋「クラスの記録」で読みこんだファイル
      ・日付つきの記録（DB.game.log）から、その週のことをまとめる。メールなどの送信はしない（コピーと印刷だけ）
      ======================================================= */
+
+  /* =======================================================
+     授業報告書（先生用・ミラダスの様式）：A4・1枚。保護者へ印刷して渡す
+     ======================================================= */
+  const LRKEY = 'miradas-report-lr', LRT = 'miradas-report-teacher';
+  let lrSel = null, lrDate = '';
+  const lrRd = () => { try { return JSON.parse(localStorage.getItem(LRKEY) || '{}') || {}; } catch (e) { return {}; } };
+  /* その日（なければ最後）に学んだ回から、本日の授業内容の下書きをつくる */
+  function lrDraft(db, day) {
+    const log = ((db.game || {}).log || []);
+    let key = (log.filter(x => x[0] === day && x[2]).pop() || [])[2];
+    if (!key || !lvByKey(key)) { const lv = Object.entries(db.levels || {}).filter(([k, r]) => r && (r.done || r.max > 0 || r.ws) && lvByKey(k)).map(([k]) => k).pop(); key = lv; }
+    const lv = key && lvByKey(key); if (!lv) return { content: '', theme: '' };
+    const c = curOfLv(lv), n = lvNo(lv), info = (c.info || {})[n] || {}, r = (db.levels || {})[key] || {};
+    const items = wsItems(lv), wsv = r.ws || {}, wp = r.wsp || {};
+    const wrote = items.filter(x => { const v = String(wsv[x.id] || '').trim(); return v && v !== wsTpl(x.ws) && !/^[＿_\s]*$/.test(v); });
+    const look = wrote.filter(x => x.ws.look), ok = look.filter(x => { const bl = czParts(x.ws).filter(p => !p.t), pk = wp[x.id] || []; const a = bl.map((b, i) => b.ans ? PLAIN(pk[i] || '') === PLAIN(b.ans) : null).filter(v => v !== null); return a.length && a.every(Boolean); });
+    const mine = items.filter(x => !x.ws.look && wrote.includes(x)).map(x => String(wsv[x.id]).trim()).pop() || '';
+    const sess = (c.course.sessions || [])[n - 1] || {}, next = (c.course.sessions || [])[n] || null;
+    const lines = [`${PLAIN(c.tag || '')}「${PLAIN(c.course.name)}」第${n}回「${PLAIN(sess.t || lvTitle(lv))}」`];
+    if (info.goal) lines.push(`めあて：${PLAIN(info.goal)}`);
+    lines.push(`・事前学習：${r.done ? '最後まで終えました' : r.max > 0 ? '途中まで進めました' : 'これから取り組みます'}`);
+    if (items.length) lines.push(`・ワークシート：${items.length}問中${wrote.length}問を書きました${look.length ? `（穴うめ ${ok.length}/${look.length}問正解）` : ''}`);
+    if (mine) lines.push(`・本人の考え：「${mine.slice(0, 80)}」`);
+    return { content: lines.join('\n'), theme: next ? `第${n + 1}回「${PLAIN(next.t || '')}」` : '' };
+  }
+  async function lessonReport(selId) {
+    if (!isT()) { enterTeacher(() => lessonReport(selId)); return; }
+    stopAll(); setHash('lreport'); document.body.classList.remove('in-lesson'); document.documentElement.dataset.furi = 'off';
+    if (!lrDate) lrDate = ymd();
+    let list = [];
+    if (YBT()) {
+      app.innerHTML = `<div class="page lr">${tBar('stu')}<p class="note" style="padding:20px">読みこみ中…</p></div>`;
+      if (await window.YOBI.T.ensure()) { try { const xs = window.YOBI.T.cache || await window.YOBI.T.students(); list = xs.map(x => ({ id: x.student_id, name: x.nickname, db: ybRec(x).db })); } catch (e) {} }
+    } else {
+      list = [{ id: 'me', name: curName() || '（名前なし）', db: DB }].concat(CLS.map((d, i) => ({ id: 'f' + i, name: d.name || '（名前なし）', db: d.db || {} })));
+    }
+    if (selId) lrSel = selId; if (!list.some(x => x.id === lrSel)) lrSel = list[0] ? list[0].id : null;
+    const stu = list.find(x => x.id === lrSel);
+    const all = lrRd(), k = (stu ? stu.name : '') + '|' + lrDate, dr = stu ? lrDraft(stu.db, lrDate) : { content: '', theme: '' };
+    const F = Object.assign({ teacher: localStorage.getItem(LRT) || '', content: dr.content, comment: '', nd: '', theme: dr.theme, bring: '' }, all[k] || {});
+    const d = new Date(lrDate + 'T00:00:00'), wd = '日月火水木金土'[d.getDay()];
+    app.innerHTML = `<div class="page lr">${tBar('stu')}
+      <div class="lr-bar noprint"><button class="back" type="button" id="lrBack">← もどる</button>
+        <label>生徒<select id="lrStu">${list.map(x => `<option value="${esc0(x.id)}"${x.id === lrSel ? ' selected' : ''}>${esc0(x.name)}</option>`).join('')}</select></label>
+        <label>実施日<input type="date" id="lrDate" value="${lrDate}"></label>
+        <button class="btn" type="button" id="lrRe">内容を記録から下書きしなおす</button>
+        <button class="btn go" type="button" id="lrPrint">${icon('paper', 22)}<span>印刷する（A4）</span></button>
+        <button class="btn quiet" type="button" id="lrWeek">週のレポート</button></div>
+      ${stu ? '' : '<p class="note noprint" style="padding:0 20px">生徒がいません。先に生徒を登録してください。</p>'}
+      <article class="lr-sheet" aria-label="授業報告書">
+        <h1>ミラダス　授業報告書</h1>
+        <p class="lr-lead">保護者の皆さまへ　本日の授業の様子をお知らせいたします。</p>
+        <table class="lr-t"><tr><th>生徒名</th><td class="lr-nm">${stu ? esc0(stu.name) : ''}<span>さん</span></td><th>実施日</th><td>${d.getFullYear()}年 ${d.getMonth() + 1}月 ${d.getDate()}日（${wd}）</td></tr>
+          <tr><th>担当講師</th><td colspan="3"><input id="lrTeacher" value="${esc0(F.teacher)}" placeholder="講師名" aria-label="担当講師"></td></tr></table>
+        <h2>本日の授業内容</h2><textarea class="lr-box tall" id="lrContent" aria-label="本日の授業内容">${esc0(F.content)}</textarea>
+        <h2>講師コメント</h2><textarea class="lr-box taller" id="lrComment" aria-label="講師コメント" placeholder="授業での様子・がんばっていたこと・ご家庭での声かけのヒントなど">${esc0(F.comment)}</textarea>
+        <h2>次回予告</h2>
+        <table class="lr-t next"><tr><th>次回日時</th><td><input id="lrNd" value="${esc0(F.nd)}" placeholder="　月　　日（　）　　：　　～　　：" aria-label="次回日時"></td></tr>
+          <tr><th>次回テーマ</th><td><input id="lrTheme" value="${esc0(F.theme)}" aria-label="次回テーマ"></td></tr>
+          <tr><th>持ち物・連絡事項</th><td><textarea id="lrBring" rows="2" aria-label="持ち物・連絡事項">${esc0(F.bring)}</textarea></td></tr></table>
+      </article></div>`;
+    const save = () => { const a = lrRd(); a[k] = { teacher: $('#lrTeacher').value, content: $('#lrContent').value, comment: $('#lrComment').value, nd: $('#lrNd').value, theme: $('#lrTheme').value, bring: $('#lrBring').value };
+      try { localStorage.setItem(LRKEY, JSON.stringify(a)); localStorage.setItem(LRT, $('#lrTeacher').value); } catch (e) {} };
+    $$('.lr-sheet input, .lr-sheet textarea').forEach(el => el.addEventListener('input', save));
+    $('#lrStu').addEventListener('change', e => { lrSel = e.target.value; lessonReport(); });
+    $('#lrDate').addEventListener('change', e => { lrDate = e.target.value || ymd(); lessonReport(); });
+    $('#lrRe').addEventListener('click', () => { if (!stu) return; const x = lrDraft(stu.db, lrDate); $('#lrContent').value = x.content; if (!$('#lrTheme').value) $('#lrTheme').value = x.theme; save(); toast('記録から下書きしました'); });
+    $('#lrPrint').addEventListener('click', () => { save(); window.print(); });
+    $('#lrWeek').addEventListener('click', () => reportPage());
+    $('#lrBack').addEventListener('click', () => (YBT() ? studentsPage(lrSel) : home()));
+    scrollTop();
+  }
   const RNKEY = 'miradas-report-notes';
   let rpSel = 0, rpWeek = 0;
   function reportPage() {
@@ -16983,11 +17089,12 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         </div>`;
     }
     app.innerHTML = `<div class="page rp">${tBar()}
-      <div class="topbar noprint"><button class="back" type="button" data-top="1">← ホーム</button>${logoH()}<button class="btn" type="button" id="rpCls">クラスの記録（ファイルを読みこむ）</button></div>
+      <div class="topbar noprint"><button class="back" type="button" data-top="1">← ホーム</button>${logoH()}<button class="btn go" type="button" id="rpLr">授業報告書</button><button class="btn" type="button" id="rpCls">クラスの記録（ファイルを読みこむ）</button></div>
       <div class="rp-wrap"><aside class="rp-side noprint" aria-label="生徒"><h2>生徒</h2>${list.length ? list.map((x, i) => `<button type="button" data-rp="${i}" aria-pressed="${i === rpSel}">${icon('person', 22)}<span>${ESC(x.name)}<small>${x.src}</small></span></button>`).join('') : '<p class="note">なし</p>'}</aside>
         <div class="rp-main">${main}</div></div></div>`;
     $$('[data-rp]').forEach(b => b.addEventListener('click', () => { rpSel = +b.dataset.rp; reportPage(); }));
     $('#rpCls').addEventListener('click', classView);
+    $('#rpLr').addEventListener('click', () => lessonReport());
     if (stu) {
       const nt = $('#rpNote'), nk = stu.name + '|' + wid;
       nt.addEventListener('input', () => { const all = rd(RNKEY) || {}; all[nk] = nt.value.slice(0, 300); try { localStorage.setItem(RNKEY, JSON.stringify(all)); } catch (e) {} });
@@ -18496,6 +18603,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <div class="yb-pre">${[10000, 100000, 1000000].map(v => `<button type="button" data-ybp="${v}" class="${+st.money === v ? 'on' : ''}">${v / 10000}万円</button>`).join('')}</div>
         <div class="yb-act"><button class="btn go" type="button" id="ybSave">保存</button></div>
         <details class="yb-more"><summary>記録をくわしく見る</summary><p>ワークシートの答え・クリアした回を、回ごとに見られます。</p><button class="btn" type="button" id="ybRec">ワークシートを見る</button></details>
+        <button class="btn yb-lr" type="button" id="ybLr">${icon('paper', 22)}<span>授業報告書をつくる</span></button>
         <details class="yb-more"><summary>番号・その他</summary><div class="yb-act"><button class="btn" type="button" id="ybPin">番号をリセット</button><button class="btn quiet" type="button" id="ybArc">一覧からはずす</button></div></details>`;
       $$('[data-ybm]', box).forEach(b => b.addEventListener('click', () => { const k = b.dataset.ybm; st.modes = st.modes.includes(k) ? st.modes.filter(x => x !== k) : st.modes.concat(k); draw(); }));
       $$('[data-ybp]', box).forEach(b => b.addEventListener('click', () => { st.money = +b.dataset.ybp; draw(); }));
@@ -18506,6 +18614,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         catch (x) { toast('保存できませんでした'); e.target.disabled = false; } });
       $('#ybRec', box).addEventListener('click', () => { CLS = list.map(x => Object.assign({ app: 'miradas-money01', ver: 2, name: x.nickname, exportedAt: x.updated_at, _sid: x.student_id }, ybRec(x))); saveCls(); CLS_FILE = false;
         const g = cursOf(s.grade)[0]; if (g && gradeOf(CUR) !== s.grade) setCur(g); stuView(list.indexOf(s)); });
+      $('#ybLr', box).addEventListener('click', () => lessonReport(s.student_id));
       $('#ybPin', box).addEventListener('click', async () => { const pin = String(Math.floor(1000 + Math.random() * 9000));
         if (!(await modal(`<h3>${esc0(s.nickname)} さんの番号を変えますか？</h3><p>新しい番号は <b style="font-size:24px;letter-spacing:.1em">${pin}</b> です。生徒に伝えてください。</p>`, [{ t: 'やめる', v: 0 }, { t: '変える', v: 1, go: 1 }]))) return;
         try { await window.YOBI.T.resetPin(s.student_id, pin); toast('番号を変えました：' + pin); } catch (x) { toast('変えられませんでした'); } });
@@ -18807,7 +18916,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <button class="btn go" type="button" data-go="teach">${icon('present', 24)}<span><b>授業する</b><small>講師用の画面（タイマー・答え・みんなに映す）</small></span></button>
           <button class="btn go" type="button" data-go="class">${icon('school', 24)}<span><b>生徒を見る</b><small>${YBT() ? '生徒一覧・授業形態・初期資金・記録' : 'クラスの記録をまとめて見る'}</small></span></button>
           <button class="btn" type="button" data-go="learn">${icon('notebook', 24)}<span><b>授業の進め方</b><small>導入の説明と各回の流れ</small></span></button>
-          <button class="btn" type="button" data-go="report">${icon('paper', 24)}<span><b>保護者むけの報告</b><small>印刷して渡せる報告</small></span></button></section>` : ''}
+          <button class="btn" type="button" data-go="report">${icon('paper', 24)}<span><b>保護者むけの報告</b><small>授業報告書（A4で印刷）・週のレポート</small></span></button></section>` : ''}
         ${v3News()}
         ${g0 ? (x ? v3NextCard(x) : `<section class="v3-card"><div class="v3-cb"><h2>${R('よくがんばったね！')}</h2><button class="v3-go" type="button" data-go="learn2">${R('授業{じゅぎょう}をえらぶ')}</button></div></section>`)
           : `<section class="v3-card"><div class="v3-cb"><h2>${R('まずは級{きゅう}をえらぼう')}</h2><button class="v3-go" type="button" data-go="grade">${R('級{きゅう}をえらぶ')}</button></div></section>`}
@@ -18815,7 +18924,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <footer class="top-foot v3-foot"><img src="${IMG.logo}" alt="MIRADAS" width="560" height="108"><span>${R('実践型{じっせんがた}ファイナンススクール ミラダス')}</span></footer>
       </div>
     </div>`;
-    $$('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'teach') { let k = 1; try { const t = JSON.parse(localStorage.getItem('miradas-teach') || 'null'); if (t && t.cur === CUR.id) k = t.n; } catch (e) {} teachPage(k); } else if (g === 'learn' || g === 'learn2') learn(); else if (g === 'class') classView(); else if (g === 'grade') gradePick(); else if (g === 'report') reportPage(); }));
+    $$('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'teach') { let k = 1; try { const t = JSON.parse(localStorage.getItem('miradas-teach') || 'null'); if (t && t.cur === CUR.id) k = t.n; } catch (e) {} teachPage(k); } else if (g === 'learn' || g === 'learn2') learn(); else if (g === 'class') classView(); else if (g === 'grade') gradePick(); else if (g === 'report') lessonReport(); }));
     { const hc = $('#h3Close'); if (hc) hc.addEventListener('click', () => { uiSeen.howto = 1; try { localStorage.setItem(UIKEY, JSON.stringify(uiSeen)); } catch (e) {} home(); }); }
     $$('[data-v3app]').forEach(b => b.addEventListener('click', () => { const a = apps.find(y => y.id === b.dataset.v3app); if (a) a.go(); }));
     bindV3News(); bindV3Next(x);
@@ -19123,6 +19232,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     else if (/^trade\//.test(h)) tradePage(h.slice(6));
     else if (h === 'invest') investPage();
     else if (h === 'report') { if (isT()) reportPage(); else { home(); enterTeacher(reportPage); } }
+    else if (h === 'lreport') { if (isT()) lessonReport(); else { home(); enterTeacher(() => lessonReport()); } }
     else if (h === 'books') shelf();
     else if (/^book\/[a-z]+$/.test(h)) bookView(h.slice(5));
     else home();
