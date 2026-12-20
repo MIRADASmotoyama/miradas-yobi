@@ -3626,7 +3626,6 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .page.cp{padding:0!important;margin:0!important}
   .cp-sheets{padding:0;gap:0;display:block}
   .cp-pair{box-shadow:none;margin:0 auto 0;break-inside:avoid;page-break-inside:avoid}
-  .cp-pair:nth-child(5n){break-after:page;page-break-after:always}
   .cp-pair{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:760px){.cp-sheets{overflow-x:auto;align-items:flex-start}}
@@ -3642,8 +3641,6 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-cards{break-before:page;page-break-before:always;margin:0;padding:10mm 14mm 0}
   .lr-cards .cp-sheets{padding:0;gap:0;display:block}
   .lr-cards .cp-pair{box-shadow:none;margin:0 auto;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .lr-cards .cp-pair:nth-child(5n){break-after:page;page-break-after:always}
-  .lr-cards .cp-pair:nth-child(5n+6){margin-top:10mm}
 }
 
 
@@ -3666,6 +3663,21 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-inqp{box-shadow:none;width:210mm;margin:0;padding:14mm 18mm}
 }
 @media (max-width:700px){.lr-inqp{padding:24px 18px}}
+
+
+/* v21：会社カードの大きさ */
+.cp-szw{max-width:900px;margin:0 auto 12px;padding:0 16px}
+.cp-sz{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.cp-sz>b{font-size:14px;margin-right:4px}
+.cp-sz button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:92px;padding:6px 12px;border-radius:12px;border:2px solid #c4d0e2;background:#fff;color:var(--ink);font:800 14px var(--display);cursor:pointer}
+.cp-sz button small{font-size:11px;font-weight:700;color:var(--ink-soft)}.cp-sz button.on{border-color:var(--ink);background:#fbf0d2;box-shadow:0 3px 0 var(--ink)}
+.cp-sheets.sz-m .cp-pair,.cp-sheets.sz-l .cp-pair{grid-template-columns:91mm;grid-template-rows:55mm 55mm;width:91mm;height:110mm}
+.cp-sheets.sz-m .cp-f,.cp-sheets.sz-l .cp-f{border-right:0;border-bottom:1px dashed #9aa4bf}
+.cp-sheets.sz-m .cp-pair{zoom:1.25}.cp-sheets.sz-l .cp-pair{zoom:2}
+@media print{
+  .cp-sheets.sz-s .cp-pair:nth-child(5n),.cp-sheets.sz-m .cp-pair:nth-child(2n),.cp-sheets.sz-l .cp-pair{break-after:page;page-break-after:always}
+  .cp-sheets.sz-l .cp-pair:last-child,.cp-sheets .cp-pair:last-child{break-after:auto;page-break-after:auto}
+  .lr-cards .cp-sheets.sz-s .cp-pair:nth-child(5n+6),.lr-cards .cp-sheets.sz-m .cp-pair:nth-child(2n+3),.lr-cards .cp-sheets.sz-l .cp-pair:nth-child(n+2){margin-top:10mm}
+}
 
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
@@ -16803,6 +16815,10 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     return cards.map(c => cardLegacy(Object.assign({}, c))).filter(Boolean).map(c => `<div class="cp-pair">${front(c)}${backS(c)}</div>`).join('');
   }
   let cpSel = null;
+  const CP_SZ = [['s', '小{しょう}（名刺{めいし}）', 'A4に5まい'], ['m', '中{ちゅう}', 'A4に2まい'], ['l', '大{だい}', 'A4に1まい']];
+  const cpSize = () => { try { const v = localStorage.getItem('miradas-card-size'); return ['s', 'm', 'l'].includes(v) ? v : 's'; } catch (e) { return 's'; } };
+  const cpSizeHTML = () => `<div class="cp-sz" role="group" aria-label="カードの大きさ"><b>${R('大{おお}きさ')}</b>${CP_SZ.map(([k, t, n]) => `<button type="button" data-cpsz="${k}" class="${cpSize() === k ? 'on' : ''}" aria-pressed="${cpSize() === k}">${R(t)}<small>${n}</small></button>`).join('')}</div>`;
+  const cpSizeBind = redo => $$('[data-cpsz]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('miradas-card-size', b.dataset.cpsz); } catch (e) {} redo(); }));
   function cardsPrint(ids, src, back) {
     const all = (src ? src.cards : (INV().cards || [])).map(x => cardLegacy(Object.assign({}, x))).filter(Boolean);
     const kiso = src ? src.kiso : DB.grade === 'kiso', who = src ? src.who : curName();
@@ -16813,14 +16829,16 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const sel = pick.filter(c => cpSel.on.has(c.id));
     app.innerHTML = `<div class="page cp">${tBar()}
       <div class="cp-bar0 noprint"><button class="back" type="button" id="cpBack">← ${R('もどる')}</button>
-        <div><h1>${R(T + 'を印刷{いんさつ}')}</h1><p class="pg-sub">${R('A4に5まい。点線{てんせん}で切{き}って、まん中{なか}で半分{はんぶん}に折{お}るとカードになるよ')}</p></div>
+        <div><h1>${R(T + 'を印刷{いんさつ}')}</h1><p class="pg-sub">${R('点線{てんせん}で切{き}って、まん中{なか}で半分{はんぶん}に折{お}るとカードになるよ')}</p></div>
         <button class="btn go" type="button" id="cpGo"${sel.length ? '' : ' disabled'}>${icon('paper', 22)}<span>${R(`印刷{いんさつ}する（${sel.length}まい）`)}</span></button></div>
       ${pick.length > 1 ? `<div class="cp-pick noprint" role="group" aria-label="印刷するカード">${pick.map(c => `<label><input type="checkbox" data-cp="${esc0(c.id)}"${cpSel.on.has(c.id) ? ' checked' : ''}><span>${esc0(c.name)}</span></label>`).join('')}
         <button class="btn quiet" type="button" id="cpAll">${R('ぜんぶえらぶ')}</button></div>` : ''}
-      <div class="cp-sheets">${cpPairs(sel, kiso, who) || `<p class="note noprint">${R('印刷{いんさつ}するカードをえらんでね')}</p>`}</div>
+      <div class="noprint cp-szw">${cpSizeHTML()}</div>
+      <div class="cp-sheets sz-${cpSize()}">${cpPairs(sel, kiso, who) || `<p class="note noprint">${R('印刷{いんさつ}するカードをえらんでね')}</p>`}</div>
     </div>`;
     $('#cpBack').addEventListener('click', () => (back ? back() : cardsPage()));
     $('#cpGo').addEventListener('click', () => window.print());
+    cpSizeBind(() => cardsPrint(ids, src, back));
     $$('[data-cp]').forEach(b => b.addEventListener('change', () => { if (b.checked) cpSel.on.add(b.dataset.cp); else cpSel.on.delete(b.dataset.cp); cardsPrint(ids, src, back); }));
     { const a = $('#cpAll'); if (a) a.addEventListener('click', () => { ids.forEach(x => cpSel.on.add(x)); cardsPrint(ids, src, back); }); }
     scrollTop();
@@ -17180,7 +17198,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <tr><th>持ち物・連絡事項</th><td><textarea id="lrBring" rows="2" aria-label="持ち物・連絡事項">${esc0(F.bring)}</textarea></td></tr></table>
       </article>
       ${lrInqOn && stu ? lrInqHTML(stu, dr) : ''}
-      ${lrCdOn && lrCardsSel.length ? `<section class="lr-cards" aria-label="いっしょに印刷する会社カード"><h2 class="noprint">いっしょに印刷する会社カード（2ページ目から・点線で切って半分に折る）</h2><div class="cp-sheets">${cpPairs(lrCardsSel, stu.kiso, stu.name)}</div></section>` : ''}</div>`;
+      ${lrCdOn && lrCardsSel.length ? `<section class="lr-cards" aria-label="いっしょに印刷する会社カード"><h2 class="noprint">いっしょに印刷する会社カード（点線で切って半分に折る）</h2><div class="noprint" style="max-width:794px;margin:0 auto 10px;padding:0 16px">${cpSizeHTML()}</div><div class="cp-sheets sz-${cpSize()}">${cpPairs(lrCardsSel, stu.kiso, stu.name)}</div></section>` : ''}</div>`;
     const save = () => { const a = lrRd(); a[k] = { teacher: $('#lrTeacher').value, content: $('#lrContent').value, comment: $('#lrComment').value, nd: $('#lrNd').value, theme: $('#lrTheme').value, bring: $('#lrBring').value };
       try { localStorage.setItem(LRKEY, JSON.stringify(a)); localStorage.setItem(LRT, $('#lrTeacher').value); } catch (e) {} };
     $$('.lr-sheet input, .lr-sheet textarea').forEach(el => el.addEventListener('input', save));
@@ -17190,6 +17208,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     $('#lrPrint').addEventListener('click', () => { save(); window.print(); });
     $('#lrWeek').addEventListener('click', () => reportPage());
     { const on = $('#lrCdOn'); if (on) on.addEventListener('click', () => { save(); lrCdOn = !lrCdOn; try { localStorage.setItem('miradas-report-cards', lrCdOn ? '1' : ''); } catch (e) {} lessonReport(); }); }
+    cpSizeBind(() => { save(); lessonReport(); });
     $('#lrInqOn').addEventListener('click', () => { save(); lrInqOn = !lrInqOn; try { localStorage.setItem('miradas-report-inq', lrInqOn ? '1' : ''); } catch (e) {} lessonReport(); });
     $$('[data-lrc]').forEach(b => b.addEventListener('change', () => { save(); const a = lrCdPick[ck]; if (b.checked) { if (!a.includes(b.dataset.lrc)) a.push(b.dataset.lrc); } else lrCdPick[ck] = a.filter(x => x !== b.dataset.lrc); lessonReport(); }));
     $('#lrBack').addEventListener('click', () => (YBT() ? studentsPage(lrSel) : home()));
