@@ -3590,7 +3590,7 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-sheet h1{font-size:24pt}.lr-lead{margin:3mm 0 4mm}.lr-sheet h2{margin:4mm 0 1.5mm;font-size:15pt}
   .lr-box,.lr-t textarea{resize:none}.lr-box.tall{height:62mm}.lr-box.taller{height:84mm}
   .lr-t input:focus,.lr-t textarea:focus,.lr-box:focus{outline:0}
-  .page.lr>*:not(.lr-sheet){display:none!important}
+  .page.lr>*:not(.lr-sheet):not(.lr-cards){display:none!important}
   .lr-sheet input::placeholder,.lr-sheet textarea::placeholder{color:transparent}
 }
 
@@ -3630,6 +3630,21 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .cp-pair{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:760px){.cp-sheets{overflow-x:auto;align-items:flex-start}}
+
+
+/* v19：授業報告書＋会社カード */
+.lr-cd{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px solid #c4d0e2;border-radius:14px;padding:8px 12px}
+.lr-cd>label{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px}.lr-cd input{width:18px;height:18px}
+.lr-cdl{display:flex;flex-wrap:wrap;gap:6px}.lr-cdl label{display:flex;align-items:center;gap:5px;border:2px solid #dfe7f1;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.lr-cdl i{font-style:normal;font-size:11px;background:#fbf0d2;color:#8a5a00;border-radius:999px;padding:1px 6px;margin-left:4px}
+.lr-cards{margin:0 auto 40px}.lr-cards h2{max-width:794px;margin:0 auto 10px;padding:0 16px;font-size:16px;color:#48547c}
+@media print{
+  .lr-cards{break-before:page;page-break-before:always;margin:0;padding:10mm 14mm 0}
+  .lr-cards .cp-sheets{padding:0;gap:0;display:block}
+  .lr-cards .cp-pair{box-shadow:none;margin:0 auto;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .lr-cards .cp-pair:nth-child(5n){break-after:page;page-break-after:always}
+  .lr-cards .cp-pair:nth-child(5n+6){margin-top:10mm}
+}
 
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
@@ -16749,14 +16764,10 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   }
 
   /* ---------- 会社カードを印刷（おもて＋うら面を横にならべて、切って折る） ---------- */
-  let cpSel = null;
-  function cardsPrint(ids, src, back) {
-    const all = (src ? src.cards : (INV().cards || [])).map(x => cardLegacy(Object.assign({}, x))).filter(Boolean);
-    const kiso = src ? src.kiso : DB.grade === 'kiso', who = src ? src.who : curName();
-    if (!cpSel || !cpSel.from || cpSel.from !== ids.join(',')) cpSel = { from: ids.join(','), on: new Set(ids) };
-    stopAll(); setHash('cardprint'); document.body.classList.remove('in-lesson'); applyFuri();
+
+  /* 会社カード（印刷用）：おもて＋うら面のペアを並べたHTML */
+  function cpPairs(cards, kiso, who) {
     const T = kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード';
-    const pick = all.filter(c => ids.includes(c.id));
     const front = c => { const I = indOf(c.ind), col = c.avm === 'ic' && c.icc && c.icc !== '#ffffff' ? c.icc : I.cloth;
       return `<div class="cp-f" style="--cc:${col}"><span class="cp-bar"></span><div class="cp-fm">${avatar(c, 74)}<div class="cp-ft"><small>${R(T)}</small><b>${esc0(c.name)}</b><span>${R(I.t || '')}</span></div></div>
         <dl class="cp-meta"><div><dt>${R('出会{であ}った場所{ばしょ}')}</dt><dd>${R(metText(c.met) || '—')}</dd></div>${c.made ? `<div><dt>${R('つくった日{ひ}')}</dt><dd>${esc0(String(c.made).slice(0, 10).replace(/-/g, '/'))}</dd></div>` : ''}</dl>
@@ -16768,6 +16779,16 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         ${im.length ? `<div class="cp-im">${im.map(x => `<img src="${ESC(x.src)}" alt="">`).join('')}</div>` : ''}
         ${ln.length ? `<p class="cp-ln">${ln.map(x => esc0(x.n || x.u)).join('　')}</p>` : ''}
         ${!c.memo && !ex.length && !im.length && !ln.length ? `<p class="cp-empty">${R('しらべたこと・気{き}になった理由{りゆう}を書{か}こう')}</p><i class="cp-lines"></i>` : ''}</div>`; };
+    return cards.map(c => cardLegacy(Object.assign({}, c))).filter(Boolean).map(c => `<div class="cp-pair">${front(c)}${backS(c)}</div>`).join('');
+  }
+  let cpSel = null;
+  function cardsPrint(ids, src, back) {
+    const all = (src ? src.cards : (INV().cards || [])).map(x => cardLegacy(Object.assign({}, x))).filter(Boolean);
+    const kiso = src ? src.kiso : DB.grade === 'kiso', who = src ? src.who : curName();
+    if (!cpSel || !cpSel.from || cpSel.from !== ids.join(',')) cpSel = { from: ids.join(','), on: new Set(ids) };
+    stopAll(); setHash('cardprint'); document.body.classList.remove('in-lesson'); applyFuri();
+    const T = kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード';
+    const pick = all.filter(c => ids.includes(c.id));
     const sel = pick.filter(c => cpSel.on.has(c.id));
     app.innerHTML = `<div class="page cp">${tBar()}
       <div class="cp-bar0 noprint"><button class="back" type="button" id="cpBack">← ${R('もどる')}</button>
@@ -16775,7 +16796,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <button class="btn go" type="button" id="cpGo"${sel.length ? '' : ' disabled'}>${icon('paper', 22)}<span>${R(`印刷{いんさつ}する（${sel.length}まい）`)}</span></button></div>
       ${pick.length > 1 ? `<div class="cp-pick noprint" role="group" aria-label="印刷するカード">${pick.map(c => `<label><input type="checkbox" data-cp="${esc0(c.id)}"${cpSel.on.has(c.id) ? ' checked' : ''}><span>${esc0(c.name)}</span></label>`).join('')}
         <button class="btn quiet" type="button" id="cpAll">${R('ぜんぶえらぶ')}</button></div>` : ''}
-      <div class="cp-sheets">${sel.map(c => `<div class="cp-pair">${front(c)}${backS(c)}</div>`).join('') || `<p class="note noprint">${R('印刷{いんさつ}するカードをえらんでね')}</p>`}</div>
+      <div class="cp-sheets">${cpPairs(sel, kiso, who) || `<p class="note noprint">${R('印刷{いんさつ}するカードをえらんでね')}</p>`}</div>
     </div>`;
     $('#cpBack').addEventListener('click', () => (back ? back() : cardsPage()));
     $('#cpGo').addEventListener('click', () => window.print());
@@ -17053,7 +17074,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
      授業報告書（先生用・ミラダスの様式）：A4・1枚。保護者へ印刷して渡す
      ======================================================= */
   const LRKEY = 'miradas-report-lr', LRT = 'miradas-report-teacher';
-  let lrSel = null, lrDate = '';
+  let lrSel = null, lrDate = '', lrCdOn = (() => { try { return localStorage.getItem('miradas-report-cards') === '1'; } catch (e) { return false; } })();
+  const lrCdPick = {};
   const lrRd = () => { try { return JSON.parse(localStorage.getItem(LRKEY) || '{}') || {}; } catch (e) { return {}; } };
   /* その日（なければ最後）に学んだ回から、本日の授業内容の下書きをつくる */
   function lrDraft(db, day) {
@@ -17081,22 +17103,28 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     let list = [];
     if (YBT()) {
       app.innerHTML = `<div class="page lr">${tBar('stu')}<p class="note" style="padding:20px">読みこみ中…</p></div>`;
-      if (await window.YOBI.T.ensure()) { try { const xs = window.YOBI.T.cache || await window.YOBI.T.students(); list = xs.map(x => ({ id: x.student_id, name: x.nickname, db: ybRec(x).db })); } catch (e) {} }
+      if (await window.YOBI.T.ensure()) { try { const xs = window.YOBI.T.cache || await window.YOBI.T.students(); list = xs.map(x => ({ id: x.student_id, name: x.nickname, db: ybRec(x).db, kiso: x.grade === 'kiso' })); } catch (e) {} }
     } else {
-      list = [{ id: 'me', name: curName() || '（名前なし）', db: DB }].concat(CLS.map((d, i) => ({ id: 'f' + i, name: d.name || '（名前なし）', db: d.db || {} })));
+      list = [{ id: 'me', name: curName() || '（名前なし）', db: DB, kiso: DB.grade === 'kiso' }].concat(CLS.map((d, i) => ({ id: 'f' + i, name: d.name || '（名前なし）', db: d.db || {}, kiso: (d.db || {}).grade === 'kiso' })));
     }
     if (selId) lrSel = selId; if (!list.some(x => x.id === lrSel)) lrSel = list[0] ? list[0].id : null;
     const stu = list.find(x => x.id === lrSel);
     const all = lrRd(), k = (stu ? stu.name : '') + '|' + lrDate, dr = stu ? lrDraft(stu.db, lrDate) : { content: '', theme: '' };
     const F = Object.assign({ teacher: localStorage.getItem(LRT) || '', content: dr.content, comment: '', nd: '', theme: dr.theme, bring: '' }, all[k] || {});
     const d = new Date(lrDate + 'T00:00:00'), wd = '日月火水木金土'[d.getDay()];
+    const lrCards = stu ? (((stu.db || {}).inv || {}).cards || []) : [];
+    const ck = (stu ? stu.id : '') + '|' + lrDate;
+    if (!lrCdPick[ck]) { const today = lrCards.filter(c => String(c.made || '').slice(0, 10) === lrDate); lrCdPick[ck] = (today.length ? today : lrCards).map(c => c.id); }
+    const lrCardsSel = lrCards.filter(c => lrCdPick[ck].includes(c.id));
     app.innerHTML = `<div class="page lr">${tBar('stu')}
       <div class="lr-bar noprint"><button class="back" type="button" id="lrBack">← もどる</button>
         <label>生徒<select id="lrStu">${list.map(x => `<option value="${esc0(x.id)}"${x.id === lrSel ? ' selected' : ''}>${esc0(x.name)}</option>`).join('')}</select></label>
         <label>実施日<input type="date" id="lrDate" value="${lrDate}"></label>
         <button class="btn" type="button" id="lrRe">内容を記録から下書きしなおす</button>
         <button class="btn go" type="button" id="lrPrint">${icon('paper', 22)}<span>印刷する（A4）</span></button>
-        <button class="btn quiet" type="button" id="lrWeek">週のレポート</button></div>
+        <button class="btn quiet" type="button" id="lrWeek">週のレポート</button>
+        ${lrCards.length ? `<div class="lr-cd"><label><input type="checkbox" id="lrCdOn"${lrCdOn ? ' checked' : ''}><span>会社カードもいっしょに印刷（${lrCardsSel.length}まい）</span></label>
+          ${lrCdOn ? `<span class="lr-cdl">${lrCards.map(c => `<label><input type="checkbox" data-lrc="${esc0(c.id)}"${lrCardsSel.includes(c) ? ' checked' : ''}><span>${esc0(c.name)}${String(c.made || '').slice(0, 10) === lrDate ? '<i>この日</i>' : ''}</span></label>`).join('')}</span>` : ''}</div>` : ''}</div>
       ${stu ? '' : '<p class="note noprint" style="padding:0 20px">生徒がいません。先に生徒を登録してください。</p>'}
       <article class="lr-sheet" aria-label="授業報告書">
         <h1>ミラダス　授業報告書</h1>
@@ -17109,7 +17137,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <table class="lr-t next"><tr><th>次回日時</th><td><input id="lrNd" value="${esc0(F.nd)}" placeholder="　月　　日（　）　　：　　～　　：" aria-label="次回日時"></td></tr>
           <tr><th>次回テーマ</th><td><input id="lrTheme" value="${esc0(F.theme)}" aria-label="次回テーマ"></td></tr>
           <tr><th>持ち物・連絡事項</th><td><textarea id="lrBring" rows="2" aria-label="持ち物・連絡事項">${esc0(F.bring)}</textarea></td></tr></table>
-      </article></div>`;
+      </article>
+      ${lrCdOn && lrCardsSel.length ? `<section class="lr-cards" aria-label="いっしょに印刷する会社カード"><h2 class="noprint">いっしょに印刷する会社カード（2ページ目から・点線で切って半分に折る）</h2><div class="cp-sheets">${cpPairs(lrCardsSel, stu.kiso, stu.name)}</div></section>` : ''}</div>`;
     const save = () => { const a = lrRd(); a[k] = { teacher: $('#lrTeacher').value, content: $('#lrContent').value, comment: $('#lrComment').value, nd: $('#lrNd').value, theme: $('#lrTheme').value, bring: $('#lrBring').value };
       try { localStorage.setItem(LRKEY, JSON.stringify(a)); localStorage.setItem(LRT, $('#lrTeacher').value); } catch (e) {} };
     $$('.lr-sheet input, .lr-sheet textarea').forEach(el => el.addEventListener('input', save));
@@ -17118,6 +17147,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     $('#lrRe').addEventListener('click', () => { if (!stu) return; const x = lrDraft(stu.db, lrDate); $('#lrContent').value = x.content; if (!$('#lrTheme').value) $('#lrTheme').value = x.theme; save(); toast('記録から下書きしました'); });
     $('#lrPrint').addEventListener('click', () => { save(); window.print(); });
     $('#lrWeek').addEventListener('click', () => reportPage());
+    { const on = $('#lrCdOn'); if (on) on.addEventListener('change', () => { save(); lrCdOn = on.checked; try { localStorage.setItem('miradas-report-cards', lrCdOn ? '1' : ''); } catch (e) {} lessonReport(); }); }
+    $$('[data-lrc]').forEach(b => b.addEventListener('change', () => { save(); const a = lrCdPick[ck]; if (b.checked) { if (!a.includes(b.dataset.lrc)) a.push(b.dataset.lrc); } else lrCdPick[ck] = a.filter(x => x !== b.dataset.lrc); lessonReport(); }));
     $('#lrBack').addEventListener('click', () => (YBT() ? studentsPage(lrSel) : home()));
     scrollTop();
   }
