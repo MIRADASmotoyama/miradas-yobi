@@ -3451,6 +3451,69 @@ body.nw-zoomed{overflow:hidden}
 .gt-bd{position:absolute;top:-9px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#b84f14;color:#fff;font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;display:grid;place-items:center;border:2px solid #fff}
 body.has-ft #app{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
+
+/* v13：DB版（生徒一覧・生徒登録・授業形態） */
+.yb-chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.yb-chip{font:800 12px/1 var(--display);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.yb-chip.m-od{background:#dcf3e4;color:#1d6b40}.yb-chip.m-sl{background:#e4ecf7;color:#1b4a8a}.yb-chip.m-bk{background:#fbf0d2;color:#8a5a00}
+.v3 .yb-chips{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:6px}.v3 .yb-chip,.yb-chips .yb-chip{display:inline-block;flex:0 0 auto;width:auto}
+.yb-slide{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:20px 16px}
+.yb-slide b{font-size:19px}.yb-slide small{font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.yb-sw{display:inline-flex;background:rgba(15,38,77,.08);border-radius:999px;padding:3px;gap:3px;margin-left:10px;vertical-align:middle}
+.yb-sw button{border:0;background:transparent;font:800 14px var(--display);color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer}
+.yb-sw button.on{background:var(--mustard,#e9b53c);box-shadow:0 2px 0 var(--ink)}
+.tbar .yb-sw,.tk-hd .yb-sw{background:rgba(255,255,255,.14)}.tbar .yb-sw button{color:#fff}.tbar .yb-sw button.on{color:#0f264d}.tk-hd .yb-sw button{color:inherit}.tk-hd .yb-sw button.on{color:#0f264d}
+.tk-grp{margin-top:14px;display:flex;flex-direction:column;gap:10px}.tk-grp:empty{display:none}
+.tk-grp h3{margin:0;font-size:16px}.tk-grp .tk-all{margin:0;font-weight:800;color:#178581}
+.tk-g{background:#fff;border:2px solid #dfe7f1;border-radius:16px;padding:12px 14px}.tk-g>div{display:flex;align-items:center;gap:8px}.tk-g>div b{margin-left:auto}
+.tk-g p{margin:6px 0 0;font-size:15px;line-height:1.6}.tk-g small{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-soft)}
+.page.yb{max-width:none}
+.yb-wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:16px}
+.yb-hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}.yb-hd>div{margin-right:auto}.yb-hd small{font-weight:800;color:var(--ink-soft)}
+.yb h1{margin:2px 0 0;font-size:28px}.yb h1 span{font-size:16px;color:var(--ink-soft)}
+.yb-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yb-tiles>div{background:#fff;border:2px solid #dfe7f1;border-radius:16px;padding:12px 14px}.yb-tiles small{font-weight:800;color:var(--ink-soft);font-size:12.5px}
+.yb-tiles b{display:block;font-size:26px;margin-top:2px}.yb-tiles b span{font-size:14px}.yb-tiles .warn b{color:#c25618}
+.yb-main{display:flex;gap:18px;align-items:flex-start}
+.yb-list{flex:1 1 auto;min-width:0}.yb-side{flex:0 0 330px;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--ink);position:sticky;top:12px}
+@media (max-width:860px){.yb-main{flex-direction:column}.yb-side{flex:auto;width:100%;box-sizing:border-box;position:static}.yb-tiles{grid-template-columns:1fr 1fr 1fr}}
+.yb-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.yb-filter input{flex:1 1 180px;font:inherit;font-size:15px;padding:9px 12px;border:2px solid #c4d0e2;border-radius:12px}
+.yb-filter button{font:800 13.5px var(--display);padding:8px 12px;border-radius:12px;border:2px solid #c4d0e2;background:#fff;color:var(--ink);cursor:pointer}
+.yb-filter button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.yb-tbl{background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden}
+.yb-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border:0;border-bottom:2px solid #dfe7f1;background:#fff;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.yb-row:last-child{border-bottom:0}.yb-row.on{background:#fbf0d2}.yb-row:hover{background:#f6f9fd}.yb-row.on:hover{background:#fbf0d2}
+.yb-av{width:40px;height:40px;border-radius:50%;background:#e4ecf7;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.yb-nm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}.yb-nm .yb-chips{margin-top:2px}.yb-nm b{display:block;font-size:16.5px}.yb-nm small{font-size:12.5px;color:var(--ink-soft)}
+.yb-row .yb-chips{flex:none}.yb-none{color:#9aa4bf}
+.yb-mn{flex:0 0 104px;text-align:right}.yb-mn small{display:block;font-size:11.5px;color:var(--ink-soft)}.yb-mn b{font-size:15px}
+.yb-bar{display:block;height:6px;border-radius:6px;background:#e4ecf7;overflow:hidden;margin-top:5px;max-width:140px}.yb-bar b{display:block;height:100%;background:#178581}.yb-pg{flex:0 0 108px}.yb-pg i{display:block;height:9px;border-radius:9px;background:#e4ecf7;overflow:hidden}.yb-pg i b{display:block;height:100%;background:#178581}.yb-pg small{font-size:11.5px;color:var(--ink-soft)}
+.yb-side>small{font-weight:800;color:var(--ink-soft);font-size:12.5px}.yb-side h2{margin:2px 0 10px;font-size:24px}
+.yb-side h3{margin:14px 0 6px;font-size:14.5px}.yb-cap{margin:6px 0 0;font-size:12px;color:var(--ink-soft)}
+.yb-tg{display:flex;flex-direction:column;gap:7px}
+.yb-tg button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 54px 10px 12px;border-radius:14px;border:2px solid #c4d0e2;background:#fff;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.yb-tg button b{font-size:15px}.yb-tg button small{font-size:12px;color:var(--ink-soft)}.yb-tg button i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 12px/1 sans-serif;font-style:normal;color:#9aa4bf}
+.yb-tg button.on{border-color:var(--ink)}.yb-tg button.on i{color:var(--ink)}
+.yb-tg button.m-od.on{background:#dcf3e4}.yb-tg button.m-sl.on{background:#e4ecf7}.yb-tg button.m-bk.on{background:#fbf0d2}
+.yb-tg.mini{flex-direction:row;flex-wrap:wrap;gap:5px}.yb-tg.mini button{flex:0 0 auto;display:inline-block;padding:7px 11px;font-size:12.5px;font-weight:800;border-radius:999px}
+.yb-side select,.yb-rr select{font:inherit;font-size:15px;padding:9px 8px;border:2px solid #c4d0e2;border-radius:10px;background:#fff;width:100%}
+.yb-money{display:flex;align-items:center;gap:6px}.yb-money input{flex:1;min-width:0;font:800 19px inherit;font-family:inherit;padding:9px 12px;border:2px solid #c4d0e2;border-radius:12px;text-align:right}
+.yb-pre{display:flex;gap:6px;margin-top:6px}.yb-pre button{flex:1;font:800 13px var(--display);padding:8px 4px;border-radius:10px;border:2px solid #c4d0e2;background:#fff;color:var(--ink);cursor:pointer}.yb-pre button.on{border-color:var(--ink);background:#fbf0d2}
+.yb-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.yb-act .btn{flex:1}
+.yb-more{border-top:2px solid #dfe7f1;margin-top:14px;padding-top:10px}.yb-more summary{font-weight:800;cursor:pointer}.yb-more p{font-size:13px;color:var(--ink-soft);margin:6px 0}
+.yb-reg .back{align-self:flex-start}.yb-kick{font-weight:800;color:#178581}.yb-lead{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.7}.yb-warn{margin:0;color:#c25618;font-weight:800}
+.yb-rt{background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow-x:auto}
+.yb-rh,.yb-rr{display:grid;grid-template-columns:1.2fr .8fr .6fr 2.2fr 1fr;gap:10px;align-items:center;padding:10px 16px;min-width:800px}
+.yb-rh{background:#edf3f9;font-size:12.5px;font-weight:800;color:var(--ink-soft)}.yb-rr{border-top:2px solid #dfe7f1}
+.yb-rr input{font:inherit;font-size:15px;font-weight:700;padding:9px 10px;border:2px solid #c4d0e2;border-radius:10px;min-width:0}.yb-rr input.pin{letter-spacing:.12em;text-align:center}
+.yb-radd{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:2px solid #dfe7f1}
+.yb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.yb-foot p{flex:1 1 280px;margin:0;font-size:13.5px;color:var(--ink-soft)}
+.yb-slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.yb-slip{display:flex;flex-direction:column;gap:4px;border:2px dashed #9aa4bf;border-radius:12px;padding:12px 14px;background:#fff;font-size:13px;word-break:break-all}
+.yb-slip .t{font-size:15px}.yb-slip .yb-pin{font-size:20px;letter-spacing:.14em}.yb-slip small{color:var(--ink-soft)}
+@media print{.yb .tbar,.yb .noprint{display:none!important}.yb-slip{break-inside:avoid}}
+
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
 @media (min-width:1024px){
@@ -14400,7 +14463,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   /* ---------- 記録（この端末・このブラウザだけ） ---------- */
   const KEY0 = 'miradas-money01-v1', PKEY = 'miradas-money01-profiles', TKEY = 'miradas-money01-teacher';
   /* 1台を何人かで使うときのための「使う人」 */
-  const PROF = (() => { try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p && Array.isArray(p.list)) return p; } catch (e) {} return { cur: '', list: [] }; })();
+  const PROF = window.YOBI ? { cur: '', list: [] } : (() => { try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p && Array.isArray(p.list)) return p; } catch (e) {} return { cur: '', list: [] }; })();
   const KEY = PROF.cur ? KEY0 + ':' + PROF.cur : KEY0;
   const saveProf = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch (e) {} };
   let teacher = (() => { try { return localStorage.getItem(TKEY) === '1'; } catch (e) { return false; } })();
@@ -14819,9 +14882,10 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     if (location.hash.replace('#', '') === 'class') home(); else route();
   }
   /* 先生用の画面のときだけ、いちばん上に出す帯 */
-  const tBar = () => isT() ? `<div class="tbar"><span class="tb-t"><b class="tb-tag">先生用</b><small>授業の進め方・答え・クラスの記録を表示しています</small></span><button class="btn" type="button" data-tleave="1">生徒用の画面にもどす</button></div>` : '';
+  const tBar = (on) => isT() ? `<div class="tbar"><span class="tb-t"><b class="tb-tag">先生用</b>${YBT() ? ybSwitch(on) : '<small>授業の進め方・答え・クラスの記録を表示しています</small>'}</span><button class="btn" type="button" data-tleave="1">生徒用の画面にもどす</button></div>` : '';
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-tleave]')) leaveTeacher();
+    if (e.target.closest('[data-tleave]')) { leaveTeacher(); if (YBT()) location.reload(); }
+    else if (e.target.closest('[data-ybsw]')) { const v = e.target.closest('[data-ybsw]').dataset.ybsw; if (v === 'teach') ybTeach(); else studentsPage(); }
     else if (e.target.closest('[data-tenter]')) enterTeacher();
     else if (e.target.closest('[data-top]')) home();
   });
@@ -14933,6 +14997,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   const esc0 = v => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function bindWho() { $$('[data-who]').forEach(b => b.addEventListener('click', openWho)); }
   function openWho() {
+    if (YB()) { ybWho(); return; }
     const list = [{ id: '', name: (PROF.list.find(x => x.id === '') || {}).name || prefs.name || '' }].concat(PROF.list.filter(x => x.id !== ''));
     const m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${R('この端末{たんまつ}を使{つか}う人{ひと}')}</h3>
@@ -15431,6 +15496,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   }
   function teachPage(n) {
     if (!isT()) { sessionPage(n); return; }
+    try { localStorage.setItem('miradas-teach-last', CUR.id + ':' + n); } catch (e) {}
+    if (YBT() && !window.YOBI.T.cache) window.YOBI.T.isTeacher().then(ok => ok && window.YOBI.T.students().then(() => { const m = document.querySelector('.tk-grp'); if (m && document.querySelector('.tk')) teachPage(n); }).catch(() => {}));
     n = Math.max(1, Math.min(CUR.course.sessions.length || 8, +n || 1));
     stopAll(); setHash(HP('tk' + n)); document.body.classList.remove('in-lesson'); applyFuri();
     clearInterval(tkTimer);
@@ -15440,7 +15507,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const cur = () => stages[T.i], txt = () => TX[cur().k] || { say: '', do: '', kid: '', kidH: '' };
     app.innerHTML = `<div class="tk" style="--cc:${CUR.color || '#1d3a78'}">
       <header class="tk-hd">
-        <button class="back" type="button" id="tkBack">← もどる</button>
+        <button class="back" type="button" id="tkBack">← もどる</button>${YBT() ? ybSwitch('teach') : ''}
         <div class="tk-ti"><small>${P(CUR.tag || '')}　${P(CUR.course.name)}</small><b>第${n}回　${P(sess.t)}</b></div>
         <label class="tk-sel"><span class="vh">回をえらぶ</span><select id="tkN">${CUR.course.sessions.map((x, k) => `<option value="${k + 1}"${k + 1 === n ? ' selected' : ''}>第${k + 1}回</option>`).join('')}</select></label>
         <button class="tk-code" type="button" id="tkCode">合言葉 <b>${esc0(codeOf(CUR, n))}</b></button>
@@ -15488,7 +15555,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         ${t.do ? `<div class="tk-do"><small>進め方</small><p>${P(t.do)}</p></div>` : ''}
         ${st.k === 'pre' && plv ? `<button class="btn go" type="button" id="tkLesson2">${icon('present', 24)}<span>事前学習をひらく</span></button>` : ''}
         ${st.k === 'sim' ? `<button class="btn go" type="button" id="tkCards2">${icon('idcard', 24)}<span>企業カードをひらく</span></button>` : ''}
-        ${st.s && !P(t.do).includes(P(st.s)) ? `<p class="tk-note">${P(st.s)}</p>` : ''}</div>`;
+        ${st.s && !P(t.do).includes(P(st.s)) ? `<p class="tk-note">${P(st.s)}</p>` : ''}</div>${ybGroups(st.k, n)}`;
       const l2 = $('#tkLesson2'); if (l2) l2.addEventListener('click', openLesson);
       const c2 = $('#tkCards2'); if (c2) c2.addEventListener('click', () => cardsPage());
       const pj = $('.tk-pj'); if (pj) pjPaint(pj);
@@ -15547,17 +15614,20 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const r0 = J.r, nSl = plv ? plv.slides.length : 0;
     const preMeta = J.pre === 'done' ? 'できた' : J.pre === 'go' ? `とちゅう（${Math.min(nSl, (r0.idx || 0) + 1)}／${nSl}）` : J.pre === 'soon' ? 'じゅんびちゅう' : '15分{ふん}';
     const row = (k, no, title, sub, meta, attrs, dis) => `<button class="v3-sr${J.next === k ? ' next' : ''}${J[k] === 'done' ? ' ok' : ''}" type="button" ${attrs}${dis ? ' disabled' : ''}><span class="no">${J[k] === 'done' ? '✓' : no}</span><span class="tx"><b>${R(title)}</b><small>${R(sub)}</small></span><span class="mt">${R(meta)}</span></button>`;
-    const x = J.next ? { c: CUR, n, k: J.next, j: J, t: s.t } : null, lab = v3Label(x);
+    const MO = ybModes(), od = !MO || MO.includes('od'), bkL = MO && MO.includes('bk') ? bookLink(n) : '';
+    const nextK = MO && !od && J.next === 'pre' ? (J.inq !== 'done' ? 'inq' : J.inv !== 'done' ? 'inv' : '') : J.next;
+    const x = nextK ? { c: CUR, n, k: nextK, j: J, t: s.t } : null, lab = v3Label(x);
     app.innerHTML = `<div class="page s1page" style="--sc:${SCOL[n]}">${tBar()}
       <div class="topbar"><button class="back" type="button" id="toList">← ${R(`${NS()}回{かい}の授業{じゅぎょう}`)}</button>${logoH()}</div>
       <div class="v3">
         <div class="v3-cov r">${sessThumb(n, '')}</div>
-        <div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}`)}</small><h1 class="v3-h1" style="line-height:1.4">${R(s.t)}</h1></div>
+        <div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}`)}</small><h1 class="v3-h1" style="line-height:1.4">${R(s.t)}</h1>${MO ? ybModeChips() : ''}</div>
+        ${MO && MO.includes('sl') && !od ? `<div class="yb-slide">${icon('present', 40)}<b>${R('前{まえ}のスクリーンを見{み}てね')}</b><small>${R('今日{きょう}は先生{せんせい}がスライドを映{うつ}すよ。この画面{がめん}では、探究{たんきゅう}とふりかえりを使{つか}うよ。')}</small></div>` : ''}
         ${x ? `<button class="v3-go" type="button" data-v3go="1">▶ ${R(lab[0])}${lab[1] ? `<small>${R(lab[1])}</small>` : ''}</button>` : `<p class="v3-lbl" style="margin:0">${R('この回{かい}は、ぜんぶできたよ！')}</p>`}
         <section class="v3-steps" aria-label="この回でやること">
-          ${row('pre', 1, kiso ? 'じぜん学習{がくしゅう}' : '事前{じぜん}学習{がくしゅう}', 'スライドを見{み}て、問題{もんだい}にこたえる', preMeta, plv ? `data-start="${plv.key}" data-mode="${J.pre === 'go' ? 'resume' : 'fresh'}"` : '', !plv)}
-          ${row('inq', 2, kiso ? 'たんきゅう' : '探究{たんきゅう}学習{がくしゅう}', '自分{じぶん}の考{かんが}えをワークシートに書{か}く', J.inq === 'done' ? 'できた' : J.wsAll ? `${J.wsN}／${J.wsAll}` : 'ワークシート', `data-ws="${n}"`)}
-          ${row('inv', 3, kiso ? 'おうえん' : '投資{とうし}', kiso ? 'おうえんしたい会社{かいしゃ}をカードにする' : '気{き}になる会社{かいしゃ}を企業{きぎょう}カードにする', J.inv === 'done' ? 'できた' : J.inv === 'go' ? 'とちゅう' : (kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード'), `data-jycard="${n}"`)}
+          ${MO ? ybRows(n, J, plv, preMeta, row, kiso, bkL) : row('pre', 1, kiso ? 'じぜん学習{がくしゅう}' : '事前{じぜん}学習{がくしゅう}', 'スライドを見{み}て、問題{もんだい}にこたえる', preMeta, plv ? `data-start="${plv.key}" data-mode="${J.pre === 'go' ? 'resume' : 'fresh'}"` : '', !plv)}
+          ${MO ? '' : row('inq', 2, kiso ? 'たんきゅう' : '探究{たんきゅう}学習{がくしゅう}', '自分{じぶん}の考{かんが}えをワークシートに書{か}く', J.inq === 'done' ? 'できた' : J.wsAll ? `${J.wsN}／${J.wsAll}` : 'ワークシート', `data-ws="${n}"`)}
+          ${row('inv', MO ? '★' : 3, kiso ? 'おうえん' : '投資{とうし}', kiso ? 'おうえんしたい会社{かいしゃ}をカードにする' : '気{き}になる会社{かいしゃ}を企業{きぎょう}カードにする', J.inv === 'done' ? 'できた' : J.inv === 'go' ? 'とちゅう' : (kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード'), `data-jycard="${n}"`)}
         </section>
         ${plv && J.pre === 'done' ? `<div class="v3-sub"><button type="button" data-test="${plv.key}">${R('確認{かくにん}テスト')}</button><button type="button" data-done="${plv.key}">${R('ふりかえり')}</button>${J.cds.length ? `<button type="button" data-jyinv="${J.cds[0].id}">${R('投資{とうし}へ')}</button>` : ''}</div>` : ''}
         ${toolsHTML()}
@@ -15572,6 +15642,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     bindSessNav();
     $$('[data-go1]').forEach(b => b.addEventListener('click', () => sessionPage(1)));
     $$('[data-bkp]').forEach(b => b.addEventListener('click', () => bookView(CUR.id, +b.dataset.bkp)));
+    $$('[data-wsq]').forEach(b => b.addEventListener('click', () => worksheetPage(+b.dataset.wsq, true)));
     $$('[data-start]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.start, r = rec(k);
       if (b.dataset.mode === 'fresh') { r.idx = 0; save(); }
@@ -16423,7 +16494,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
      ・株価は生徒が授業ごとに調べて入れる（あとから invest/prices.json の自動の値を足せる作り）
      ・買う・売るには理由が必要。株価が上がった人を正解にしない
      ======================================================= */
-  const CASH0 = 1000000;
+  let CASH0 = 1000000;
+  { const st = window.YOBI && window.YOBI.settings && window.YOBI.settings(); if (st && st.money > 0) CASH0 = st.money; }
   const INV = () => { const v = DB.inv = DB.inv || {}; v.cards = v.cards || []; v.prices = v.prices || {}; v.trades = v.trades || []; return v; };
   const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
   const IND = [
@@ -16919,14 +16991,15 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           ${LIST.length ? `<ul class="mn-curs">${LIST.map(c => `<li><button type="button" data-mcur="${c.id}" class="${c === CUR ? 'now' : ''}"${c === CUR ? ' aria-current="true"' : ''}>${R(c.course.name.split('｜').pop())}</button></li>`).join('')}</ul>` : ''}
         </div></details>
         <details class="mn-acc"><summary><span class="ic">${icon('present', 28)}</span><b>${R('学{まな}び方{かた}')}</b></summary><div class="mn-accb">${talkHTML()}</div></details>
-        <details class="mn-acc"><summary><span class="ic">${icon('person', 28)}</span><b>${R('使{つか}う人{ひと}')}</b></summary><div class="mn-accb">
+        ${YB() ? `<details class="mn-acc"><summary><span class="ic">${icon('person', 28)}</span><b>${R('ログイン中{ちゅう}')}：${esc0(curName())}</b></summary><div class="mn-accb">
+          <div class="mn-row"><span>${ybModeChips()}</span><button class="btn" type="button" id="mnOut">${R('この端末{たんまつ}からログアウト')}</button></div>
+        </div></details>` : `<details class="mn-acc"><summary><span class="ic">${icon('person', 28)}</span><b>${R('使{つか}う人{ひと}')}</b></summary><div class="mn-accb">
           <div class="mn-row"><span>${curName() ? esc0(curName()) + R(' さん') : R('（名前{なまえ}なし）')}</span><button class="btn" type="button" id="mnWho">${R('名前{なまえ}・使{つか}う人{ひと}をかえる')}</button></div>
-        </div></details>
+        </div></details>`}
         <details class="mn-acc"><summary><span class="ic">${icon('light', 28)}</span><b>${R('見{み}え方{かた}')}</b></summary><div class="mn-accb">
           <div class="mn-row"><span>${R('文字{もじ}の大{おお}きさ')}</span>${seg('fs', prefs.fs === 'l' ? 'l' : 'm', [['m', 'ふつう'], ['l', '大{おお}きく']])}</div>
           <div class="mn-row"><span>${R('ふりがな')}</span>${seg('furi', prefs.furi ? 1 : 0, [[1, 'つける'], [0, 'なし']])}</div>
         </div></details>
-        ${window.YOBI && window.YOBI.me() ? `<section class="mn-sec mn-me"><p>${R('ログイン中{ちゅう}')}：<b>${esc0(window.YOBI.me().nick)}</b><small>${esc0(window.YOBI.me().cls || '')}</small></p><button class="btn" type="button" id="mnOut">${R('この端末{たんまつ}からログアウト')}</button></section>` : ''}
         <details class="mn-acc"><summary><span class="ic">${icon('clip', 28)}</span><b>${R('学{まな}びの記録{きろく}')}</b></summary><div class="mn-accb">
           <div class="mn-row"><span>${R('記録{きろく}はこの端末{たんまつ}の中{なか}に保存{ほぞん}されます。先生{せんせい}にわたすときは、ファイルに書{か}き出{だ}そう。')}</span><button class="btn" type="button" id="mnOut">${R('記録{きろく}を書{か}き出{だ}す')}</button></div>
         </div></details>
@@ -16939,10 +17012,10 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       </div>
     </div>`;
     $('#mnGrade').addEventListener('click', gradePick);
-    { const mo = $('#mnOut'); if (mo) mo.addEventListener('click', async () => { const ok = await modal(`<h3>${R('ログアウトしますか？')}</h3><p>${R('記録{きろく}は保存{ほぞん}されています。つぎは、クラスコード・なまえ・ばんごうで入{はい}ります。')}</p>`, [{ t: 'もどる', v: 0 }, { t: 'ログアウト', v: 1, go: 1 }]); if (ok) window.YOBI.logout(); }); }
+    { const mo = $('#mnOut'); if (mo) mo.addEventListener('click', () => ybOut()); }
     { const b1 = $('#mnBook'); if (b1) b1.addEventListener('click', () => shelf()); const b2 = $('#mnRev'); if (b2) b2.addEventListener('click', () => reviewPage()); }
     $$('[data-mcur]').forEach(b => b.addEventListener('click', () => { setCur(CURS.find(c => c.id === b.dataset.mcur)); course('sessions'); }));
-    $('#mnWho').addEventListener('click', openWho);
+    { const w = $('#mnWho'); if (w) w.addEventListener('click', openWho); }
     $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set, v = b.dataset.v;
       if (k === 'fs') { prefs.fs = v; applyFs(); } else { prefs.furi = v === '1'; } save(); menuPage(); }));
     $('#mnOut').addEventListener('click', exportRec);
@@ -18133,6 +18206,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   let CLS = (() => { try { return JSON.parse(sessionStorage.getItem(CKEY) || '[]'); } catch (e) { return []; } })();
   let clsNo = 0;
   const saveCls = () => { try { sessionStorage.setItem(CKEY, JSON.stringify(CLS)); } catch (e) {} };
+  let CLS_FILE = false;   // DB版でも「ファイルから読みこむ」画面を使うとき true
   function stuSes(d, n) {
     const lv = lessonFor(n); if (!lv) return null;
     const r = ((d.db || {}).levels || {})[lv.key]; if (!r) return null;
@@ -18161,7 +18235,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     stopAll(); setHash('class'); document.documentElement.dataset.furi = 'off';
     const ns = CUR.course.sessions.map((_, k) => k + 1);
     const secs = ns.map(n => ({ n, items: stuWs(d, n), s: stuSes(d, n) })).filter(x => x.items && x.items.some(y => y.a));
-    app.innerHTML = `<div class="page cls">${tBar()}<div class="topbar noprint"><button class="back" type="button" id="stuBack">← クラスの一覧</button>${logoH()}</div>
+    app.innerHTML = `<div class="page cls">${tBar()}<div class="topbar noprint"><button class="back" type="button" id="stuBack">← ${YBT() && !CLS_FILE ? '生徒一覧' : 'クラスの一覧'}</button>${logoH()}</div>
       <header class="c-head"><span class="cover-sub">講師用<span class="lvchip">${ESC(PLAIN(CUR.course.no))}</span></span><h1>${ESC(d.name || '（名前なし）')} さんのワークシート</h1>
         <small class="c-target">${d.exportedAt ? '書き出した日：' + ESC(MoneyMapDefault.dateLabel(d.exportedAt)) : ''}</small></header>
       <div class="cls-chips noprint">${CLS.map((x, k) => `<button type="button" data-stu="${k}" class="${k === i ? 'on' : ''}">${ESC(x.name || '（名前なし）')}</button>`).join('')}</div>
@@ -18171,14 +18245,209 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <ol class="stu-ws">${x.items.map((y, k) => !y.a ? '' : `<li><div class="q"><span class="n">${k + 1}</span><span class="tg2 ${y.look ? 'tg-lk' : 'tg-th'}">${y.look ? '穴うめ' : '自分の考え'}</span>${y.look ? '' : `<b>${ESC(y.q)}</b>`}${y.ok === true ? '<em class="ok">○</em>' : y.ok === false ? '<em class="ng">×</em>' : ''}</div><p>${ESC(y.a)}</p></li>`).join('')}</ol>${x.items.length - wn ? `<p class="stu-rest">まだ書いていない問い：${x.items.length - wn}問</p>` : ''}</details>`; }).join('')
         : '<section class="panel sheet"><p class="note">この生徒の記録には、まだワークシートの答えがありません（またはこのカリキュラムにワークシートのある回がありません）。</p></section>'}
     </div>`;
-    $('#stuBack').addEventListener('click', () => classView());
+    $('#stuBack').addEventListener('click', () => (YBT() && !CLS_FILE ? studentsPage(CLS[i] && CLS[i]._sid) : classView()));
     $$('[data-stu]').forEach(b => b.addEventListener('click', () => stuView(+b.dataset.stu)));
     scrollTop();
   }
   const stuMap = (d, slot) => { const m = d.maps && d.maps.maps && d.maps.maps[slot]; return m && (m.nodes || []).length ? { nodes: m.nodes.length, edges: (m.edges || []).length, why: (m.edges || []).filter(e => (e.why || '').trim()).length } : null; };
   const ESC = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  /* =======================================================
+     DB版（GitHub Pages）：ログイン・授業形態・生徒一覧・生徒登録
+     window.YOBI（sync.js）があるときだけ使う。クラス名は yb-
+     ======================================================= */
+  const YB = () => !!(window.YOBI && window.YOBI.me && window.YOBI.me());
+  const YBT = () => !!window.YOBI;
+  window.MIRADAS_ENTER_TEACHER = () => enterTeacher(() => studentsPage());
+  const YB_MODE = { od: ['オンデマンド', '動画・スライドと専用ワークシート'], sl: ['スライド', 'スライドだけ。先生が映す'], bk: ['教科書', '教科書を見ながら授業'] };
+  const ybModes = () => { if (!YB()) return null; const st = window.YOBI.settings(); const m = st && Array.isArray(st.modes) ? st.modes.filter(k => YB_MODE[k]) : []; return m.length ? m : null; };
+  const ybChip = k => `<span class="yb-chip m-${k}">${YB_MODE[k][0]}</span>`;
+  const ybModeChips = () => { const m = ybModes(); return m ? `<span class="yb-chips">${m.map(ybChip).join('')}</span>` : ''; };
+  window.addEventListener('yobi-settings', () => { if (/^#?(s\d|home|$)/.test(location.hash.replace(/^#[a-z]+:/, '#'))) route(); });
+  /* 各回のページの「この回でやること」：形態ごとの並び */
+  function ybRows(n, J, plv, preMeta, row, kiso, bkL) {
+    const MO = ybModes(), out = []; let no = 1;
+    if (MO.includes('od')) {
+      out.push(row('pre', no++, '動画{どうが}・スライドで学{まな}ぶ', '自分{じぶん}で見{み}て、問題{もんだい}にこたえる（オンデマンド）', preMeta, plv ? `data-start="${plv.key}" data-mode="${J.pre === 'go' ? 'resume' : 'fresh'}"` : '', !plv));
+      if (J.wsAll) out.push(`<button class="v3-sr" type="button" data-ws="${n}"><span class="no">${no++}</span><span class="tx"><b>${R('オンデマンド用{よう}ワークシート')}</b><small>${R('穴{あな}うめと、自分{じぶん}の考{かんが}え')}</small></span><span class="mt">${R(`${J.wsN}／${J.wsAll}`)}</span></button>`);
+    }
+    if (MO.includes('bk') && !bkL) out.push(`<button class="v3-sr" type="button" disabled><span class="no">${no++}</span><span class="tx"><b>${R('教科書{きょうかしょ}を読{よ}む')}</b><small>${R('この級{きゅう}の教科書{きょうかしょ}は、じゅんびちゅう')}</small></span><span class="mt">${R('じゅんびちゅう')}</span></button>`);
+    if (MO.includes('bk') && bkL) out.push(`<button class="v3-sr" type="button" data-bkp="${(bkL.match(/data-bkp="(\d+)"/) || [])[1] || 4}"><span class="no">${no++}</span><span class="tx"><b>${R('教科書{きょうかしょ}を読{よ}む')}</b><small>${R(PLAIN((bkL.match(/（[^）]*）/) || [''])[0]))}</small></span><span class="mt">${R('教科書{きょうかしょ}')}</span></button>`);
+    out.push(`<button class="v3-sr${J.next === 'inq' ? ' next' : ''}${J.inq === 'done' ? ' ok' : ''}" type="button" data-wsq="${n}"><span class="no">${J.inq === 'done' ? '✓' : no++}</span><span class="tx"><b>${R(kiso ? 'たんきゅう' : '探究{たんきゅう}学習{がくしゅう}')}</b><small>${R('授業{じゅぎょう}で先生{せんせい}と一緒{いっしょ}にやるよ')}</small></span><span class="mt">${R(J.inq === 'done' ? 'できた' : '授業{じゅぎょう}で')}</span></button>`);
+    return out.join('');
+  }
+  /* 名前チップ・メニュー：ログイン中の名前と、番号つきのログアウト */
+  function ybWho() {
+    modal(`<h3>${R('ログイン中{ちゅう}')}：${esc0(curName())}</h3>${ybModeChips()}<p>${R('ほかの人{ひと}に交代{こうたい}するときは、ログアウトしてね。自分{じぶん}の番号{ばんごう}が必要{ひつよう}だよ。')}</p>`,
+      [{ t: 'とじる', v: 0 }, { t: 'ログアウト', v: 1 }]).then(v => { if (v) ybOut(); });
+  }
+  function ybOut() {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<form class="sheet tgate" role="dialog" aria-modal="true"><h3>${R('この端末{たんまつ}からログアウト')}</h3>
+      <p>${R('記録{きろく}は保存{ほぞん}されているよ。たしかめのため、自分{じぶん}の4けたの番号{ばんごう}を入{い}れてね。')}</p>
+      <label class="tg-f"><span>${R('4けたの番号{ばんごう}')}</span><input id="ybPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+      <p class="tg-err" id="ybErr" role="alert" hidden></p>
+      <div class="row"><button class="btn" type="button" data-x="1">${R('やめる')}</button><button class="btn go" type="submit">${R('ログアウト')}</button></div></form>`;
+    document.body.appendChild(m); const f = m.querySelector('form'), inp = m.querySelector('#ybPin'), er = m.querySelector('#ybErr');
+    setTimeout(() => inp.focus(), 30);
+    m.querySelector('[data-x]').addEventListener('click', () => m.remove());
+    f.addEventListener('submit', async e => { e.preventDefault(); const b = f.querySelector('[type=submit]'); b.disabled = true;
+      const r = await window.YOBI.logout(inp.value.trim()); if (r && r.error) { er.hidden = false; er.textContent = r.error; b.disabled = false; inp.select(); } });
+  }
+  /* 先生：授業する／生徒を見る */
+  const ybSwitch = on => `<span class="yb-sw" role="group" aria-label="先生の画面"><button type="button" data-ybsw="teach" class="${on === 'teach' ? 'on' : ''}" aria-pressed="${on === 'teach'}">授業する</button><button type="button" data-ybsw="stu" class="${on === 'stu' ? 'on' : ''}" aria-pressed="${on === 'stu'}">生徒を見る</button></span>`;
+  function ybTeach() {
+    let last = ''; try { last = localStorage.getItem('miradas-teach-last') || ''; } catch (e) {}
+    const [cid, n] = last.split(':'); const c = CURS.find(x => x.id === cid);
+    if (c) setCur(c); else if (!CUR && CURS[0]) setCur(CURS[0]);
+    teachPage(+n || 1);
+  }
+  /* 講師用画面：この時間、生徒は（形態ごと） */
+  function ybGroups(k, n) {
+    const list = YBT() && window.YOBI.T.cache; if (!list || !list.length) return YBT() ? '<div class="tk-grp"></div>' : '';
+    const all = k === 'inq' || k === 'share';
+    const bk = bookLink(n), pg = (bk.match(/（([^）]*)）/) || [])[1] || '';
+    const doing = { od: k === 'pre' ? '動画・スライドを自分で見て、問題にこたえる' : 'オンデマンド用ワークシートを自分のペースで', sl: '先生が映すスライドを見る', bk: pg ? `教科書（${pg}）を開いて読む` : '教科書を開いて読む' };
+    const g = ['od', 'sl', 'bk'].map(m => ({ m, who: list.filter(s => (s.modes || []).includes(m)) })).filter(x => x.who.length);
+    return `<div class="tk-grp"><h3>この時間、生徒は</h3>${all ? `<p class="tk-all">全員いっしょに：先生が進める${k === 'inq' ? '探究学習' : 'ふり返り'}</p>` : ''}
+      ${g.map(x => `<div class="tk-g"><div>${ybChip(x.m)}<b>${x.who.length}人</b></div>${all ? '' : `<p>${doing[x.m]}</p>`}<small>${x.who.map(s => esc0(s.nickname)).join('・')}</small></div>`).join('')}</div>`;
+  }
+  /* ---------- 生徒一覧（生徒を見る） ---------- */
+  const yen0 = v => (+v || 0).toLocaleString('ja-JP') + '円';
+  const ybGrade = id => { const g = GRADES.find(x => x.id === id); return g ? PLAIN(g.t) : id; };
+  const ybDays = t => { if (!t) return null; return Math.floor((Date.now() - Date.parse(t)) / 86400000); };
+  const ybAgo = t => { const d = ybDays(t); return d == null ? 'まだ' : d <= 0 ? 'きょう' : d === 1 ? 'きのう' : d + '日前'; };
+  const ybRec = s => { const ls = (s.data && s.data.ls) || {}; const P = k => { try { return JSON.parse(ls[k] || 'null'); } catch (e) { return null; } }; return { db: P('miradas-money01-v1') || {}, maps: P('miradas-moneymap-v1') || { maps: {} } }; };
+  const ybDone = s => Object.values((ybRec(s).db.levels) || {}).filter(r => r && r.done).length;
+  let ybSel = null, ybQ = '', ybF = 'all';
+  async function studentsPage(selId) {
+    if (!isT()) { enterTeacher(() => studentsPage(selId)); return; }
+    stopAll(); setHash('students'); document.body.classList.remove('in-lesson'); document.documentElement.dataset.furi = 'off';
+    app.innerHTML = `<div class="page yb">${tBar('stu')}<div class="yb-wrap"><p class="note">読みこみ中…</p></div></div>`; scrollTop();
+    if (!(await window.YOBI.T.ensure())) { app.innerHTML = `<div class="page yb">${tBar('stu')}<div class="yb-wrap"><h1>生徒一覧</h1><p class="note">先生のアカウントで入ると、生徒の登録と記録が見られます。</p><button class="btn go" type="button" id="ybIn">先生のログイン</button></div></div>`; $('#ybIn').addEventListener('click', () => studentsPage()); return; }
+    let list; try { list = await window.YOBI.T.students(); } catch (e) { app.querySelector('.yb-wrap').innerHTML = '<p class="note">読みこめませんでした。インターネットをたしかめて、もう一度開いてください。</p>'; return; }
+    if (!list.length) { regPage(true); return; }
+    if (selId) ybSel = selId; if (!list.some(s => s.student_id === ybSel)) ybSel = list[0].student_id;
+    ybPaint(list);
+  }
+  function ybPaint(list) {
+    const week = list.filter(s => { const d = ybDays(s.updated_at); return d != null && d < 7 && s.data && s.data.ls; }).length;
+    const care = list.filter(s => { const d = ybDays(s.updated_at); return d == null || d >= 7 || !(s.data && s.data.ls); });
+    const grades = [...new Set(list.map(s => s.grade))];
+    const shown = list.filter(s => (!ybQ || s.nickname.includes(ybQ)) && (ybF === 'all' || (ybF === 'care' ? care.includes(s) : s.grade === ybF)));
+    const sel = list.find(s => s.student_id === ybSel) || list[0];
+    const row = s => { const dn = ybDone(s), pct = Math.min(100, Math.round(dn / 8 * 100));
+      return `<button type="button" class="yb-row${s === sel ? ' on' : ''}" data-yb="${esc0(s.student_id)}"><span class="yb-av">${esc0(s.nickname.slice(0, 1))}</span>
+        <span class="yb-nm"><b>${esc0(s.nickname)}</b><small>${ybGrade(s.grade)}・${ybAgo(s.updated_at)}・クリア${dn}回</small><span class="yb-chips">${(s.modes || []).map(ybChip).join('') || '<small class="yb-none">形態なし</small>'}</span></span>
+        <span class="yb-mn"><small>初期資金</small><b>${yen0(s.money)}</b></span>
+</button>`; };
+    app.innerHTML = `<div class="page yb">${tBar('stu')}<div class="yb-wrap">
+      <div class="yb-hd"><div><small>本山校</small><h1>生徒一覧 <span>${list.length}人</span></h1></div>
+        <button class="btn" type="button" id="ybCode">教室コード</button><button class="btn go" type="button" id="ybReg">＋ 生徒を登録</button></div>
+      <div class="yb-tiles"><div><small>今週やった</small><b>${week}<span> / ${list.length}人</span></b></div><div class="warn"><small>声をかけたい</small><b>${care.length}<span> 人</span></b></div><div><small>クリアした回（合計）</small><b>${list.reduce((a, s) => a + ybDone(s), 0)}<span> 回</span></b></div></div>
+      <div class="yb-main">
+        <section class="yb-list">
+          <div class="yb-filter"><label class="vh" for="ybQ">名前でさがす</label><input id="ybQ" placeholder="名前でさがす" value="${esc0(ybQ)}">
+            ${[['all', 'すべて']].concat(grades.map(g => [g, ybGrade(g)]), [['care', '声をかけたい']]).map(([k, t]) => `<button type="button" data-ybf="${k}" class="${ybF === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+          <div class="yb-tbl">${shown.map(row).join('') || '<p class="note">あてはまる生徒がいません。</p>'}</div>
+        </section>
+        <aside class="yb-side" aria-label="生徒の設定" id="ybSide"></aside>
+      </div></div></div>`;
+    ybSide(sel, list);
+    $$('[data-yb]').forEach(b => b.addEventListener('click', () => { ybSel = b.dataset.yb; ybPaint(list); }));
+    $$('[data-ybf]').forEach(b => b.addEventListener('click', () => { ybF = b.dataset.ybf; ybPaint(list); }));
+    $('#ybQ').addEventListener('change', e => { ybQ = e.target.value.trim(); ybPaint(list); });
+    $('#ybReg').addEventListener('click', () => regPage());
+    $('#ybCode').addEventListener('click', async () => { const c = await window.YOBI.T.code(); modal(`<div class="tk-bigcode"><small>教室コード</small><b>${esc0(c)}</b><p>生徒の端末で、最初に1回だけ入れます。生徒にわたす番号の紙にも書いてあります。</p></div>`, [{ t: 'とじる', v: 0 }]); });
+  }
+  function ybSide(s, list) {
+    const box = $('#ybSide'); if (!box || !s) return;
+    const st = { modes: (s.modes || []).slice(), money: s.money, grade: s.grade };
+    const draw = () => {
+      box.innerHTML = `<small>えらんだ生徒</small><h2>${esc0(s.nickname)}</h2>
+        <h3>授業形態（いくつでも）</h3>
+        <div class="yb-tg">${Object.keys(YB_MODE).map(k => `<button type="button" data-ybm="${k}" class="m-${k}${st.modes.includes(k) ? ' on' : ''}" aria-pressed="${st.modes.includes(k)}"><b>${YB_MODE[k][0]}</b><small>${YB_MODE[k][1]}</small><i>${st.modes.includes(k) ? 'ON' : 'OFF'}</i></button>`).join('')}</div>
+        <p class="yb-cap">探究学習は、どの形態でも先生が進めます。</p>
+        <h3>級</h3><label class="vh" for="ybG">級</label><select id="ybG">${GRADES.map(g => `<option value="${g.id}"${g.id === st.grade ? ' selected' : ''}>${PLAIN(g.t)}</option>`).join('')}</select>
+        <h3>投資の初期資金</h3>
+        <div class="yb-money"><label class="vh" for="ybM">初期資金（円）</label><input id="ybM" inputmode="numeric" value="${(+st.money).toLocaleString('ja-JP')}"><span>円</span></div>
+        <div class="yb-pre">${[10000, 100000, 1000000].map(v => `<button type="button" data-ybp="${v}" class="${+st.money === v ? 'on' : ''}">${v / 10000}万円</button>`).join('')}</div>
+        <div class="yb-act"><button class="btn go" type="button" id="ybSave">保存</button></div>
+        <details class="yb-more"><summary>記録をくわしく見る</summary><p>ワークシートの答え・クリアした回を、回ごとに見られます。</p><button class="btn" type="button" id="ybRec">ワークシートを見る</button></details>
+        <details class="yb-more"><summary>番号・その他</summary><div class="yb-act"><button class="btn" type="button" id="ybPin">番号をリセット</button><button class="btn quiet" type="button" id="ybArc">一覧からはずす</button></div></details>`;
+      $$('[data-ybm]', box).forEach(b => b.addEventListener('click', () => { const k = b.dataset.ybm; st.modes = st.modes.includes(k) ? st.modes.filter(x => x !== k) : st.modes.concat(k); draw(); }));
+      $$('[data-ybp]', box).forEach(b => b.addEventListener('click', () => { st.money = +b.dataset.ybp; draw(); }));
+      $('#ybM', box).addEventListener('change', e => { const v = +String(e.target.value).replace(/[^\d]/g, ''); if (v >= 1000 && v <= 100000000) st.money = v; draw(); });
+      $('#ybG', box).addEventListener('change', e => { st.grade = e.target.value; });
+      $('#ybSave', box).addEventListener('click', async e => { e.target.disabled = true;
+        try { await window.YOBI.T.update(s.student_id, { modes: st.modes, money: st.money, grade: st.grade }); Object.assign(s, { modes: st.modes, money: st.money, grade: st.grade }); toast('保存しました（生徒が次に開いたときに変わります）'); ybPaint(list); }
+        catch (x) { toast('保存できませんでした'); e.target.disabled = false; } });
+      $('#ybRec', box).addEventListener('click', () => { CLS = list.map(x => Object.assign({ app: 'miradas-money01', ver: 2, name: x.nickname, exportedAt: x.updated_at, _sid: x.student_id }, ybRec(x))); saveCls(); CLS_FILE = false;
+        const g = cursOf(s.grade)[0]; if (g && gradeOf(CUR) !== s.grade) setCur(g); stuView(list.indexOf(s)); });
+      $('#ybPin', box).addEventListener('click', async () => { const pin = String(Math.floor(1000 + Math.random() * 9000));
+        if (!(await modal(`<h3>${esc0(s.nickname)} さんの番号を変えますか？</h3><p>新しい番号は <b style="font-size:24px;letter-spacing:.1em">${pin}</b> です。生徒に伝えてください。</p>`, [{ t: 'やめる', v: 0 }, { t: '変える', v: 1, go: 1 }]))) return;
+        try { await window.YOBI.T.resetPin(s.student_id, pin); toast('番号を変えました：' + pin); } catch (x) { toast('変えられませんでした'); } });
+      $('#ybArc', box).addEventListener('click', async () => {
+        if (!(await modal(`<h3>${esc0(s.nickname)} さんを一覧からはずしますか？</h3><p>記録は消えません。あとで戻すときは管理者に連絡してください。</p>`, [{ t: 'やめる', v: 0 }, { t: 'はずす', v: 1 }]))) return;
+        try { await window.YOBI.T.update(s.student_id, { archived: true }); ybSel = null; studentsPage(); } catch (x) { toast('できませんでした'); } });
+    };
+    draw();
+  }
+  /* ---------- 生徒登録 ---------- */
+  function regPage(first) {
+    if (!isT()) { enterTeacher(() => regPage(first)); return; }
+    stopAll(); setHash('register'); document.documentElement.dataset.furi = 'off';
+    const pin = () => String(Math.floor(1000 + Math.random() * 9000));
+    const rows = [0, 1, 2].map(() => ({ nickname: '', grade: (window.YOBI.T.cache || [])[0] ? window.YOBI.T.cache[0].grade : 'kiso', pin: pin(), modes: ['od'], money: 1000000 }));
+    const draw = () => {
+      app.innerHTML = `<div class="page yb">${tBar('stu')}<div class="yb-wrap yb-reg">
+        ${first ? '' : '<button class="back" type="button" id="ybBack">← 生徒一覧</button>'}
+        <small class="yb-kick">${first ? 'まずはここから' : '生徒を追加'}</small><h1>生徒を登録しましょう</h1>
+        <p class="yb-lead">名前（ニックネーム）と級を入れます。番号は自動で決まります。授業形態と初期資金は、あとで生徒一覧から変えられます。</p>
+        <div class="yb-rt"><div class="yb-rh"><span>なまえ</span><span>級</span><span>番号</span><span>授業形態（いくつでも）</span><span>初期資金</span></div>
+          ${rows.map((r, i) => `<div class="yb-rr" data-r="${i}"><input aria-label="なまえ" data-f="nickname" maxlength="16" value="${esc0(r.nickname)}" placeholder="例：つむぎ">
+            <select aria-label="級" data-f="grade">${GRADES.map(g => `<option value="${g.id}"${g.id === r.grade ? ' selected' : ''}>${PLAIN(g.t)}</option>`).join('')}</select>
+            <input aria-label="番号" data-f="pin" inputmode="numeric" maxlength="4" value="${r.pin}" class="pin">
+            <span class="yb-tg mini">${Object.keys(YB_MODE).map(k => `<button type="button" data-rm="${k}" class="m-${k}${r.modes.includes(k) ? ' on' : ''}" aria-pressed="${r.modes.includes(k)}">${YB_MODE[k][0]}</button>`).join('')}</span>
+            <select aria-label="初期資金" data-f="money">${[10000, 100000, 1000000].map(v => `<option value="${v}"${v === r.money ? ' selected' : ''}>${yen0(v)}</option>`).join('')}</select></div>`).join('')}
+          <div class="yb-radd"><button type="button" class="btn" id="ybAdd">＋ 1人追加</button><button type="button" class="btn quiet" id="ybPaste">名前をまとめて貼りつけ</button></div></div>
+        <div class="yb-foot"><p>登録したら「番号の一覧」を印刷して、生徒にわたしてください。教室コードも書いてあります。</p><button class="btn go" type="button" id="ybDo">登録する</button></div>
+      </div></div>`;
+      $$('.yb-rr').forEach(el => { const r = rows[+el.dataset.r];
+        $$('[data-f]', el).forEach(inp => inp.addEventListener('change', () => { r[inp.dataset.f] = inp.dataset.f === 'money' ? +inp.value : inp.value.trim(); }));
+        $$('[data-rm]', el).forEach(b => b.addEventListener('click', () => { const k = b.dataset.rm; r.modes = r.modes.includes(k) ? r.modes.filter(x => x !== k) : r.modes.concat(k); b.classList.toggle('on'); b.setAttribute('aria-pressed', r.modes.includes(k)); }));
+      });
+      const bk = $('#ybBack'); if (bk) bk.addEventListener('click', () => studentsPage());
+      $('#ybAdd').addEventListener('click', () => { rows.push({ nickname: '', grade: rows[rows.length - 1].grade, pin: pin(), modes: rows[rows.length - 1].modes.slice(), money: rows[rows.length - 1].money }); draw(); });
+      $('#ybPaste').addEventListener('click', async () => { const t = await askText('名前を1行に1人ずつ（または「、」で区切って）', '', 400); if (!t) return;
+        t.split(/[\n、,，]/).map(x => x.trim()).filter(Boolean).forEach(nm => { const blank = rows.find(r => !r.nickname); if (blank) blank.nickname = nm.slice(0, 16); else rows.push({ nickname: nm.slice(0, 16), grade: rows[0].grade, pin: pin(), modes: rows[0].modes.slice(), money: rows[0].money }); }); draw(); });
+      $('#ybDo').addEventListener('click', async e => {
+        const ok = rows.filter(r => r.nickname); if (!ok.length) { toast('名前を入れてください'); return; }
+        if (ok.some(r => !/^[0-9]{4}$/.test(r.pin))) { toast('番号は数字4けたにしてください'); return; }
+        const dupIn = ok.map(r => r.nickname).filter((v, i, a) => a.indexOf(v) !== i); if (dupIn.length) { toast('同じ名前があります：' + dupIn[0]); return; }
+        e.target.disabled = true;
+        try { const res = await window.YOBI.T.add(ok); const dup = res.duplicates || []; const done = ok.filter(r => !dup.includes(r.nickname));
+          await window.YOBI.T.students(); ybPrint(done, dup);
+        } catch (x) { toast('登録できませんでした'); e.target.disabled = false; }
+      });
+    };
+    draw(); scrollTop();
+  }
+  async function ybPrint(done, dup) {
+    const code = await window.YOBI.T.code(), url = location.href.split('#')[0];
+    app.innerHTML = `<div class="page yb">${tBar('stu')}<div class="yb-wrap yb-reg">
+      <div class="noprint"><small class="yb-kick">登録できました</small><h1>${done.length}人を登録しました</h1>
+        ${dup.length ? `<p class="yb-warn">すでにいる名前なので登録しませんでした：${dup.map(esc0).join('、')}</p>` : ''}
+        <p class="yb-lead">この一覧を印刷して切りわけ、生徒にわたしてください。番号はこの画面を閉じると、もう表示されません（忘れたときは生徒一覧で番号をリセット）。</p>
+        <div class="yb-foot"><button class="btn" type="button" onclick="window.print()">印刷する</button><button class="btn go" type="button" id="ybToList">生徒一覧へ</button></div></div>
+      <div class="yb-slips">${done.map(r => `<div class="yb-slip"><b class="t">MIRADAS 事前学習</b><span>サイト：${esc0(url)}</span><span>教室コード：<b>${esc0(code)}</b></span><span>なまえ：<b>${esc0(r.nickname)}</b></span><span>番号：<b class="yb-pin">${esc0(r.pin)}</b></span><small>この紙はなくさないでね。番号はほかの人に見せないでね。</small></div>`).join('')}</div>
+    </div></div>`;
+    $('#ybToList').addEventListener('click', () => studentsPage());
+    scrollTop();
+  }
   function classView() {
     if (!isT()) { enterTeacher(classView); return; }
+    if (YBT() && !CLS_FILE) { studentsPage(); return; }
     stopAll(); setHash('class'); document.body.classList.remove('in-lesson'); document.documentElement.dataset.furi = 'off';
     const ns = [1, 2, 3, 4, 5, 6, 7, 8];
     if (!clsNo) { const last = ns.slice().reverse().find(n => CLS.some(d => { const x = stuSes(d, n); return x && x.started; })); clsNo = last || 1; }
@@ -18190,7 +18459,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <small class="c-target cs-hide">生徒が「記録をファイルに書き出す」で作ったファイル（.json）を、まとめて選んでください。ファイルはこの画面の中で読むだけで、どこにも送られません（このタブを閉じると一覧は消えます）。</small></header>
       <label class="cls-cursel noprint"><span>カリキュラム</span><select id="clsCur">${CURS.map(c => `<option value="${c.id}"${c === CUR ? ' selected' : ''}>${ESC(PLAIN(c.tag + ' ' + c.course.name))}</option>`).join('')}</select></label>
       <section class="panel sheet cls-load noprint"><div class="rec-acts">
-        ${window.YOBI ? `<button class="btn go" type="button" id="clsDb">${icon('school', 22)} クラスのDBから読みこむ</button>` : ''}<label class="btn${window.YOBI ? '' : ' go'}" for="clsIn">${icon('box', 22)} ${CLS.length ? 'ファイルを足す' : '記録ファイルを選ぶ'}</label><input id="clsIn" type="file" accept="application/json,.json" multiple hidden>
+<label class="btn go" for="clsIn">${icon('box', 22)} ${CLS.length ? 'ファイルを足す' : '記録ファイルを選ぶ'}</label><input id="clsIn" type="file" accept="application/json,.json" multiple hidden>
         ${CLS.length ? `<details class="cls-tools"><summary>…</summary><div><button class="btn" type="button" id="clsCsv">${icon('paper', 22)} CSVで保存</button><button class="btn" type="button" id="clsPrint">印刷する</button><button class="btn" type="button" id="clsClear">一覧を空にする</button></div></details>` : ''}</div>
         <small class="saved">${CLS.length ? `${CLS.length}人分` : '生徒が「先生に出す」で作ったファイルを、まとめて選びます。'}</small></section>`;
     if (!CLS.length) {
@@ -18283,7 +18552,6 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     scrollTop();
   }
   function bindCls() {
-    { const db = $('#clsDb'); if (db) db.addEventListener('click', async () => { const list = await window.YOBI.teacherPanel(); if (list) { CLS = list; saveCls(); clsNo = 0; classView(); toast(list.length + '人分を読みこみました'); } }); }
     { const cs = $('#clsCur'); if (cs) cs.addEventListener('change', () => { setCur(CURS.find(c => c.id === cs.value)); clsNo = 0; classView(); }); }
     $('#toIntro').addEventListener('click', () => { applyFuri(); course('intro'); });
     $('#clsIn').addEventListener('change', e => {
@@ -18714,6 +18982,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     else if (FT_IDS.includes(h) && h !== 'lesson') ftPage(h);
     else if (h === 'session1') session1();
     else if (h === 'class') { if (isT()) classView(); else { home(); enterTeacher(classView); } }
+    else if (h === 'students' && YBT()) { if (isT()) studentsPage(); else { home(); enterTeacher(() => studentsPage()); } }
+    else if (h === 'register' && YBT()) { if (isT()) regPage(); else { home(); enterTeacher(() => regPage()); } }
     else if (h === 'teacher') { home(); if (!isT()) enterTeacher(home); }
     else if (h === 'learn') learn();
     else if (h === 'menu') menuPage();
