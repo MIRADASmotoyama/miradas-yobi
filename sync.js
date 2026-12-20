@@ -41,7 +41,9 @@
 
   /* ---------- 保存（書いたら3秒後にまとめて送る） ---------- */
   let timer = null, busy = false, again = false;
-  const status = t => { const e = document.getElementById('yobiSt'); if (e) e.textContent = t; };
+  let stT = null;
+  /* 保存のようす：保存中・オフラインのときだけ出す。「保存ずみ」は2秒で消える */
+  const status = t => { const e = document.getElementById('yobiSt'); if (!e) return; e.textContent = t; e.classList.add('on'); e.classList.toggle('warn', /オフライン/.test(t)); clearTimeout(stT); if (t === '保存ずみ') stT = setTimeout(() => e.classList.remove('on'), 2000); };
   async function push() {
     if (!me() || isTeacher()) return;
     if (busy) { again = true; return; }
@@ -238,7 +240,7 @@
 #yobiT .yobi-card{max-height:90vh;overflow:auto;gap:10px}#yobiT h2{margin:0;font-size:20px}#yobiT input{height:46px;border-radius:12px;border:2px solid #c4d0e2;padding:0 12px;font:16px inherit;font-family:inherit}
 #yobiT button{min-height:44px;border-radius:999px;border:2px solid #0f264d;background:#fff;font:800 15px inherit;font-family:inherit;color:#0f264d;padding:0 16px;cursor:pointer}#yobiT button.go{background:#e9b53c}
 #yobiT .row{display:flex;gap:8px;flex-wrap:wrap}#yobiT .err{color:#c4423f;font-weight:800;font-size:14px}
-#yobiSt{position:fixed;right:8px;top:4px;z-index:9000;font:700 11px sans-serif;color:#58648a;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 8px;pointer-events:none}`;
+#yobiSt{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:9000;font:800 12px sans-serif;color:#1d6b40;background:#dcf3e4;border-radius:99px;padding:4px 12px;pointer-events:none;opacity:0;transition:opacity .3s}#yobiSt.on{opacity:1}#yobiSt.warn{color:#8a3b00;background:#fde6df}`;
   function css() { if (!document.getElementById('yobiCss')) { const s = document.createElement('style'); s.id = 'yobiCss'; s.textContent = CSS; document.head.appendChild(s); } }
 
   window.YOBI = { sb, me, settings, logout, push, T };

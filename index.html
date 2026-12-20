@@ -3514,6 +3514,19 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
 .yb-slip .t{font-size:15px}.yb-slip .yb-pin{font-size:20px;letter-spacing:.14em}.yb-slip small{color:var(--ink-soft)}
 @media print{.yb .tbar,.yb .noprint{display:none!important}.yb-slip{break-inside:avoid}}
 
+
+/* v14：見てすぐわかる */
+.pg-sub{margin:2px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+.mn-h .pg-sub{font-size:13px}.iv-chip{white-space:nowrap;flex:none}
+.v3-app>span:last-child{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:600px){.v3-stories{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+.top-t2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#0f264d;border-radius:20px;padding:12px;align-items:stretch}
+.top-t2 .tb-tag{grid-column:1/-1;justify-self:start}
+.top-t2 .btn{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;min-height:64px;padding:10px 14px;border-radius:16px}
+.top-t2 .btn span{display:flex;flex-direction:column;gap:2px}.top-t2 .btn b{font-size:16px}.top-t2 .btn small{font-size:12px;font-weight:700;opacity:.8;line-height:1.4}
+@media (max-width:520px){.top-t2{grid-template-columns:1fr}}
+.ws-auto{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:12px 14px;border-radius:14px;background:#dcf3e4;color:#1d6b40;font-weight:800;font-size:14.5px}
+
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
 @media (min-width:1024px){
@@ -14993,7 +15006,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
      画面A：ホーム（1画面におさめる）
      ======================================================= */
   /* ---------- 使う人の切りかえ ---------- */
-  function whoChip() { return `<button class="who" type="button" data-who="1">${icon('person', 22)}<span>${curName() ? esc0(curName()) : R('名前{なまえ}をきめる')}</span>${teacher ? `<i class="tbadge">${R('講師{こうし}')}</i>` : ''}</button>`; }
+  function whoChip() { return `<button class="who" type="button" data-who="1">${icon('person', 22)}<span>${curName() ? esc0(curName()) : isT() ? '先生' : R('名前{なまえ}をきめる')}</span>${isT() && curName() ? `<i class="tbadge">${R('講師{こうし}')}</i>` : ''}</button>`; }
   const esc0 = v => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function bindWho() { $$('[data-who]').forEach(b => b.addEventListener('click', openWho)); }
   function openWho() {
@@ -15108,7 +15121,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     app.innerHTML = `<div class="home hm">${tBar()}
       <div class="home-top">${logoH()}${whoChip()}</div>
       <div class="v3">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="v3-h1">${R('授業{じゅぎょう}')}</h1><button class="gr-chip" type="button" data-grpick="1" style="--gc:${G.color}">${R(G.t)}<span>${R('級{きゅう}をかえる')}</span></button></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="v3-h1">${R('授業{じゅぎょう}')}</h1><button class="gr-chip" type="button" data-grpick="1" style="--gc:${G.color}">${R(G.t)}<span>${R('級{きゅう}をかえる')}</span></button></div><p class="pg-sub" style="margin-top:-4px">${R('毎回{まいかい}の授業{じゅぎょう}は、ここからひらくよ')}</p>
         ${x ? v3NextCard(x, 'つづきから') : ''}
         <section aria-labelledby="v3CuH"><p class="v3-lbl" id="v3CuH">${R('カリキュラム')}</p>
           <ul class="v3-cg">${LIST.map((c, i) => { const d = v3Done(c), n = withCur(c, () => NS()); return `<li><button type="button" data-cur="${c.id}">${thumbHTML(Object.assign({ color: c.color, no: c.tag, pat: (i % 3) + 1, art: ARTK.thumbArt(c.id, 0) }, c.course.thumb || {}))}<b>${R(v3Short(c))}</b><small>${R(d ? `${d}／${n}回{かい}クリア` : `全{ぜん}${n}回{かい}`)}</small></button></li>`; }).join('')}
@@ -15877,7 +15890,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <div class="topbar"><button class="back" type="button" id="wsBack">← ${R(`第{だい}${n}回{かい}`)}</button>${logoH()}</div>
           <div class="v3">
             <div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}　${se.t || ''}`)}</small><h1 class="v3-h1">${R('ワークシート')}</h1><p class="v3-lbl" style="margin:4px 0 0">${R(`${items.filter(done).length}／${items.length} 書{か}いた・自動{じどう}で保存{ほぞん}されるよ`)}</p></div>
-            <div class="ws-sub"><button class="btn go" type="button" id="wsSubmit">${icon('paper', 22)}<span>${R('先生{せんせい}に出{だ}す（ファイルにする）')}</span></button></div>
+            <div class="ws-sub">${YB() ? `<p class="ws-auto">${icon('star', 20)}<span>${R('書{か}いたら、自動{じどう}で保存{ほぞん}されて先生{せんせい}にとどくよ')}</span></p>` : `<button class="btn go" type="button" id="wsSubmit">${icon('paper', 22)}<span>${R('先生{せんせい}に出{だ}す（ファイルにする）')}</span></button>`}</div>
             <ol class="wsl" style="list-style:none;margin:0;padding:0">${items.map((x, k) => x.ws.look ? `<li class="wsl-it look${done(x) ? ' ok' : ''}" data-czi="${k}"><details class="wsl-d"><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><b class="wsl-pv">${ESC(PLAIN(x.ws.look.cloze).replace(/\[[^\]]+\]/g, '＿＿'))}</b><span class="tg">${R('穴{あな}うめ')}</span></summary>${x.prevV ? `<div class="wsl-sl" aria-hidden="true">${x.prevV}</div>` : ''}${czHTML()}<div class="wr-row"><span></span><button class="btn" type="button" data-czok="${k}">${R('こたえあわせ')}</button></div></details></li>`
               : `<li class="wsl-it think${done(x) ? ' ok' : ''}"><details class="wsl-d"><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><b>${R(x.ws.q)}</b><span class="tg">${R('自分{じぶん}の考{かんが}え')}</span></summary>
               <label class="vh" for="wl${k}">${R(x.ws.q)}</label><textarea id="wl${k}" data-wl="${x.id}" rows="2" maxlength="300">${ESC(r.ws[x.id] != null ? r.ws[x.id] : wsTpl(x.ws))}</textarea>${x.ws.hint ? `<span class="tp">${R('ヒント：' + x.ws.hint)}</span>` : ''}</details></li>`).join('')}</ol>
@@ -16741,7 +16754,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <span class="iv-bs"><button class="btn buy" type="button" data-trade="${c.id}" data-side="buy">${R('買{か}う')}</button><button class="btn" type="button" data-trade="${c.id}" data-side="sell"${on ? '' : ' disabled'}>${R('売{う}る')}</button></span></li>`; };
     const seg = (name, cur, opts) => `<span class="mn-seg" role="group">${opts.map(o => `<button type="button" data-iv="${name}" data-v="${o[0]}" aria-pressed="${cur === o[0]}">${R(o[1])}</button>`).join('')}</span>`;
     app.innerHTML = `<div class="home hm">${tBar()}<div class="home-top">${logoH()}${whoChip()}</div><div class="mn iv">
-        <div class="mn-h"><div><small>INVEST</small><h1>${R('投資{とうし}')}</h1></div><span class="iv-chip">${R('仮想{かそう}のお金{かね}')}</span></div>
+        <div class="mn-h"><div><h1>${R('投資{とうし}')}</h1><p class="pg-sub">${R('仮想{かそう}のお金{かね}で、気{き}になる会社{かいしゃ}に投資{とうし}するよ')}</p></div><span class="iv-chip">${R('仮想{かそう}のお金{かね}')}</span></div>
         ${talkHTML(TALK.inv)}
         <section class="iv-asset" aria-label="わたしの資産"><small>${R('わたしの資産{しさん}（仮想{かそう}）')}</small>
           <p><b>${Math.round(S.total).toLocaleString('ja-JP')}<i>円</i></b><span class="${d0 >= 0 ? 'up' : 'dn'}">${d0 >= 0 ? '＋' : '−'}${Math.abs(pct).toFixed(1)}%</span></p>
@@ -16985,7 +16998,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     app.innerHTML = `<div class="home hm">${tBar()}
       <div class="home-top">${logoH()}${whoChip()}</div>
       <div class="mn">
-        <div class="mn-h"><div><small>MENU</small><h1>${R('メニュー')}</h1></div></div>
+        <div class="mn-h"><div><h1>${R('メニュー')}</h1><p class="pg-sub">${R('級{きゅう}・名前{なまえ}・見{み}え方{かた}・記録{きろく}は、ここ')}</p></div></div>
         <details class="mn-acc"><summary><span class="ic">${icon('map', 28)}</span><b>${R('級{きゅう}とカリキュラム')}</b></summary><div class="mn-accb">
           <div class="mn-row"><span>${R(G ? `いまの級{きゅう}：${G.t}` : 'まだ級{きゅう}をえらんでいないよ')}</span><button class="btn" type="button" id="mnGrade">${R(G ? '級{きゅう}をかえる' : '級{きゅう}をえらぶ')}</button></div>
           ${LIST.length ? `<ul class="mn-curs">${LIST.map(c => `<li><button type="button" data-mcur="${c.id}" class="${c === CUR ? 'now' : ''}"${c === CUR ? ' aria-current="true"' : ''}>${R(c.course.name.split('｜').pop())}</button></li>`).join('')}</ul>` : ''}
@@ -17038,7 +17051,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     app.innerHTML = `<div class="home hm">${tBar()}
       <div class="home-top">${logoH()}${whoChip()}</div>
       <div class="v3">
-        <h1 class="v3-h1">${R(gtOf('progress').t)}</h1>
+        <h1 class="v3-h1">${R(gtOf('progress').t)}</h1><p class="pg-sub">${R('クリアした回{かい}と、つぎにやることが見{み}られるよ')}</p>
         ${now ? `<section class="v3-ring"><span class="rg">${ring(now, 136, 14)}<span><b>${v3Done(now)}<small>/${withCur(now, () => NS())}</small></b><em>${R('回{かい}クリア')}</em></span></span>
           <div class="rt"><small>${R('いま学{まな}んでいる')}</small><b>${R(v3Short(now))}</b>${x ? `<button class="v3-mini" type="button" data-v3go="1">▶ ${R(`第{だい}${x.n}回{かい}へ`)}</button>` : ''}</div></section>
         ${LIST.length > 1 ? `<section aria-labelledby="v3PgO"><p class="v3-lbl" id="v3PgO">${R('ほかのカリキュラム')}</p><ul class="v3-curl">${LIST.filter(c => c !== now).map(c => `<li><button class="v3-cr" type="button" data-pgc="${c.id}">${ring(c, 44, 6)}<b>${R(v3Short(c))}</b><span>${v3Done(c)}/${withCur(c, () => NS())}</span></button></li>`).join('')}</ul></section>` : ''}`
@@ -18681,11 +18694,15 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       <div class="v3">
 
         <h1 class="vh">${R('ホーム')}</h1>
+        ${isT() ? `<section class="top-t2" aria-label="先生用メニュー"><b class="tb-tag">先生用</b>
+          <button class="btn go" type="button" data-go="teach">${icon('present', 24)}<span><b>授業する</b><small>講師用の画面（タイマー・答え・みんなに映す）</small></span></button>
+          <button class="btn go" type="button" data-go="class">${icon('school', 24)}<span><b>生徒を見る</b><small>${YBT() ? '生徒一覧・授業形態・初期資金・記録' : 'クラスの記録をまとめて見る'}</small></span></button>
+          <button class="btn" type="button" data-go="learn">${icon('notebook', 24)}<span><b>授業の進め方</b><small>導入の説明と各回の流れ</small></span></button>
+          <button class="btn" type="button" data-go="report">${icon('paper', 24)}<span><b>保護者むけの報告</b><small>印刷して渡せる報告</small></span></button></section>` : ''}
         ${v3News()}
         ${g0 ? (x ? v3NextCard(x) : `<section class="v3-card"><div class="v3-cb"><h2>${R('よくがんばったね！')}</h2><button class="v3-go" type="button" data-go="learn2">${R('授業{じゅぎょう}をえらぶ')}</button></div></section>`)
           : `<section class="v3-card"><div class="v3-cb"><h2>${R('まずは級{きゅう}をえらぼう')}</h2><button class="v3-go" type="button" data-go="grade">${R('級{きゅう}をえらぶ')}</button></div></section>`}
-        <ul class="v3-apps" aria-label="できること">${apps.map(a => `<li><button class="v3-app" type="button" data-v3app="${a.id}"><span class="ic" style="--hb:${a.bg}">${icon(a.ic, 34)}</span><span>${R(a.t)}</span></button></li>`).join('')}</ul>
-        ${isT() ? `<div class="top-t"><b class="tb-tag">先生用</b><button class="btn go" type="button" data-go="teach">講師用の画面で授業をする</button><button class="btn" type="button" data-go="learn">導入の説明と授業の進め方</button><button class="btn" type="button" data-go="class">クラスの記録をまとめて見る</button><button class="btn" type="button" data-go="report">保護者むけの報告</button></div>` : ''}
+        <ul class="v3-apps" aria-label="できること" style="grid-template-columns:repeat(${apps.length},minmax(0,1fr))">${apps.map(a => `<li><button class="v3-app" type="button" data-v3app="${a.id}"><span class="ic" style="--hb:${a.bg}">${icon(a.ic, 34)}</span><span>${R(a.t)}</span></button></li>`).join('')}</ul>
         <footer class="top-foot v3-foot"><img src="${IMG.logo}" alt="MIRADAS" width="560" height="108"><span>${R('実践型{じっせんがた}ファイナンススクール ミラダス')}</span></footer>
       </div>
     </div>`;
