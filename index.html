@@ -3527,6 +3527,40 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
 @media (max-width:520px){.top-t2{grid-template-columns:1fr}}
 .ws-auto{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:12px 14px;border-radius:14px;background:#dcf3e4;color:#1d6b40;font-weight:800;font-size:14.5px}
 
+
+/* v15：講師用画面のタブ・スライドを映す */
+.tk-tabs{background:#fff;border-bottom:2px solid #dfe7f1;padding:8px 16px;display:flex;flex-direction:column;gap:6px}
+.tk-tc,.tk-tn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.tk-tc button{flex:none;border:2px solid #c4d0e2;background:#fff;color:var(--ink);font:800 13px var(--display);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tk-tc button.on{background:var(--tcc,#1d3a78);border-color:var(--tcc,#1d3a78);color:#fff}
+.tk-tn button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:120px;max-width:180px;border:2px solid #c4d0e2;background:#fff;color:var(--ink);padding:7px 12px;border-radius:14px;cursor:pointer;text-align:left;font-family:inherit}
+.tk-tn button b{font-size:14px}.tk-tn button small{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tk-tn button.on{border-color:var(--cc,#1d3a78);background:color-mix(in srgb,var(--cc,#1d3a78) 12%,#fff);box-shadow:inset 0 -4px 0 var(--cc,#1d3a78)}
+.tk-tn button.nosl small::after{content:'（スライドなし）'}
+.tk-sp{position:fixed;inset:0;z-index:320;background:#0b1730;color:#fff;display:flex;flex-direction:column;font-family:var(--display)}
+.tk-sp .sp-top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.06)}
+.tk-sp .sp-ch{font-size:14px;opacity:.8;white-space:nowrap}.tk-sp .sp-tt{flex:1;font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-sp .sp-clk{font:900 28px/1 sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:12px}.tk-sp .sp-clk.over{color:#ff8a7a}
+.tk-sp button{font:800 15px var(--display);border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
+.tk-sp .sp-main{flex:1;min-height:0;display:grid;place-items:center;padding:1.5vh 3vw}
+.tk-sp .sp-v{width:100%;height:100%;display:grid;place-items:center}
+.tk-sp .sp-v .imgsl{margin:0;width:100%;height:100%;display:grid;place-items:center}
+.tk-sp .sp-v img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff;border:0}
+.tk-sp .sp-v:not(:has(img)){background:#fff;color:var(--ink);border-radius:18px;padding:3vh 3vw;font-size:clamp(18px,2.4vw,30px);max-width:1200px;overflow:auto}
+.tk-sp .sp-q{background:#fff;color:var(--ink);border-radius:22px;padding:4vh 4vw;max-width:1200px;width:100%;box-sizing:border-box}
+.tk-sp .sp-q small{font-size:clamp(14px,1.6vw,20px);color:#178581;font-weight:800}.tk-sp .sp-q h2{margin:.4em 0;font-size:clamp(24px,3.4vw,46px);line-height:1.5}
+.tk-sp .sp-sc{font-size:clamp(16px,2vw,26px);line-height:1.7;margin:0;color:var(--ink-soft)}
+.tk-sp .sp-opts{list-style:none;margin:2vh 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vh 1.4vw}
+.tk-sp .sp-opts li{display:flex;align-items:center;gap:12px;border:3px solid #c4d0e2;border-radius:16px;padding:1.4vh 1.2vw;font-size:clamp(16px,2.1vw,28px);line-height:1.5}
+.tk-sp .sp-opts li b{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:#0f264d;color:#fff;display:grid;place-items:center;font-size:.85em}
+.tk-sp .sp-opts li.ok{border-color:#2b9a5c;background:#dcf3e4}.tk-sp .sp-opts li.dim{opacity:.45}
+.tk-sp .sp-why{margin:2vh 0 0;font-size:clamp(15px,1.8vw,24px);line-height:1.7;background:#fbf0d2;border-radius:14px;padding:1.2vh 1.4vw}
+.tk-sp .sp-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 16px 14px}
+.tk-sp .sp-no{font:900 18px sans-serif;min-width:70px;text-align:center}
+.tk-sp .sp-jump select{max-width:260px;height:42px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:#0f264d;color:#fff;font:700 14px inherit;font-family:inherit;padding:0 8px}
+.tk-sp .sp-ans{background:#e9b53c;color:#0f264d;border-color:#e9b53c}
+@media (max-width:700px){.tk-sp .sp-opts{grid-template-columns:1fr}.tk-sp .sp-ch{display:none}}
+
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
 @media (min-width:1024px){
@@ -15507,6 +15541,53 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       share: { say: info.share || info.product, do: '今日わかったこと・考えが変わったことを1人ずつ伝える。否定せず「なぜそう思った？」を聞く。', kid: info.share || ('「' + (info.hook || '') + '」への じぶんの答{こた}え'), kidH: 'ふり返{かえ}ろう' }
     };
   }
+
+  /* 講師用画面：同じ級のカリキュラム（タブ用） */
+  const tkSibs = () => { const g = gradeOf(CUR); return g ? CURS.filter(c => gradeOf(c) === g) : [CUR]; };
+  /* みんなに映す（スライド）：事前学習のスライドを1枚ずつ大きく。←→で送る、Escでもどる */
+  function tkSlides(lv, n, clock, toggleTimer) {
+    const SK = 'miradas-teach-sl-' + CUR.id + '-' + n;
+    const list = lv.slides.filter(x => ['info', 'quiz', 'write', 'case', 'video'].includes(x.type) || x.v);
+    if (!list.length) { toast('この回のスライドはまだありません'); return; }
+    let i = 0, show = false; try { i = Math.min(list.length - 1, +localStorage.getItem(SK) || 0); } catch (e) {}
+    const chName = sl => { const c = (lv.chapters || []).find(x => x.id === sl.ch); return c ? PLAIN(c.t) : ''; };
+    const body = sl => {
+      if (sl.type === 'quiz') return `<div class="sp-q">${sl.scene ? `<p class="sp-sc">${R(sl.scene.t)}</p>` : ''}<h2>${R(sl.q || '')}</h2>
+        <ol class="sp-opts">${(sl.opts || []).map((o, k) => `<li class="${show && o.ok ? 'ok' : show ? 'dim' : ''}"><b>${'ABCD'[k]}</b><span>${R(typeof o === 'string' ? o : o.t || '')}</span></li>`).join('')}</ol>
+        ${show && sl.why ? `<p class="sp-why">${R(sl.why)}</p>` : ''}</div>`;
+      if (sl.type === 'write') return `<div class="sp-q"><small>ワークシートに書こう</small><h2>${R((sl.ws && (sl.ws.q || (sl.ws.look && sl.ws.look.cloze.replace(/\[[^\]]+\]/g, '（　　）')))) || '')}</h2></div>`;
+      if (sl.type === 'case') return `<div class="sp-q"><small>${R(sl.who || 'ケース')}</small><p class="sp-sc">${R(sl.scene || '')}</p><h2>${R(sl.q || '')}</h2></div>`;
+      if (sl.type === 'video') return `<div class="sp-q"><h2>${R(sl.title || '動画')}</h2><p class="sp-sc">動画は「事前学習をひらく」から再生してください。</p></div>`;
+      return `<div class="sp-v">${sl.v || ''}</div>`;
+    };
+    const w = document.createElement('div'); w.className = 'tk-sp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'スライドを映す画面');
+    const paint = () => {
+      const sl = list[i], ck = clock();
+      w.innerHTML = `<div class="sp-top"><span class="sp-ch">第${n}回　${esc0(chName(sl))}</span><b class="sp-tt">${R(sl.title || '')}</b>
+          <span class="sp-clk${ck.over ? ' over' : ''}" title="タイマー">${ck.t}</span><button type="button" class="sp-x" aria-label="映すのをやめる">✕ もどる</button></div>
+        <div class="sp-main">${body(sl)}</div>
+        <div class="sp-bar"><button type="button" data-sp="-1" aria-label="前のスライド">◀ 前</button>
+          <label class="sp-jump"><span class="vh">スライドをえらぶ</span><select>${list.map((x, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${k + 1}. ${esc0(PLAIN(x.title || ''))}</option>`).join('')}</select></label>
+          <span class="sp-no">${i + 1} / ${list.length}</span>
+          ${list[i].type === 'quiz' ? `<button type="button" class="sp-ans">${show ? '答えをかくす' : '答えを見せる'}</button>` : ''}
+          <button type="button" class="sp-run">${ck.run ? '⏸ タイマー' : '▶ タイマー'}</button>
+          <button type="button" data-sp="1" aria-label="次のスライド">次 ▶</button></div>`;
+      $('.sp-x', w).addEventListener('click', close);
+      $$('[data-sp]', w).forEach(b => b.addEventListener('click', () => go(i + +b.dataset.sp)));
+      $('select', w).addEventListener('change', e => go(+e.target.value));
+      const a = $('.sp-ans', w); if (a) a.addEventListener('click', () => { show = !show; paint(); });
+      $('.sp-run', w).addEventListener('click', () => { toggleTimer(); paint(); });
+      $$('.imgsl-z', w).forEach(b => b.remove());
+    };
+    const go = k => { if (k < 0 || k >= list.length) return; i = k; show = false; try { localStorage.setItem(SK, String(i)); } catch (e) {} paint(); };
+    const key = e => { if (e.target.closest && e.target.closest('select')) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); } };
+    const tick = setInterval(() => { const c = $('.sp-clk', w); if (!c) return; const ck = clock(); c.textContent = ck.t; c.classList.toggle('over', ck.over); }, 500);
+    let sx = null; w.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    w.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1)); sx = null; });
+    const close = () => { clearInterval(tick); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} w.remove(); document.removeEventListener('keydown', key); };
+    document.body.appendChild(w); paint(); document.addEventListener('keydown', key);
+    try { (w.requestFullscreen || w.webkitRequestFullscreen || (() => {})).call(w); } catch (e) {}
+  }
   function teachPage(n) {
     if (!isT()) { sessionPage(n); return; }
     try { localStorage.setItem('miradas-teach-last', CUR.id + ':' + n); } catch (e) {}
@@ -15522,10 +15603,13 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       <header class="tk-hd">
         <button class="back" type="button" id="tkBack">← もどる</button>${YBT() ? ybSwitch('teach') : ''}
         <div class="tk-ti"><small>${P(CUR.tag || '')}　${P(CUR.course.name)}</small><b>第${n}回　${P(sess.t)}</b></div>
-        <label class="tk-sel"><span class="vh">回をえらぶ</span><select id="tkN">${CUR.course.sessions.map((x, k) => `<option value="${k + 1}"${k + 1 === n ? ' selected' : ''}>第${k + 1}回</option>`).join('')}</select></label>
         <button class="tk-code" type="button" id="tkCode">合言葉 <b>${esc0(codeOf(CUR, n))}</b></button>
-        <button class="btn go tk-pjb" type="button" id="tkPj">${icon('present', 26)}<span>みんなに映す</span></button>
+        <button class="btn go tk-pjb" type="button" id="tkPj">${icon('present', 26)}<span>${plv ? 'みんなに映す（スライド）' : 'みんなに映す'}</span></button>
       </header>
+      <nav class="tk-tabs" aria-label="授業をえらぶ">
+        ${tkSibs().length > 1 ? `<div class="tk-tc" role="tablist" aria-label="カリキュラム">${tkSibs().map(c => `<button type="button" role="tab" aria-selected="${c === CUR}" class="${c === CUR ? 'on' : ''}" data-tkc="${c.id}" style="--tcc:${c.color || '#1d3a78'}">${PLAIN(c.tag || '')} ${PLAIN(c.course.name)}</button>`).join('')}</div>` : ''}
+        <div class="tk-tn" role="tablist" aria-label="回">${CUR.course.sessions.map((x, k) => `<button type="button" role="tab" aria-selected="${k + 1 === n}" class="${k + 1 === n ? 'on' : ''}${lessonFor(k + 1) ? '' : ' nosl'}" data-tkn="${k + 1}"><b>第${k + 1}回</b><small>${esc0(PLAIN(x.t || ''))}</small></button>`).join('')}</div>
+      </nav>
       <div class="tk-goal"><b>めあて</b><span>${P(info.goal)}</span></div>
       <div class="tk-body">
         <section class="tk-left" aria-label="授業の流れとタイマー">
@@ -15540,6 +15624,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         ${plv ? `<button class="btn" type="button" id="tkLesson">${icon('present', 24)}<span>事前学習をひらく（スライド）</span></button>` : ''}
         <button class="btn" type="button" id="tkCards">${icon('idcard', 24)}<span>企業カード</span></button>
         <button class="btn" type="button" id="tkSess">${icon('school', 24)}<span>生徒の画面（この回）</span></button>
+        <button class="btn" type="button" id="tkAsk">${icon('question', 24)}<span>問いかけを映す（字だけ・大きく）</span></button>
       </div>
       <div class="tk-acc">
         ${info.prep ? `<details><summary>準備するもの</summary><ul>${info.prep.map(x => `<li>${P(x)}</li>`).join('')}</ul></details>` : ''}
@@ -15592,9 +15677,12 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       $$('[data-pk]', pj).forEach(b => b.addEventListener('click', () => { const v = +b.dataset.pk; if (v) go(T.i + v); else toggle(); }));
     };
     $('#tkBack').addEventListener('click', () => { clearInterval(tkTimer); sessionPage(n); });
-    $('#tkN').addEventListener('change', e => teachPage(+e.target.value));
+    $$('[data-tkn]').forEach(b => b.addEventListener('click', () => { clearInterval(tkTimer); teachPage(+b.dataset.tkn); }));
+    $$('[data-tkc]').forEach(b => b.addEventListener('click', () => { const c = CURS.find(x => x.id === b.dataset.tkc); if (!c) return; clearInterval(tkTimer); setCur(c); teachPage(1); }));
+    { const on = $('.tk-tn .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     $('#tkCode').addEventListener('click', () => modal(`<div class="tk-bigcode"><small>この回の合言葉</small><b>${esc0(codeOf(CUR, n))}</b><p>生徒は「授業」→ 第${n}回のページで入力します。</p></div>`, [{ t: 'とじる', v: 1 }]));
-    $('#tkPj').addEventListener('click', openPj);
+    $('#tkPj').addEventListener('click', () => (plv ? tkSlides(plv, n, () => ({ t: tkFmt(cur().m * 60000 - tkUsed(T)), over: cur().m * 60000 - tkUsed(T) < 0, run: T.run }), toggle) : openPj()));
+    { const q = $('#tkAsk'); if (q) q.addEventListener('click', openPj); }
     $('#tkRun').addEventListener('click', toggle);
     $('#tkPrev').addEventListener('click', () => go(T.i - 1));
     $('#tkNext').addEventListener('click', () => go(T.i + 1));
