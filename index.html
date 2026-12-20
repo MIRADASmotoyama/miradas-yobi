@@ -3590,7 +3590,7 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-sheet h1{font-size:24pt}.lr-lead{margin:3mm 0 4mm}.lr-sheet h2{margin:4mm 0 1.5mm;font-size:15pt}
   .lr-box,.lr-t textarea{resize:none}.lr-box.tall{height:62mm}.lr-box.taller{height:84mm}
   .lr-t input:focus,.lr-t textarea:focus,.lr-box:focus{outline:0}
-  .page.lr>*:not(.lr-sheet):not(.lr-cards){display:none!important}
+  .page.lr>*:not(.lr-sheet):not(.lr-cards):not(.lr-inq){display:none!important}
   .lr-sheet input::placeholder,.lr-sheet textarea::placeholder{color:transparent}
 }
 
@@ -3645,6 +3645,27 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-cards .cp-pair:nth-child(5n){break-after:page;page-break-after:always}
   .lr-cards .cp-pair:nth-child(5n+6){margin-top:10mm}
 }
+
+
+/* v20：報告書に入れるボタン・探究学習のまとめ */
+.lr-add{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lr-add small{flex-basis:100%;font-size:12.5px;color:var(--ink-soft)}
+.lr-tg{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:14px;border:2.5px dashed #9aa4bf;background:#fff;color:var(--ink);font:800 15px var(--display);cursor:pointer}
+.lr-tg.on{border-style:solid;border-color:var(--ink);background:#fbf0d2;box-shadow:0 3px 0 var(--ink)}
+.lr-tg:disabled{opacity:.5;cursor:default}
+.lr-inq{margin:0 auto 24px}
+.lr-inqp{--lr:#3d5470;background:#fff;color:#2b3442;width:min(794px,100%);margin:0 auto;box-sizing:border-box;padding:48px 72px;box-shadow:0 2px 14px rgba(15,38,77,.12);font-family:'Noto Sans JP','M PLUS Rounded 1c',sans-serif}
+.lr-inqp h1{margin:0;text-align:center;font-size:26px;color:var(--lr)}
+.lr-inqp h2{margin:16px 0 6px;font-size:17px;color:var(--lr);display:flex;align-items:center;gap:8px}.lr-inqp h2::before{content:'';width:9px;height:9px;background:var(--lr)}
+.lr-inqp p{margin:0 0 6px;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-all;border-left:3px solid #dfe7f1;padding-left:10px}
+.lr-inqp .lr-q{font-size:16px;font-weight:700;background:#f4f6fa;border-radius:8px;padding:10px 12px}
+.lr-inqp .lr-none{color:#9aa4bf;border-left-color:transparent}.lr-inqp .lr-sm{font-size:12.5px;color:#6b7588;border-left:0}
+.lr-inqp ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7}.lr-inqp li small{display:block;color:#6b7588;font-size:11.5px;word-break:break-all}
+@media print{
+  .lr-inq{break-before:page;page-break-before:always;margin:0}
+  .lr-inqp{box-shadow:none;width:210mm;margin:0;padding:14mm 18mm}
+}
+@media (max-width:700px){.lr-inqp{padding:24px 18px}}
 
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
@@ -17076,13 +17097,30 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   const LRKEY = 'miradas-report-lr', LRT = 'miradas-report-teacher';
   let lrSel = null, lrDate = '', lrCdOn = (() => { try { return localStorage.getItem('miradas-report-cards') === '1'; } catch (e) { return false; } })();
   const lrCdPick = {};
+  let lrInqOn = (() => { try { return localStorage.getItem('miradas-report-inq') === '1'; } catch (e) { return false; } })();
+  /* 授業報告書に入れる「探究学習のまとめ」（その日の回のワークシート） */
+  function lrInqHTML(stu, dr) {
+    const c = dr.c, n = dr.n;
+    if (!c) return `<section class="lr-inq"><div class="lr-inqp"><h2>探究学習のまとめ</h2><p class="lr-none">この日の授業の記録が見つかりませんでした。</p></div></section>`;
+    const w = ((stu.db.ws || {})[c.id + '-' + n]) || {}, q = withCur(c, () => inqQ(n)), sess = (c.course.sessions || [])[n - 1] || {};
+    const txt = v => (String(v || '').trim() ? `<p>${esc0(String(v).trim())}</p>` : '<p class="lr-none">（まだ書いていません）</p>');
+    const bl = (w.b || []), texts = bl.filter(b => b.k === 'text' && (b.t || '').trim()), links = bl.filter(b => b.k === 'link'), pics = bl.filter(b => b.k === 'photo' || b.k === 'ill').length;
+    return `<section class="lr-inq" aria-label="探究学習のまとめ"><div class="lr-inqp">
+      <h1>探究学習のまとめ</h1><p class="lr-lead">${esc0(stu.name)} さん　${PLAIN(c.tag || '')}「${PLAIN(c.course.name)}」第${n}回「${esc0(PLAIN(sess.t || ''))}」</p>
+      <h2>考える問い</h2><div class="lr-q">${R(q || '—')}</div>
+      <h2>いまの考え</h2>${txt(w.g)}
+      <h2>しらべたこと</h2>${texts.length ? texts.map(b => `<p>${esc0(b.t.trim())}</p>`).join('') : '<p class="lr-none">（まだ書いていません）</p>'}${pics ? `<p class="lr-sm">写真・イラスト ${pics}まい（画面で見られます）</p>` : ''}
+      <h2>わかったこと</h2>${txt(w.s)}
+      ${links.length ? `<h2>出典（使ったサイト）</h2><ul>${links.map(b => `<li>${esc0(b.t || b.u)}<small>${esc0(b.u || '')}</small></li>`).join('')}</ul>` : ''}
+    </div></section>`;
+  }
   const lrRd = () => { try { return JSON.parse(localStorage.getItem(LRKEY) || '{}') || {}; } catch (e) { return {}; } };
   /* その日（なければ最後）に学んだ回から、本日の授業内容の下書きをつくる */
   function lrDraft(db, day) {
     const log = ((db.game || {}).log || []);
     let key = (log.filter(x => x[0] === day && x[2]).pop() || [])[2];
     if (!key || !lvByKey(key)) { const lv = Object.entries(db.levels || {}).filter(([k, r]) => r && (r.done || r.max > 0 || r.ws) && lvByKey(k)).map(([k]) => k).pop(); key = lv; }
-    const lv = key && lvByKey(key); if (!lv) return { content: '', theme: '' };
+    const lv = key && lvByKey(key); if (!lv) return { content: '', theme: '', c: null, n: 0 };
     const c = curOfLv(lv), n = lvNo(lv), info = (c.info || {})[n] || {}, r = (db.levels || {})[key] || {};
     const items = wsItems(lv), wsv = r.ws || {}, wp = r.wsp || {};
     const wrote = items.filter(x => { const v = String(wsv[x.id] || '').trim(); return v && v !== wsTpl(x.ws) && !/^[＿_\s]*$/.test(v); });
@@ -17094,7 +17132,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     lines.push(`・事前学習：${r.done ? '最後まで終えました' : r.max > 0 ? '途中まで進めました' : 'これから取り組みます'}`);
     if (items.length) lines.push(`・ワークシート：${items.length}問中${wrote.length}問を書きました${look.length ? `（穴うめ ${ok.length}/${look.length}問正解）` : ''}`);
     if (mine) lines.push(`・本人の考え：「${mine.slice(0, 80)}」`);
-    return { content: lines.join('\n'), theme: next ? `第${n + 1}回「${PLAIN(next.t || '')}」` : '' };
+    return { content: lines.join('\n'), theme: next ? `第${n + 1}回「${PLAIN(next.t || '')}」` : '', c, n };
   }
   async function lessonReport(selId) {
     if (!isT()) { enterTeacher(() => lessonReport(selId)); return; }
@@ -17123,8 +17161,11 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <button class="btn" type="button" id="lrRe">内容を記録から下書きしなおす</button>
         <button class="btn go" type="button" id="lrPrint">${icon('paper', 22)}<span>印刷する（A4）</span></button>
         <button class="btn quiet" type="button" id="lrWeek">週のレポート</button>
-        ${lrCards.length ? `<div class="lr-cd"><label><input type="checkbox" id="lrCdOn"${lrCdOn ? ' checked' : ''}><span>会社カードもいっしょに印刷（${lrCardsSel.length}まい）</span></label>
-          ${lrCdOn ? `<span class="lr-cdl">${lrCards.map(c => `<label><input type="checkbox" data-lrc="${esc0(c.id)}"${lrCardsSel.includes(c) ? ' checked' : ''}><span>${esc0(c.name)}${String(c.made || '').slice(0, 10) === lrDate ? '<i>この日</i>' : ''}</span></label>`).join('')}</span>` : ''}</div>` : ''}</div>
+        <div class="lr-add" role="group" aria-label="報告書に入れるもの">
+          <button type="button" class="lr-tg${lrInqOn ? ' on' : ''}" id="lrInqOn" aria-pressed="${lrInqOn}">${icon('search', 22)}<span>${lrInqOn ? '✓ 探究学習を入れる' : '＋ 探究学習を入れる'}</span></button>
+          <button type="button" class="lr-tg${lrCdOn ? ' on' : ''}" id="lrCdOn" aria-pressed="${lrCdOn}"${lrCards.length ? '' : ' disabled title="この生徒のカードはまだありません"'}>${icon('idcard', 22)}<span>${lrCdOn && lrCards.length ? `✓ 企業カードを入れる（${lrCardsSel.length}まい）` : lrCards.length ? '＋ 企業カードを入れる' : '企業カード（まだありません）'}</span></button>
+          ${lrCdOn && lrCards.length ? `<span class="lr-cdl">${lrCards.map(c => `<label><input type="checkbox" data-lrc="${esc0(c.id)}"${lrCardsSel.includes(c) ? ' checked' : ''}><span>${esc0(c.name)}${String(c.made || '').slice(0, 10) === lrDate ? '<i>この日</i>' : ''}</span></label>`).join('')}</span>` : ''}
+          <small>入れたものは、報告書のあと（2ページ目から）に印刷されます</small></div></div>
       ${stu ? '' : '<p class="note noprint" style="padding:0 20px">生徒がいません。先に生徒を登録してください。</p>'}
       <article class="lr-sheet" aria-label="授業報告書">
         <h1>ミラダス　授業報告書</h1>
@@ -17138,6 +17179,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <tr><th>次回テーマ</th><td><input id="lrTheme" value="${esc0(F.theme)}" aria-label="次回テーマ"></td></tr>
           <tr><th>持ち物・連絡事項</th><td><textarea id="lrBring" rows="2" aria-label="持ち物・連絡事項">${esc0(F.bring)}</textarea></td></tr></table>
       </article>
+      ${lrInqOn && stu ? lrInqHTML(stu, dr) : ''}
       ${lrCdOn && lrCardsSel.length ? `<section class="lr-cards" aria-label="いっしょに印刷する会社カード"><h2 class="noprint">いっしょに印刷する会社カード（2ページ目から・点線で切って半分に折る）</h2><div class="cp-sheets">${cpPairs(lrCardsSel, stu.kiso, stu.name)}</div></section>` : ''}</div>`;
     const save = () => { const a = lrRd(); a[k] = { teacher: $('#lrTeacher').value, content: $('#lrContent').value, comment: $('#lrComment').value, nd: $('#lrNd').value, theme: $('#lrTheme').value, bring: $('#lrBring').value };
       try { localStorage.setItem(LRKEY, JSON.stringify(a)); localStorage.setItem(LRT, $('#lrTeacher').value); } catch (e) {} };
@@ -17147,7 +17189,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     $('#lrRe').addEventListener('click', () => { if (!stu) return; const x = lrDraft(stu.db, lrDate); $('#lrContent').value = x.content; if (!$('#lrTheme').value) $('#lrTheme').value = x.theme; save(); toast('記録から下書きしました'); });
     $('#lrPrint').addEventListener('click', () => { save(); window.print(); });
     $('#lrWeek').addEventListener('click', () => reportPage());
-    { const on = $('#lrCdOn'); if (on) on.addEventListener('change', () => { save(); lrCdOn = on.checked; try { localStorage.setItem('miradas-report-cards', lrCdOn ? '1' : ''); } catch (e) {} lessonReport(); }); }
+    { const on = $('#lrCdOn'); if (on) on.addEventListener('click', () => { save(); lrCdOn = !lrCdOn; try { localStorage.setItem('miradas-report-cards', lrCdOn ? '1' : ''); } catch (e) {} lessonReport(); }); }
+    $('#lrInqOn').addEventListener('click', () => { save(); lrInqOn = !lrInqOn; try { localStorage.setItem('miradas-report-inq', lrInqOn ? '1' : ''); } catch (e) {} lessonReport(); });
     $$('[data-lrc]').forEach(b => b.addEventListener('change', () => { save(); const a = lrCdPick[ck]; if (b.checked) { if (!a.includes(b.dataset.lrc)) a.push(b.dataset.lrc); } else lrCdPick[ck] = a.filter(x => x !== b.dataset.lrc); lessonReport(); }));
     $('#lrBack').addEventListener('click', () => (YBT() ? studentsPage(lrSel) : home()));
     scrollTop();
