@@ -3594,6 +3594,43 @@ body.has-ft .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .lr-sheet input::placeholder,.lr-sheet textarea::placeholder{color:transparent}
 }
 
+
+/* v18：会社カードを印刷 */
+.cd-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.cd-acts .cd-new{flex:1 1 220px}
+.cd-pr{display:flex;align-items:center;gap:8px}.cd-pr1{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.page.cp{max-width:none}
+.cp-bar0{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:900px;margin:16px auto 8px;padding:0 16px}.cp-bar0>div{flex:1 1 260px}.cp-bar0 h1{margin:0;font-size:24px}
+.cp-pick{display:flex;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 12px;padding:0 16px}
+.cp-pick label{display:flex;align-items:center;gap:6px;border:2px solid #c4d0e2;border-radius:999px;padding:6px 12px;background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.cp-pick input{width:18px;height:18px}
+.cp-sheets{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px 40px}
+.cp-pair{display:grid;grid-template-columns:91mm 91mm;width:182mm;height:55mm;outline:1px dashed #9aa4bf;background:#fff;box-shadow:0 2px 10px rgba(15,38,77,.12);color:#0f264d;font-family:'M PLUS Rounded 1c','Noto Sans JP',sans-serif}
+.cp-f,.cp-b{position:relative;box-sizing:border-box;height:55mm;overflow:hidden;padding:4mm 5mm 3mm}
+.cp-f{border-right:1px dashed #9aa4bf}
+.cp-bar{position:absolute;left:0;right:0;top:0;height:3.2mm;background:var(--cc)}
+.cp-fm{display:flex;align-items:center;gap:3.5mm;margin-top:2mm}.cp-fm .av{flex:none;width:19mm!important;height:19mm!important}
+.cp-ft{min-width:0;display:flex;flex-direction:column;gap:.6mm}.cp-ft small{font-size:7.5pt;font-weight:800;color:#48547c}
+.cp-ft b{font-size:15pt;line-height:1.25;word-break:break-all}.cp-ft span{font-size:8pt;color:#48547c}
+.cp-meta{margin:2.5mm 0 0;display:flex;flex-direction:column;gap:1mm;font-size:8pt}.cp-meta div{display:flex;gap:2mm}.cp-meta dt{font-weight:800;color:#48547c;flex:none}.cp-meta dd{margin:0}
+.cp-who{position:absolute;right:5mm;bottom:3mm;font-size:8pt;font-weight:800;color:#48547c}
+.cp-bh{display:block;font-size:8pt;color:#178581;margin-bottom:1.2mm}
+.cp-memo{margin:0 0 1.2mm;font-size:8.5pt;line-height:1.5;white-space:pre-wrap;word-break:break-all;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cp-ex{margin:0 0 .8mm;font-size:8pt;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cp-ex em{font-style:normal;font-weight:800;margin-right:1.5mm;color:#48547c}
+.cp-im{display:flex;gap:2mm;margin:.8mm 0}.cp-im img{height:14mm;width:auto;max-width:40mm;object-fit:cover;border-radius:1.5mm}
+.cp-ln{margin:0;font-size:7pt;color:#1b4a8a;word-break:break-all}
+.cp-empty{margin:0;font-size:8pt;color:#9aa4bf}.cp-lines{display:block;height:30mm;background:repeating-linear-gradient(#fff 0 6.5mm,#dfe7f1 6.5mm 6.8mm)}
+@media print{
+  @page{size:A4;margin:10mm 14mm}
+  .page.cp>*:not(.cp-sheets),.ft,.gt,#yobiSt,.toast{display:none!important}
+  body:has(.page.cp){background:#fff!important}
+  .page.cp{padding:0!important;margin:0!important}
+  .cp-sheets{padding:0;gap:0;display:block}
+  .cp-pair{box-shadow:none;margin:0 auto 0;break-inside:avoid;page-break-inside:avoid}
+  .cp-pair:nth-child(5n){break-after:page;page-break-after:always}
+  .cp-pair{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:760px){.cp-sheets{overflow-x:auto;align-items:flex-start}}
+
 body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;width:max-content;max-width:min(90vw,560px)}
 @media (min-width:700px) and (max-width:1023px){.gt-in{max-width:680px;gap:10px}.gt-b{height:78px;font-size:14px}.gt-b svg{width:44px;height:40px}.gt-b.on{height:86px}.gt-b.main{height:102px;font-size:16px}.gt-b.main svg{width:62px;height:56px}.gt-b.main.on{height:108px}}
 @media (min-width:1024px){
@@ -16710,6 +16747,42 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const col = c.avm === 'ic' && c.icc && c.icc !== '#ffffff' ? c.icc : indOf(c.ind).cloth;
     return `<${o.tag || 'button'} ${o.tag ? '' : 'type="button"'} class="biz${o.cls ? ' ' + o.cls : ''}" ${o.attr || ''} style="--cc:${col}"><span class="biz-bar"></span>${avatar(c, o.size || 48)}<span class="biz-t"><b>${esc0(c.name)}</b><small>${R('出会{であ}った場所{ばしょ}：' + metText(c.met))}</small></span>${S ? `<span class="biz-tg">${holdTag(c, S)}</span>` : ''}${o.edit ? `<span class="biz-ed" aria-hidden="true">${R('✎ 書{か}きなおす')}</span>` : ''}</${o.tag || 'button'}>`;
   }
+
+  /* ---------- 会社カードを印刷（おもて＋うら面を横にならべて、切って折る） ---------- */
+  let cpSel = null;
+  function cardsPrint(ids, src, back) {
+    const all = (src ? src.cards : (INV().cards || [])).map(x => cardLegacy(Object.assign({}, x))).filter(Boolean);
+    const kiso = src ? src.kiso : DB.grade === 'kiso', who = src ? src.who : curName();
+    if (!cpSel || !cpSel.from || cpSel.from !== ids.join(',')) cpSel = { from: ids.join(','), on: new Set(ids) };
+    stopAll(); setHash('cardprint'); document.body.classList.remove('in-lesson'); applyFuri();
+    const T = kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード';
+    const pick = all.filter(c => ids.includes(c.id));
+    const front = c => { const I = indOf(c.ind), col = c.avm === 'ic' && c.icc && c.icc !== '#ffffff' ? c.icc : I.cloth;
+      return `<div class="cp-f" style="--cc:${col}"><span class="cp-bar"></span><div class="cp-fm">${avatar(c, 74)}<div class="cp-ft"><small>${R(T)}</small><b>${esc0(c.name)}</b><span>${R(I.t || '')}</span></div></div>
+        <dl class="cp-meta"><div><dt>${R('出会{であ}った場所{ばしょ}')}</dt><dd>${R(metText(c.met) || '—')}</dd></div>${c.made ? `<div><dt>${R('つくった日{ひ}')}</dt><dd>${esc0(String(c.made).slice(0, 10).replace(/-/g, '/'))}</dd></div>` : ''}</dl>
+        ${who ? `<span class="cp-who">${esc0(who)}</span>` : ''}</div>`; };
+    const backS = c => { const ex = (c.extra || []).filter(x => (x.t || x.v || '').trim()), ln = (c.media || []).filter(x => x.t === 'link'), im = (c.media || []).filter(x => x.t === 'img').slice(0, 2);
+      return `<div class="cp-b"><b class="cp-bh">${R('うら面{めん}')}</b>
+        ${c.memo ? `<p class="cp-memo">${esc0(c.memo)}</p>` : ''}
+        ${ex.map(x => `<p class="cp-ex"><em>${esc0(x.t || '')}</em>${esc0(x.v || '')}</p>`).join('')}
+        ${im.length ? `<div class="cp-im">${im.map(x => `<img src="${ESC(x.src)}" alt="">`).join('')}</div>` : ''}
+        ${ln.length ? `<p class="cp-ln">${ln.map(x => esc0(x.n || x.u)).join('　')}</p>` : ''}
+        ${!c.memo && !ex.length && !im.length && !ln.length ? `<p class="cp-empty">${R('しらべたこと・気{き}になった理由{りゆう}を書{か}こう')}</p><i class="cp-lines"></i>` : ''}</div>`; };
+    const sel = pick.filter(c => cpSel.on.has(c.id));
+    app.innerHTML = `<div class="page cp">${tBar()}
+      <div class="cp-bar0 noprint"><button class="back" type="button" id="cpBack">← ${R('もどる')}</button>
+        <div><h1>${R(T + 'を印刷{いんさつ}')}</h1><p class="pg-sub">${R('A4に5まい。点線{てんせん}で切{き}って、まん中{なか}で半分{はんぶん}に折{お}るとカードになるよ')}</p></div>
+        <button class="btn go" type="button" id="cpGo"${sel.length ? '' : ' disabled'}>${icon('paper', 22)}<span>${R(`印刷{いんさつ}する（${sel.length}まい）`)}</span></button></div>
+      ${pick.length > 1 ? `<div class="cp-pick noprint" role="group" aria-label="印刷するカード">${pick.map(c => `<label><input type="checkbox" data-cp="${esc0(c.id)}"${cpSel.on.has(c.id) ? ' checked' : ''}><span>${esc0(c.name)}</span></label>`).join('')}
+        <button class="btn quiet" type="button" id="cpAll">${R('ぜんぶえらぶ')}</button></div>` : ''}
+      <div class="cp-sheets">${sel.map(c => `<div class="cp-pair">${front(c)}${backS(c)}</div>`).join('') || `<p class="note noprint">${R('印刷{いんさつ}するカードをえらんでね')}</p>`}</div>
+    </div>`;
+    $('#cpBack').addEventListener('click', () => (back ? back() : cardsPage()));
+    $('#cpGo').addEventListener('click', () => window.print());
+    $$('[data-cp]').forEach(b => b.addEventListener('change', () => { if (b.checked) cpSel.on.add(b.dataset.cp); else cpSel.on.delete(b.dataset.cp); cardsPrint(ids, src, back); }));
+    { const a = $('#cpAll'); if (a) a.addEventListener('click', () => { ids.forEach(x => cpSel.on.add(x)); cardsPrint(ids, src, back); }); }
+    scrollTop();
+  }
   function cardsPage(filter = 'all') {
     stopAll(); setHash('cards'); document.body.classList.remove('in-lesson'); applyFuri();
     const S = invState(), kiso = DB.grade === 'kiso', isInv = c => S.hold[c.id] && S.hold[c.id].qty > 0;
@@ -16717,12 +16790,13 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const nInv = S.cards.filter(isInv).length;
     app.innerHTML = `<div class="home hm">${tBar()}${pageTop('COMPANY CARDS', kiso ? '会社{かいしゃ}カード' : '企業{きぎょう}カード')}${kiso ? talkHTML(TALK.invK, '', !INV().cards.length) : ''}
         ${kiso ? '' : `<div class="cd-filter" role="group" aria-label="しぼりこみ">${[['all', `すべて ${S.cards.length}`], ['inv', `投資{とうし}している ${nInv}`], ['like', `気{き}になる ${S.cards.length - nInv}`]].map(f => `<button type="button" data-cf="${f[0]}" aria-pressed="${f[0] === filter}">${R(f[1])}</button>`).join('')}</div>`}
-        <button class="cd-new" type="button" id="cdNew">＋ ${R(kiso ? '会社{かいしゃ}カードをつくる' : '企業{きぎょう}カードをつくる')}</button>
+        <div class="cd-acts"><button class="cd-new" type="button" id="cdNew">＋ ${R(kiso ? '会社{かいしゃ}カードをつくる' : '企業{きぎょう}カードをつくる')}</button>${S.cards.length ? `<button class="btn cd-pr" type="button" id="cdPrint">${icon('paper', 22)}<span>${R('カードを印刷{いんさつ}')}</span></button>` : ''}</div>
         ${list.length ? `<ul class="biz-l">${list.map(c => `<li>${bizHTML(c, S, { attr: `data-card="${c.id}"` })}</li>`).join('')}</ul>`
           : `<section class="rv-start sheet">${face('mira')}<div><h2>${R(S.cards.length ? 'ここには、まだカードがないよ' : 'さいしょの1まいを つくろう')}</h2><p>${R(kiso ? '気{き}になった会社{かいしゃ}・おうえんしたい会社{かいしゃ}を、カードにのこそう。' : '気{き}になった会社{かいしゃ}を、3分{ぷん}でカードに残{のこ}そう。投資{とうし}した会社{かいしゃ}も、ここにならぶよ。')}</p></div></section>`}
       </div></div>`;
     $$('[data-cf]').forEach(b => b.addEventListener('click', () => cardsPage(b.dataset.cf)));
     $('#cdNew').addEventListener('click', () => cardEdit());
+    { const pb = $('#cdPrint'); if (pb) pb.addEventListener('click', () => cardsPrint(list.map(c => c.id))); }
     $$('[data-card]').forEach(b => b.addEventListener('click', () => cardDetail(b.dataset.card)));
     bindWho(); ftSet('home'); scrollTop();
   }
@@ -16829,6 +16903,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
           <div class="cf-lf" id="cdLf" hidden><input id="cdLu" type="url" inputmode="url" placeholder="https://" aria-label="リンクのURL"><input id="cdLn" type="text" maxlength="30" placeholder="${PLAIN('名前{なまえ}（なくてもOK）')}" aria-label="リンクの名前"><button class="btn go" type="button" id="cdLadd">${R('入{い}れる')}</button></div>
           <div class="cd-xs">${R('項目{こうもく}の例{れい}：')}${['気{き}になった理由{りゆう}', 'しらべたこと', '友{とも}だちの意見{いけん}'].map(t => `<button type="button" data-xs="${ESC(PLAIN(t))}">${R(t)}</button>`).join('')}</div>
         </section>
+        <button class="btn cd-pr1" type="button" id="cdPr1">${icon('paper', 24)}<span>${R('このカードを印刷{いんさつ}')}</span></button>
         ${kiso ? '' : `<button class="btn cd-toinv" type="button" id="cdToInv">${icon('chartUp', 26)}<span>${R('この会社{かいしゃ}の株価{かぶか}・売{う}り買{か}いは「投資{とうし}」で')}</span></button>`}
       </div></div>`;
     $('#ivBack').addEventListener('click', () => cardsPage());
@@ -16851,6 +16926,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         try { const d = await imgShrink(f, 520, .6, false); redo(() => { (c.media = c.media || []).push({ t: 'img', src: d }); }); } catch (e) { toast('この写真{しゃしん}は使{つか}えないよ'); } });
     }
     { const ti = $('#cdToInv'); if (ti) ti.addEventListener('click', () => investPage(id)); }
+    $('#cdPr1').addEventListener('click', () => cardsPrint([id], null, () => cardDetail(id)));
     bindWho(); ftSet('home'); scrollTop();
   }
   /* ---------- 値動きのグラフ（面グラフ・期間の切りかえ・印つき） ---------- */
@@ -18604,6 +18680,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
         <div class="yb-act"><button class="btn go" type="button" id="ybSave">保存</button></div>
         <details class="yb-more"><summary>記録をくわしく見る</summary><p>ワークシートの答え・クリアした回を、回ごとに見られます。</p><button class="btn" type="button" id="ybRec">ワークシートを見る</button></details>
         <button class="btn yb-lr" type="button" id="ybLr">${icon('paper', 22)}<span>授業報告書をつくる</span></button>
+        <button class="btn yb-lr" type="button" id="ybCards">${icon('idcard', 22)}<span>会社カードを印刷</span></button>
         <details class="yb-more"><summary>番号・その他</summary><div class="yb-act"><button class="btn" type="button" id="ybPin">番号をリセット</button><button class="btn quiet" type="button" id="ybArc">一覧からはずす</button></div></details>`;
       $$('[data-ybm]', box).forEach(b => b.addEventListener('click', () => { const k = b.dataset.ybm; st.modes = st.modes.includes(k) ? st.modes.filter(x => x !== k) : st.modes.concat(k); draw(); }));
       $$('[data-ybp]', box).forEach(b => b.addEventListener('click', () => { st.money = +b.dataset.ybp; draw(); }));
@@ -18615,6 +18692,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       $('#ybRec', box).addEventListener('click', () => { CLS = list.map(x => Object.assign({ app: 'miradas-money01', ver: 2, name: x.nickname, exportedAt: x.updated_at, _sid: x.student_id }, ybRec(x))); saveCls(); CLS_FILE = false;
         const g = cursOf(s.grade)[0]; if (g && gradeOf(CUR) !== s.grade) setCur(g); stuView(list.indexOf(s)); });
       $('#ybLr', box).addEventListener('click', () => lessonReport(s.student_id));
+      $('#ybCards', box).addEventListener('click', () => { const cs = ((ybRec(s).db.inv || {}).cards || []); if (!cs.length) { toast(s.nickname + ' さんのカードは、まだありません'); return; } cardsPrint(cs.map(c => c.id), { cards: cs, who: s.nickname, kiso: s.grade === 'kiso' }, () => studentsPage(s.student_id)); });
       $('#ybPin', box).addEventListener('click', async () => { const pin = String(Math.floor(1000 + Math.random() * 9000));
         if (!(await modal(`<h3>${esc0(s.nickname)} さんの番号を変えますか？</h3><p>新しい番号は <b style="font-size:24px;letter-spacing:.1em">${pin}</b> です。生徒に伝えてください。</p>`, [{ t: 'やめる', v: 0 }, { t: '変える', v: 1, go: 1 }]))) return;
         try { await window.YOBI.T.resetPin(s.student_id, pin); toast('番号を変えました：' + pin); } catch (x) { toast('変えられませんでした'); } });
