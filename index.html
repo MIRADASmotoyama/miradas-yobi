@@ -4183,6 +4183,7 @@ body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;wid
 .yc-star{color:#e7a20b;font-weight:800;font-size:14px}
 .yc-star.big{font-size:18px}
 .yt-hero{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 14px;margin:8px 0}
+.yt-inv{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:10px;font-weight:800;background:#e9f7ef;border-color:#1f7a4d;color:#14532d}
 .yt-hint{margin:-4px 0 8px;font-size:13px;color:#5a6480}
 .yt-phw{display:grid;gap:6px}
 .yt-phl{position:relative;display:block;cursor:pointer}
@@ -16932,6 +16933,19 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     $$('[data-yt]', host).forEach(b => b.addEventListener('click', () => { meetCo = { yt: b.dataset.yt }; meetPaint(); scrollTop(); }));
     $$('[data-ycard]', host).forEach(b => b.addEventListener('click', () => { meetCo = { card: b.dataset.ycard }; meetPaint(); scrollTop(); }));
   }
+  /* 優待の会社を、投資のページへ（企業カードがなければ、つくってから） */
+  const ytInvBtn = () => DB.grade === 'kiso' ? '' : `<button class="btn yt-inv" type="button" data-ytinv>📈 ${R('投資{とうし}のページで、この会社{かいしゃ}の株{かぶ}を見{み}る')}</button>`;
+  function ytToInv(id) {
+    const co = coById(id), y = (window.MEET_YUTAI || {})[id] || {}; if (!co) return;
+    let cd = cardOfCo(co);
+    if (!cd) {
+      cd = { id: 'c' + Date.now().toString(36), name: PLAIN(co.name), ind: co.ind, old: co.old ? 1 : 0, big: co.big ? 1 : 0, world: co.world ? 1 : 0, memo: '', extra: [], media: [],
+        what: PLAIN(co.sell), word: PLAIN('株主優待{かぶぬしゆうたい}：' + (y.g || '')), met: { from: 'yutai' }, made: new Date().toISOString() };
+      const cp = coPics()[id]; if (cp) { cd.avm = 'pic'; cd.pic = cp; }
+      INV().cards.push(cd); save(); logEv('card', cd.id); toast(PLAIN('企業{きぎょう}カードにも入{い}れたよ'));
+    }
+    investPage(cd.id);
+  }
   const ytBackBtn = (t) => `<button class="back inpage" type="button" id="mtBack">← ${R(t || '優待{ゆうたい}の一覧{いちらん}')}</button>`;
   const ytBackBind = (to) => $('#mtBack').addEventListener('click', () => { meetCo = to || null; meetPaint(); scrollTop(); });
   function ytDetail(host, id) {
@@ -16950,6 +16964,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         <li><span class="yt-ri" aria-hidden="true">📅</span><div><b>${R('だれがもらえる？')}</b><p>${R(`${(y.m || []).join('月{がつ}と')}月{がつ}の決{き}まった日{ひ}に、この会社{かいしゃ}の株{かぶ}を持{も}っている人{ひと}（${y.sh || 100}株{かぶ}から）`)}</p></div></li>
       </ul>
       <button class="btn go yt-big" type="button" id="ytMk">${mc ? R('優待{ゆうたい}カードを見{み}る') : '＋ ' + R('優待{ゆうたい}カードにする')}</button>
+      ${ytInvBtn()}
       <p class="note">${R('優待{ゆうたい}の中身{なかみ}は、変{か}わることがあるよ。')}</p>`;
     ytBackBind();
     const pf = async (inp, max, sq, put) => { const f = inp.files && inp.files[0]; if (!f) return; try { put(await imgShrink(f, max, 0.72, sq)); save(); meetPaint(); } catch (er) { toast(PLAIN('写真{しゃしん}を読{よ}みこめなかったよ')); } };
@@ -16957,6 +16972,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     $('#ytAvF').addEventListener('change', e => pf(e.target, 160, true, d => { coPics()[id] = d; }));
     const px = $('#ytPhX'); if (px) px.addEventListener('click', () => { delete ytPhs()[id]; save(); meetPaint(); });
     const ax = $('#ytAvX'); if (ax) ax.addEventListener('click', () => { delete coPics()[id]; save(); meetPaint(); });
+    $$('[data-ytinv]', host).forEach(b => b.addEventListener('click', () => ytToInv(id)));
     $('#ytMk').addEventListener('click', () => { meetCo = mc ? { card: mc.id } : { edit: { co: id } }; meetPaint(); scrollTop(); });
   }
   function ytCardEdit(host, ed) {
@@ -17001,7 +17017,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           ${c.star ? `<p class="yc-star big">${R('ほしい度{ど}')} ${'★'.repeat(c.star)}${'☆'.repeat(3 - c.star)}</p>` : ''}
           ${c.memo ? `<p class="yc-memo">${ESC(c.memo)}</p>` : ''}
           <p class="yc-d">${ESC(c.d || '')}</p></div></article>
-      <div class="mt-acts"><button class="btn" type="button" id="ycEd">${R('書{か}きなおす')}</button>${co ? `<button class="btn" type="button" id="ycCo">${R('この会社{かいしゃ}の優待{ゆうたい}を見{み}る')}</button>` : ''}<button class="btn" type="button" id="ycDel">${R('消{け}す')}</button></div>`;
+      <div class="mt-acts"><button class="btn" type="button" id="ycEd">${R('書{か}きなおす')}</button>${co ? `<button class="btn" type="button" id="ycCo">${R('この会社{かいしゃ}の優待{ゆうたい}を見{み}る')}</button>` : ''}<button class="btn" type="button" id="ycDel">${R('消{け}す')}</button></div>
+      ${co ? ytInvBtn() : ''}`;
+    $$('[data-ytinv]', host).forEach(b => b.addEventListener('click', () => ytToInv(c.co)));
     ytBackBind();
     $('#ycEd').addEventListener('click', () => { meetCo = { edit: { id: c.id } }; meetPaint(); scrollTop(); });
     const vc = $('#ycCo'); if (vc) vc.addEventListener('click', () => { meetCo = { yt: c.co }; meetPaint(); scrollTop(); });
@@ -17758,7 +17776,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     return { cards, trades, prices, cash, hold, last, stock, total: cash + stock };
   }
   const cardById = id => INV().cards.find(c => c.id === id);
-  const metText = m => !m ? '' : m.from === 'lesson' ? `${m.curName || ''} 第{だい}${m.no}回{かい}` : m.from === 'news' ? 'ミラダス新聞{しんぶん}' : m.from === 'meet' ? '企業{きぎょう}と出会{であ}う' : 'そのほか';
+  const metText = m => !m ? '' : m.from === 'lesson' ? `${m.curName || ''} 第{だい}${m.no}回{かい}` : m.from === 'news' ? 'ミラダス新聞{しんぶん}' : m.from === 'meet' ? '企業{きぎょう}と出会{であ}う' : m.from === 'yutai' ? '株主優待{かぶぬしゆうたい}' : 'そのほか';
   const chgHTML = (now, base) => { if (!base) return ''; const d = (now - base) / base * 100, up = d >= 0; return `<span class="chg ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'}${Math.abs(d).toFixed(1)}%</span>`; };
   const holdTag = (c, S) => { const h = S.hold[c.id]; return h && h.qty > 0 ? `<span class="cd-tag inv">${R('投資中{とうしちゅう}')}</span>` : `<span class="cd-tag like">${R(DB.grade === 'kiso' ? 'おうえん' : '気{き}になる')}</span>`; };
   const WORD_EX = ['この技術{ぎじゅつ}が 広{ひろ}がってほしい', 'この商品{しょうひん}が おもしろい', 'こんな会社{かいしゃ}があるのを 初{はじ}めて知{し}った', 'もっと調{しら}べてみたい', 'これから どうなるのか 気{き}になる'];
