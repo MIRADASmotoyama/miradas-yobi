@@ -4167,6 +4167,58 @@ body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;wid
 .mt-link textarea{width:100%;font:inherit;font-size:15px;line-height:1.8;border:2px solid #cfd9e6;border-radius:12px;padding:8px 10px;resize:vertical}
 .mt-link .btn{justify-self:start}
 .mt-ans{margin:0;background:#e8f6ee;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.9;font-weight:700}
+.mt-mode{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.mt-mode button{min-height:44px;padding:0 16px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.mt-mode button[aria-pressed="true"]{background:#fbe7a8}
+.yt-les{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 4px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:18px;background:#fbe7a8;box-shadow:0 4px 0 var(--ink);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.yt-les span:nth-child(2){display:grid;gap:2px;flex:1}
+.yt-les b{font-size:17px}
+.yt-les small{font-size:13px;font-weight:700;color:#5a4a10}
+.yt-go{flex:none;width:44px;height:44px;border-radius:50%;background:#0f264d;color:#fff;display:grid;place-items:center;font-size:18px}
+.yt-learn{margin:10px 0;padding:12px 16px}
+.yt-learn summary{cursor:pointer;font-weight:800;font-size:16px;min-height:32px}
+.yt-learn ol{margin:8px 0 0;padding-left:22px;display:grid;gap:8px;line-height:1.75}
+.yt-learn li b{display:block;color:#0f264d}
+.yt-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.yt-f button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #cfd9e6;background:#fff;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
+.yt-f button[aria-pressed="true"]{background:#0f264d;border-color:transparent;color:#fff}
+.yt-f button[aria-pressed="true"] rt{color:#fff}
+.yt-mon{margin-left:auto;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.yt-mon select{min-height:40px;border-radius:10px;border:2px solid #cfd9e6;font:inherit;padding:0 8px;background:#fff}
+.yt-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.yt-c{position:relative;width:100%;height:100%;display:grid;align-content:start;gap:6px;padding:12px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--ink);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.yt-c:hover{transform:translateY(-1px)}
+.yt-c.mine{background:#f3f8ff}
+.yt-ic{font-size:28px;line-height:1}
+.yt-ic.big{font-size:56px}
+.yt-t{font-size:16px;line-height:1.5}
+.yt-co{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#3b4a66}
+.yt-co svg{flex:none}
+.yt-m{font-size:12.5px;color:#5a6480;font-weight:700}
+.yt-chk{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;color:#9a4a00;background:#fff1d6;border:1.5px solid #e8b86b;border-radius:999px;padding:1px 8px}
+.yt-chk.me{color:#1b4a8a;background:#e4ecf7;border-color:#9db6dd}
+.yt-add{margin:12px 0;padding:12px 16px}
+.yt-add summary{cursor:pointer;font-weight:800;min-height:32px}
+.yt-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 12px}
+.yt-in label{min-width:0;display:grid;gap:4px;font-weight:700;font-size:14px}
+.yt-in label.w{grid-column:1/-1}
+.yt-in label span{min-width:0;display:flex;align-items:center;gap:6px}
+.yt-in label span input{flex:1;min-width:0;width:auto}
+.yt-in input{min-height:44px;border:2px solid #cfd9e6;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;width:100%;box-sizing:border-box}
+.yt-box{margin:12px 0;padding:14px 16px}
+.yt-box h3{margin:0 0 8px;font-family:var(--display)}
+.yt-box h4{margin:14px 0 4px}
+.yt-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.yt-dl dt{font-weight:800;color:#5a6480}
+.yt-dl dd{margin:0;font-weight:700}
+.yt-warn{background:#fff6e5;border:2px solid #f0c27a;border-radius:12px;padding:8px 12px;font-size:14px;margin:10px 0}
+.yt-ok{font-size:13px;color:#21754a;font-weight:700;margin:8px 0}
+.yt-ex{background:#eef4ff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px}
+.yt-out{display:grid;gap:6px}
+.yt-r{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:#f5f7fb;font-weight:700}
+.yt-r b{font-size:18px}
+.yt-r.all{background:#0f264d;color:#fff}
+.yt-r.all rt{color:#fff}
 .mt-acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
 #ftBody>.back{margin:0 0 10px}
 /* 11/18 バッジ図鑑：小さく・カリキュラムごと */
@@ -12706,6 +12758,86 @@ window.LESSONS = window.LESSONS || [];
   /* 基礎1 第1回の事前学習（ひらがな版）を、基礎1につなぐ */
   if (typeof LV_KISO !== 'undefined') window.LESSONS.push(Object.assign(LV_KISO, { cur: 'kisoa', no: 1 }));
   if (typeof LV_KISO_A !== 'undefined') LV_KISO_A.forEach(lv => window.LESSONS.push(lv));
+  /* v24：株主優待で学ぶこと（1回分のスライド）。企業と出会う の「株主優待で出会う」から開く。free＝カリキュラムの回ではない授業 */
+  window.LV_YUTAI = (function () {
+    const sl = (id, ch, title, v, talk) => ({ id, ch, type: 'slide', title, v, talk });
+    const qz = (id, ch, title, scene, q, opts, hint, why, talk, okTalk) => ({ id, ch, type: 'quiz', title, scene, q, opts, hint, why, talk, okTalk });
+    const wr = (id, ch, prevV, cloze, dist) => ({ id, ch, type: 'write', title: 'ワークシートに書{か}こう', prevV, ws: { q: '', look: { cloze, dist } }, talk: [['mira', 'スライドを見{み}て、あいているところをうめよう。まちがっても大丈夫{だいじょうぶ}。']] });
+    const vWhat = V.cards([
+      { n: '①', ic: '🏢 → 👤', t: '会社{かいしゃ}が株主{かぶぬし}にお礼{れい}を贈{おく}る', s: '株主{かぶぬし}＝会社{かいしゃ}の株{かぶ}を持{も}っている人{ひと}' },
+      { n: '②', ic: '🍙 🎢 🛍️', t: '自社{じしゃ}の商品{しょうひん}・食事券{しょくじけん}・割引券{わりびきけん}など', s: '会社{かいしゃ}によって中身{なかみ}がちがう' },
+      { n: '③', ic: '🙅', t: 'すべての会社{かいしゃ}がしているわけではない', s: '優待{ゆうたい}のない会社{かいしゃ}も多{おお}い' }
+    ], { cols: 3, big: true });
+    const vCost = V.cards([
+      { n: '①', ic: '📦', t: '「100株{かぶ}から」など、株数{かぶすう}が決{き}まっている', s: '1株{かぶ}だけではもらえないことが多{おお}い' },
+      { n: '②', ic: '🧮', t: '必要{ひつよう}なお金{かね}＝株価{かぶか}×株数{かぶすう}', s: '株価{かぶか}は毎日{まいにち}かわる' },
+      { n: '③', ic: '💴', t: '株価{かぶか}2,000円{えん}×100株{かぶ}＝20万{まん}円{えん}', s: '例{れい}の数字{すうじ}' }
+    ], { cols: 3 });
+    const vYield = V.cards([
+      { n: '①', ic: '🪙', t: '配当{はいとう}利回{りまわ}り', s: '1株{かぶ}の配当{はいとう}÷株価{かぶか}×100' },
+      { n: '②', ic: '🎁', t: '優待{ゆうたい}利回{りまわ}り', s: '優待{ゆうたい}の金額{きんがく}÷（株価{かぶか}×株数{かぶすう}）×100' },
+      { n: '③', ic: '➕', t: '合計{ごうけい}の利回{りまわ}り', s: '配当{はいとう}利回{りまわ}り＋優待{ゆうたい}利回{りまわ}り' }
+    ], { cols: 3 }) + V.note('例{れい}：20万{まん}円{えん}で買{か}った株{かぶ}で、1年{ねん}に配当{はいとう}4,000円{えん}＋優待{ゆうたい}2,000円{えん}分{ぶん} → 6,000÷200,000×100＝3%', 'think');
+    const vSum = V.cards([
+      { n: '1', ic: '🎁', t: '優待{ゆうたい}は、会社{かいしゃ}から株主{かぶぬし}へのお礼{れい}', s: 'ない会社{かいしゃ}も多{おお}い' },
+      { n: '2', ic: '📅', t: '権利{けんり}確定{かくてい}日{び}の株主{かぶぬし}がもらえる', s: '2営業日{えいぎょうび}前{まえ}までに買{か}う' },
+      { n: '3', ic: '🧮', t: '利回{りまわ}り＝もらえるもの÷買{か}ったお金{かね}×100', s: '配当{はいとう}と優待{ゆうたい}を合{あ}わせて考{かんが}える' },
+      { n: '4', ic: '⚠️', t: '優待{ゆうたい}は変{か}わる。株価{かぶか}は下{さ}がることもある', s: '会社{かいしゃ}のことも調{しら}べよう' }
+    ], { cols: 2 });
+    const lv = {
+      key: 'yutai-1', cur: 'yutai', no: 1, free: true, label: '株主優待{かぶぬしゆうたい}', title: '株主優待{かぶぬしゆうたい}で学{まな}ぶこと', mins: '約{やく}10分{ふん}',
+      target: '', feature: '', chapters: [{ id: 'c0', t: 'はじまり' }, { id: 'c1', t: 'しくみ' }, { id: 'c2', t: '利回{りまわ}り' }, { id: 'c3', t: 'まとめ' }],
+      slides: [
+        sl('goal', 'c0', '今日{きょう}のめあて', V.goals(['株主優待{かぶぬしゆうたい}ってなに？', 'いつ・何{なん}株{かぶ}でもらえる？', '利回{りまわ}りを計算{けいさん}できる', '気{き}をつけることと、会社{かいしゃ}が優待{ゆうたい}をする理由{りゆう}'], 'さいごに、気{き}になる優待{ゆうたい}の会社{かいしゃ}を見{み}てみよう'),
+          [['mira', '今日{きょう}は、株主優待{かぶぬしゆうたい}のしくみを学{まな}ぶよ。'], ['mio', 'お菓子{かし}やチケットがもらえるって聞{き}いたことある！'], ['sota', 'でも、だれでももらえるわけじゃないよね？']]),
+        sl('what', 'c1', '株主優待{かぶぬしゆうたい}ってなに？', vWhat,
+          [['mira', '会社{かいしゃ}の株{かぶ}を持{も}っている人{ひと}を「株主{かぶぬし}」というよ。'], ['mira', '株主優待{かぶぬしゆうたい}は、会社{かいしゃ}が株主{かぶぬし}に贈{おく}るお礼{れい}のことなんだ。'], ['sota', '中身{なかみ}は会社{かいしゃ}ごとにちがうんだね。']]),
+        wr('w1', 'c1', vWhat, '株主優待{かぶぬしゆうたい}は、会社{かいしゃ}が[株主{かぶぬし}]に、自社{じしゃ}の商品{しょうひん}や割引券{わりびきけん}などを贈{おく}るしくみ。', ['社員{しゃいん}', 'お客{きゃく}']),
+        sl('when', 'c1', 'いつの株主{かぶぬし}がもらえる？', V.cards([
+          { n: '①', ic: '📅', t: '権利{けんり}確定{かくてい}日{び}に、株主{かぶぬし}の名簿{めいぼ}にのっている人{ひと}', s: '会社{かいしゃ}ごとに決{き}まった日{ひ}' },
+          { n: '②', ic: '⏪', t: 'その2営業日{えいぎょうび}前{まえ}までに株{かぶ}を買{か}う', s: '「権利{けんり}付{つ}き最終日{さいしゅうび}」という' },
+          { n: '③', ic: '📮', t: '何{なん}か月{げつ}かあとに、優待{ゆうたい}が届{とど}く', s: '会社{かいしゃ}によって時期{じき}がちがう' }
+        ], { cols: 3 }) + V.note('権利{けんり}の月{がつ}は、3月{がつ}・9月{がつ}など会社{かいしゃ}ごとにちがうよ。', 'info'),
+          [['mira', '名簿{めいぼ}に名前{なまえ}がのっている株主{かぶぬし}が、優待{ゆうたい}をもらえるんだ。'], ['mio', '名簿{めいぼ}にのるには、少{すこ}し前{まえ}に買{か}わないといけないんだね。'], ['mira', 'そう。決{き}まった日{ひ}の2営業日{えいぎょうび}前{まえ}までに買{か}う必要{ひつよう}があるよ。']]),
+        qz('q1', 'c1', 'たしかめ問題{もんだい} ①', { ic: '📅', t: 'ある会社{かいしゃ}の権利{けんり}確定{かくてい}日{び}は3月{がつ}31日{び}です。' }, '優待{ゆうたい}をもらうには、いつまでに株{かぶ}を買{か}えばいい？',
+          [{ t: '権利{けんり}確定{かくてい}日{び}の2営業日{えいぎょうび}前{まえ}まで', ok: true }, { t: '優待{ゆうたい}が家{いえ}に届{とど}く日{ひ}まで' }, { t: 'いつ買{か}ってもかならずもらえる' }],
+          '名簿{めいぼ}にのるには、少{すこ}し時間{じかん}がかかるよ。', '株{かぶ}を買{か}ってから名簿{めいぼ}にのるまで時間{じかん}がかかるので、権利{けんり}確定{かくてい}日{び}の2営業日{えいぎょうび}前{まえ}（権利{けんり}付{つ}き最終日{さいしゅうび}）までに買{か}う必要{ひつよう}がある。',
+          [['sota', '名簿{めいぼ}にのるまでの時間{じかん}を考{かんが}えよう。']], [['mio', 'ぎりぎりだと、まにあわないんだね。']]),
+        sl('cost', 'c2', '何{なん}株{かぶ}いる？いくらいる？', vCost,
+          [['mira', '優待{ゆうたい}は「100株{かぶ}から」のように、株数{かぶすう}が決{き}まっていることが多{おお}いよ。'], ['sota', '株価{かぶか}が2,000円{えん}なら、100株{かぶ}で20万{まん}円{えん}もいるんだ。'], ['mio', '株価{かぶか}は毎日{まいにち}かわるから、必要{ひつよう}なお金{かね}もかわるね。']]),
+        wr('w2', 'c2', vCost, '優待{ゆうたい}のために必要{ひつよう}なお金{かね}＝[株価{かぶか}]×[株数{かぶすう}]', ['配当{はいとう}', '利回{りまわ}り']),
+        sl('yield', 'c2', '利回{りまわ}りってなに？', vYield,
+          [['mira', '利回{りまわ}りは、買{か}ったお金{かね}に対{たい}して1年{ねん}でどれだけもらえるかの割合{わりあい}だよ。'], ['mio', '配当{はいとう}と優待{ゆうたい}、両方{りょうほう}を合{あ}わせて考{かんが}えるんだね。'], ['sota', '優待{ゆうたい}はお店{みせ}で買{か}うといくらかで、円{えん}にして考{かんが}えよう。']]),
+        wr('w3', 'c2', vYield, '利回{りまわ}り＝1年{ねん}でもらえるもの÷[株{かぶ}を買{か}ったお金{かね}]×100', ['株価{かぶか}の上{あ}がり方{かた}', '優待{ゆうたい}の数{かず}']),
+        qz('q2', 'c2', 'たしかめ問題{もんだい} ②', { ic: '🧮', t: '株価{かぶか}1,000円{えん}の株{かぶ}を100株{かぶ}買{か}いました。優待{ゆうたい}は1年{ねん}で3,000円{えん}分{ぶん}です。' }, '優待{ゆうたい}利回{りまわ}りは何{なに}%？',
+          [{ t: '3%', ok: true }, { t: '30%' }, { t: '0.3%' }],
+          'まず、株{かぶ}を買{か}ったお金{かね}を計算{けいさん}しよう。', '1,000円{えん}×100株{かぶ}＝10万{まん}円{えん}。3,000÷100,000×100＝3%。',
+          [['mira', '買{か}ったお金{かね}→わり算{ざん}→×100の順{じゅん}で計算{けいさん}しよう。']], [['sota', '10万{まん}円{えん}で3,000円{えん}分{ぶん}だから、3%だね。']]),
+        sl('care', 'c3', '気{き}をつけること', V.cards([
+          { n: '①', ic: '🔄', t: '優待{ゆうたい}は変{か}わったり、なくなったりする', s: '会社{かいしゃ}が決{き}めなおすことがある' },
+          { n: '②', ic: '📉', t: '株価{かぶか}が下{さ}がると、優待{ゆうたい}より大{おお}きくへることも', s: '優待{ゆうたい}だけで考{かんが}えない' },
+          { n: '③', ic: '⬇️', t: '権利{けんり}の日{ひ}のあとは、株価{かぶか}が下{さ}がりやすい', s: '優待{ゆうたい}目当{めあ}ての人{ひと}が売{う}るから' }
+        ], { cols: 3 }) + V.note('優待{ゆうたい}だけで選{えら}ばず、その会社{かいしゃ}が何{なに}をして、どうかせいでいるかも調{しら}べよう。', 'warn'),
+          [['mira', '優待{ゆうたい}は、ずっと同{おな}じとはかぎらないよ。'], ['sota', '株価{かぶか}が下{さ}がったら、優待{ゆうたい}をもらっても損{そん}することがあるんだね。'], ['mio', 'だから、会社{かいしゃ}のこともちゃんと知{し}りたいね。']]),
+        sl('why', 'c3', '会社{かいしゃ}はなぜ優待{ゆうたい}をする？', V.cards([
+          { n: '①', ic: '🍙', t: '商品{しょうひん}を知{し}ってもらう', s: '使{つか}ってもらうきっかけ' },
+          { n: '②', ic: '💗', t: 'ファンになってもらう', s: '会社{かいしゃ}を応援{おうえん}してくれる人{ひと}をふやす' },
+          { n: '③', ic: '⏳', t: '長{なが}く株{かぶ}を持{も}ってもらう', s: '長{なが}く持{も}つと優待{ゆうたい}がふえる会社{かいしゃ}もある' }
+        ], { cols: 3 }) + V.note('いっぽうで、優待{ゆうたい}をやめて、配当{はいとう}で株主{かぶぬし}みんなに同{おな}じように返{かえ}す会社{かいしゃ}もあるよ。', 'think'),
+          [['mira', '優待{ゆうたい}は、会社{かいしゃ}にとってもいいことがあるんだ。'], ['mio', '商品{しょうひん}を使{つか}ってもらえたら、ファンがふえるね。'], ['sota', 'でも、やめる会社{かいしゃ}もあるのはどうしてだろう？']]),
+        qz('q3', 'c3', 'たしかめ問題{もんだい} ③', { ic: '🏢', t: '会社{かいしゃ}が株主優待{かぶぬしゆうたい}をする理由{りゆう}を考{かんが}えよう。' }, '理由{りゆう}として合{あ}わないものはどれ？',
+          [{ t: '自社{じしゃ}の商品{しょうひん}を知{し}ってもらうため' }, { t: '長{なが}く株{かぶ}を持{も}ってもらうため' }, { t: '株価{かぶか}がかならず上{あ}がるから', ok: true }],
+          '「かならず」という言葉{ことば}に注目{ちゅうもく}しよう。', '優待{ゆうたい}をしても、株価{かぶか}がかならず上{あ}がるとはかぎらない。商品{しょうひん}を知{し}ってもらう・長{なが}く持{も}ってもらうことが主{おも}な理由{りゆう}。',
+          [['mio', 'かならず…って、本当{ほんとう}かな？']], [['mira', '株価{かぶか}は、いろいろな理由{りゆう}で上{あ}がったり下{さ}がったりするよ。']]),
+        sl('sum', 'c3', '今日{きょう}のまとめ', vSum,
+          [['mira', '今日{きょう}のまとめだよ。'], ['sota', '利回{りまわ}りを計算{けいさん}すると、優待{ゆうたい}の大{おお}きさがくらべられるね。'], ['mio', '気{き}になる優待{ゆうたい}の会社{かいしゃ}を、一覧{いちらん}で見{み}てみよう！']]),
+        wr('w4', 'c3', vSum, '気{き}になった優待{ゆうたい}の種類{しゅるい}：[?食{た}べ物{もの}|お出{で}かけ|買{か}い物{もの}|遊{あそ}び]', [])
+      ]
+    };
+    return lv;
+  })();
+  window.LESSONS.push(window.LV_YUTAI);
+
 })();
 
 </script>
@@ -15161,6 +15293,71 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
 
 </script>
 <script>
+/* 株主優待で企業と出会う：データ（内容は公式サイトで確かめてから chk に日付を入れる。chk が空のものは「要確認」と表示） */
+window.MEET_CO.push(
+  { id: 'mcd', name: '日本{にほん}マクドナルドホールディングス', ind: 'food', big: 1, fam: 3,
+    sell: 'ハンバーガーなどの食事{しょくじ}', earn: 'お店{みせ}で食事{しょくじ}を売{う}る（お店{みせ}の多{おお}くはフランチャイズ）', near: '駅前{えきまえ}や道路{どうろ}ぞいのマクドナルド', fact: '1971年{ねん}に東京{とうきょう}・銀座{ぎんざ}に日本{にほん}の1号{ごう}店{みせ}が開店{かいてん}した',
+    intro: 'ぼくは日本{にほん}マクドナルド。ハンバーガーやポテトを、全国{ぜんこく}のお店{みせ}で売{う}っているよ。注文{ちゅうもん}してからすぐに出{だ}せるように、作{つく}り方{かた}をくふうしているんだ。',
+    links: { buy: 'お金{かね}とハンバーガーを交換{こうかん}する。レジで払{はら}ったお金{かね}がお店{みせ}に入{はい}る。', flow: '売{う}れたお金{かね}は、材料{ざいりょう}の農家{のうか}や工場{こうじょう}・運{はこ}ぶ会社{かいしゃ}・お店{みせ}で働{はたら}く人{ひと}に分{わ}かれていく。', shop: 'アプリのクーポンなど、お店{みせ}に来{き}てもらうくふうをしている。', fx: '牛肉{ぎゅうにく}やポテトなど外国{がいこく}から買{か}う材料{ざいりょう}は、円安{えんやす}だと高{たか}くなる。', work: 'お店{みせ}で働{はたら}く人{ひと}のほかに、メニューを考{かんが}える人{ひと}・材料{ざいりょう}を運{はこ}ぶ人{ひと}など、いろいろな仕事{しごと}がある。' } },
+  { id: 'yoshinoya', name: '吉野家{よしのや}ホールディングス', ind: 'food', old: 1, fam: 2,
+    sell: '牛丼{ぎゅうどん}などの食事{しょくじ}', earn: 'お店{みせ}で牛丼{ぎゅうどん}などを売{う}る', near: '駅前{えきまえ}の牛丼屋{ぎゅうどんや}さん', fact: '1899年{ねん}に東京{とうきょう}・日本橋{にほんばし}の魚市場{うおいちば}で始{はじ}まった',
+    intro: 'ぼくは吉野家{よしのや}。牛丼{ぎゅうどん}のお店{みせ}を全国{ぜんこく}で開{ひら}いているよ。はじまりは、120年{ねん}以上{いじょう}前{まえ}の東京{とうきょう}の魚市場{うおいちば}なんだ。',
+    sur: 'はじまりは魚市場{うおいちば}のお店{みせ}。いそがしい市場{いちば}の人{ひと}のために、早{はや}く食{た}べられる牛丼{ぎゅうどん}が生{う}まれた。',
+    links: { fx: '牛肉{ぎゅうにく}は外国{がいこく}から買{か}うことが多{おお}いので、円安{えんやす}だと材料{ざいりょう}が高{たか}くなる。', shop: '「うまい、やすい、はやい」を大事{だいじ}にしてきた。', strong: '同{おな}じ味{あじ}を、どのお店{みせ}でも早{はや}く出{だ}せることが強{つよ}み。', risk: '材料{ざいりょう}の牛肉{ぎゅうにく}が手{て}に入{はい}りにくくなると、メニューを変{か}えなければならないこともある。' } },
+  { id: 'skylark', name: 'すかいらーくホールディングス', ind: 'food', big: 1, fam: 2,
+    sell: 'ファミリーレストランの食事{しょくじ}', earn: 'ガストなど、いくつものレストランで食事{しょくじ}を売{う}る', near: '道路{どうろ}ぞいのファミリーレストラン', fact: '1970年{ねん}に東京{とうきょう}でファミリーレストランの1号{ごう}店{みせ}を開{ひら}いた',
+    intro: 'わたしはすかいらーく。ガストやバーミヤンなど、いろいろな名前{なまえ}のレストランをやっているよ。家族{かぞく}でゆっくり食事{しょくじ}できるお店{みせ}をつくってきたんだ。',
+    links: { earn: 'ちがう名前{なまえ}のお店{みせ}をいくつも持{も}ち、いろいろなお客{きゃく}さんに来{き}てもらう。', work: 'ロボットが料理{りょうり}を運{はこ}ぶお店{みせ}もある。人{ひと}とロボットがいっしょに働{はたら}いている。', shop: '料理{りょうり}を早{はや}く安{やす}く出{だ}すために、まとめて作{つく}る工場{こうじょう}を持{も}っている。', flow: '売{う}れたお金{かね}は、食材{しょくざい}の会社{かいしゃ}・工場{こうじょう}・お店{みせ}で働{はたら}く人{ひと}に分{わ}かれていく。' } },
+  { id: 'aeon', name: 'イオン', ind: 'shop', big: 1, world: 1, fam: 3,
+    sell: '食{た}べ物{もの}・服{ふく}・くらしの品{しな}', earn: 'スーパーやショッピングモールで物{もの}を売{う}る', near: '大{おお}きなショッピングモール', fact: '三重県{みえけん}の呉服{ごふく}店{みせ}がもとになり、いくつかの会社{かいしゃ}が合{あ}わさってできた',
+    intro: 'わたしはイオン。スーパーや大{おお}きなショッピングモールで、食{た}べ物{もの}から服{ふく}まで売{う}っているよ。お店{みせ}の中{なか}で、映画{えいが}を見{み}たり遊{あそ}んだりもできるんだ。',
+    links: { buy: 'お金{かね}と、毎日{まいにち}のくらしに必要{ひつよう}な物{もの}を交換{こうかん}する場所{ばしょ}。', tax: '買{か}い物{もの}のときの消費税{しょうひぜい}を、お店{みせ}があずかって国{くに}におさめている。', town: '大{おお}きなモールは、町{まち}の人{ひと}が集{あつ}まる場所{ばしょ}になっている。', earn: '自分{じぶん}たちのブランドの商品{しょうひん}もつくって売{う}っている。', help: '災害{さいがい}のときに、食{た}べ物{もの}や水{みず}を届{とど}ける役{やく}わりもある。' } },
+  { id: 'jal', name: '日本航空{にほんこうくう}（JAL）', ind: 'move', big: 1, world: 1, old: 1, fam: 2,
+    sell: '飛行機{ひこうき}で運{はこ}ぶサービス', earn: '飛行機{ひこうき}に乗{の}る人{ひと}や荷物{にもつ}を運{はこ}んで、運賃{うんちん}を受{う}けとる', near: '空港{くうこう}と飛行機{ひこうき}', fact: '1951年{ねん}に会社{かいしゃ}としてつくられた',
+    intro: 'ぼくは日本航空{にほんこうくう}、JALだよ。飛行機{ひこうき}で、日本{にほん}の空{そら}と世界{せかい}の空{そら}をつないでいるよ。鶴{つる}のマークが目{め}じるしなんだ。',
+    links: { fx: '飛行機{ひこうき}の燃料{ねんりょう}は外国{がいこく}から買{か}うので、円安{えんやす}だと高{たか}くなる。', risk: '病気{びょうき}の流行{りゅうこう}などで旅行{りょこう}する人{ひと}がへると、売上{うりあげ}が大{おお}きくへることがある。', world: '日本{にほん}と世界{せかい}の国々{くにぐに}を空{そら}でつないでいる。', work: 'パイロット・客室乗務員{きゃくしつじょうむいん}・整備士{せいびし}など、いろいろな仕事{しごと}がある。' } },
+  { id: 'sanrio', name: 'サンリオ', ind: 'fun', world: 1, fam: 3,
+    sell: 'キャラクターのグッズ・テーマパーク', earn: 'キャラクターのグッズを売{う}ったり、キャラクターを使{つか}う権利{けんり}を貸{か}したりする', near: 'キャラクターグッズのお店{みせ}', fact: '1960年{ねん}に山梨県{やまなしけん}の会社{かいしゃ}として始{はじ}まった',
+    intro: 'わたしはサンリオ。かわいいキャラクターのグッズをつくっているよ。テーマパークのサンリオピューロランドもやっているんだ。',
+    links: { earn: 'グッズを売{う}るだけでなく、ほかの会社{かいしゃ}にキャラクターを使{つか}ってもらい、使用料{しようりょう}を受{う}けとる。', strong: '世界中{せかいじゅう}で愛{あい}されるキャラクターを持{も}っていることが強{つよ}み。', world: '海外{かいがい}でもキャラクターが人気{にんき}で、外国{がいこく}の会社{かいしゃ}ともいっしょに商品{しょうひん}をつくる。', fun: 'キャラクターで人{ひと}を笑顔{えがお}にすることが、会社{かいしゃ}の仕事{しごと}になっている。' } },
+  { id: 'takaratomy', name: 'タカラトミー', ind: 'fun', old: 1, fam: 2,
+    sell: 'おもちゃ', earn: 'おもちゃをつくって、お店{みせ}で売{う}る', near: 'おもちゃ売{う}り場{ば}', fact: 'おもちゃの会社{かいしゃ}のタカラとトミーが合{あ}わさってできた',
+    intro: 'ぼくはタカラトミー。トミカやプラレール、リカちゃんなど、長{なが}く愛{あい}されるおもちゃをつくっているよ。2つのおもちゃの会社{かいしゃ}がひとつになったんだ。',
+    links: { strong: '何十年{なんじゅうねん}も売{う}れ続{つづ}けるおもちゃをいくつも持{も}っていることが強{つよ}み。', earn: 'おもちゃを売{う}るだけでなく、アニメやゲームともつながって人気{にんき}をのばす。', risk: '子{こ}どもの数{かず}がへると、おもちゃを買{か}う人{ひと}もへるかもしれない。', fun: '遊{あそ}びで子{こ}どもを笑顔{えがお}にすることが、会社{かいしゃ}の仕事{しごと}になっている。' } },
+  { id: 'kagome', name: 'カゴメ', ind: 'food', old: 1, fam: 2,
+    sell: 'トマトケチャップ・野菜{やさい}ジュース', earn: 'トマトや野菜{やさい}から、調味料{ちょうみりょう}や飲{の}み物{もの}をつくって売{う}る', near: 'スーパーのケチャップや野菜{やさい}ジュース', fact: '1899年{ねん}に愛知県{あいちけん}でトマトを育{そだ}てたことから始{はじ}まった',
+    intro: 'わたしはカゴメ。トマトケチャップや野菜{やさい}ジュースをつくっているよ。はじまりは、120年{ねん}以上{いじょう}前{まえ}に1人{ひとり}の農家{のうか}がトマトを育{そだ}てたことなんだ。',
+    links: { flow: 'トマトを育{そだ}てる農家{のうか}から工場{こうじょう}、お店{みせ}まで、お金{かね}と商品{しょうひん}がつながっている。', risk: '天気{てんき}が悪{わる}くてトマトがとれないと、商品{しょうひん}がつくれなくなることがある。', strong: '畑{はたけ}のトマトから自分{じぶん}たちで研究{けんきゅう}していることが強{つよ}み。', fx: '外国{がいこく}から買{か}う野菜{やさい}や材料{ざいりょう}は、円安{えんやす}だと高{たか}くなる。' } },
+  { id: 'biccamera', name: 'ビックカメラ', ind: 'shop', fam: 2,
+    sell: '電気製品{でんきせいひん}・カメラ・おもちゃ', earn: '大{おお}きなお店{みせ}で電気製品{でんきせいひん}などを売{う}る', near: '駅前{えきまえ}の大{おお}きな電気屋{でんきや}さん', fact: '群馬県{ぐんまけん}高崎{たかさき}市{し}のカメラのお店{みせ}から始{はじ}まった',
+    intro: 'ぼくはビックカメラ。テレビやパソコン、カメラ、おもちゃまで、たくさんの物{もの}を売{う}っているよ。駅{えき}の近{ちか}くの大{おお}きなお店{みせ}が多{おお}いんだ。',
+    links: { buy: 'お金{かね}と電気製品{でんきせいひん}を交換{こうかん}する場所{ばしょ}。ポイントもたまる。', shop: '駅{えき}の近{ちか}くに大{おお}きなお店{みせ}を出{だ}し、たくさんの人{ひと}に来{き}てもらう。', tax: '買{か}い物{もの}のときの消費税{しょうひぜい}を、お店{みせ}があずかって国{くに}におさめている。', earn: 'お店{みせ}だけでなく、インターネットでも物{もの}を売{う}っている。' } }
+);
+/* 優待：t 内容、sh 必要な株数、m 権利の月、cat food食べ物/out お出かけ/shop 買い物/toy 遊び、why 会社にとっての意味、val 1年の金額のめやす（円）、chk 確認した日（空＝要確認） */
+window.MEET_YUTAI = {
+  olc: { t: '東京{とうきょう}ディズニーリゾートのパスポート', sh: 100, m: [3, 9], cat: 'out', why: 'パークで楽{たの}しんでもらい、ずっと応援{おうえん}してくれるファンをふやす', chk: '' },
+  calbee: { t: '自社製品{じしゃせいひん}（お菓子{かし}）の詰{つ}め合{あ}わせ', sh: 100, m: [3], cat: 'food', why: '新{あたら}しい商品{しょうひん}を食{た}べてもらい、ファンになってもらう', chk: '' },
+  nissin: { t: '自社{じしゃ}グループ製品{せいひん}の詰{つ}め合{あ}わせ', sh: 100, m: [3, 9], cat: 'food', why: '商品{しょうひん}を食{た}べてもらい、会社{かいしゃ}をもっと好{す}きになってもらう', chk: '' },
+  meiji: { t: '自社製品{じしゃせいひん}の詰{つ}め合{あ}わせ', sh: 100, m: [3], cat: 'food', why: '商品{しょうひん}を味{あじ}わってもらい、長{なが}く株{かぶ}を持{も}ってもらう', chk: '' },
+  ajinomoto: { t: '自社製品{じしゃせいひん}の詰{つ}め合{あ}わせ', sh: 100, m: [3], cat: 'food', why: '台所{だいどころ}で使{つか}ってもらい、会社{かいしゃ}を身近{みじか}に感{かん}じてもらう', chk: '' },
+  kagome: { t: '自社製品{じしゃせいひん}の詰{つ}め合{あ}わせ', sh: 100, m: [6, 12], cat: 'food', why: '野菜{やさい}の商品{しょうひん}を知{し}ってもらい、ファンになってもらう', chk: '' },
+  mcd: { t: 'お店{みせ}で使{つか}える食事券{しょくじけん}', sh: 100, m: [6, 12], cat: 'food', why: 'お店{みせ}に来{き}てもらい、ほかの商品{しょうひん}も買{か}ってもらうきっかけにする', chk: '' },
+  yoshinoya: { t: 'お店{みせ}で使{つか}える食事券{しょくじけん}', sh: 100, m: [2, 8], cat: 'food', why: 'お店{みせ}に来{き}てもらうきっかけにする', chk: '' },
+  skylark: { t: 'レストランで使{つか}える優待{ゆうたい}カード', sh: 100, m: [6, 12], cat: 'food', why: '家族{かぞく}で来{き}てもらうきっかけにする', chk: '' },
+  ana: { t: '国内線{こくないせん}の運賃{うんちん}の割引券{わりびきけん}', sh: 100, m: [3, 9], cat: 'out', why: '飛行機{ひこうき}に乗{の}る人{ひと}をふやす', chk: '' },
+  jal: { t: '国内線{こくないせん}の運賃{うんちん}の割引券{わりびきけん}', sh: 100, m: [3, 9], cat: 'out', why: '飛行機{ひこうき}に乗{の}る人{ひと}をふやす', chk: '' },
+  jreast: { t: '電車{でんしゃ}の運賃{うんちん}の割引券{わりびきけん}', sh: 100, m: [3], cat: 'out', why: '電車{でんしゃ}に乗{の}る人{ひと}や、駅{えき}のお店{みせ}を使{つか}う人{ひと}をふやす', chk: '' },
+  sanrio: { t: 'テーマパークの招待券{しょうたいけん}など', sh: 100, m: [3, 9], cat: 'out', why: 'キャラクターの世界{せかい}を楽{たの}しんでもらい、ファンをふやす', chk: '' },
+  takaratomy: { t: '自社{じしゃ}のおもちゃ', sh: 100, m: [3], cat: 'toy', why: 'おもちゃで遊{あそ}んでもらい、会社{かいしゃ}を好{す}きになってもらう', chk: '' },
+  aeon: { t: '買{か}い物{もの}の金額{きんがく}に応{おう}じてお金{かね}がもどるカード', sh: 100, m: [2, 8], cat: 'shop', why: 'いつものお店{みせ}として使{つか}ってもらう', chk: '' },
+  biccamera: { t: 'お店{みせ}で使{つか}える買{か}い物{もの}券{けん}', sh: 100, m: [2, 8], cat: 'shop', why: 'お店{みせ}に来{き}てもらうきっかけにする', chk: '' },
+  nitori: { t: 'お店{みせ}で使{つか}える割引券{わりびきけん}', sh: 100, m: [3], cat: 'shop', why: 'お店{みせ}で家具{かぐ}や雑貨{ざっか}を買{か}ってもらう', chk: '' },
+  rakuten: { t: 'スマホのデータ通信{つうしん}を使{つか}えるサービス', sh: 100, m: [12], cat: 'shop', why: '自分{じぶん}たちのスマホのサービスを使{つか}ってもらう', chk: '' }
+};
+window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', '食{た}べ物{もの}'], ['out', 'お出{で}かけ'], ['shop', '買{か}い物{もの}'], ['toy', '遊{あそ}び']];
+
+</script>
+<script>
 /* =========================================================
    画面と動き（教材データは lesson.js）
    ========================================================= */
@@ -15538,6 +15735,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   }
   /* 今日のなぞ（事前学習のはじめに出す） */
   function nazo(lv) {
+    if (lv.free) return;
     const info = Object.assign({}, CUR.info[lvNo(lv)] || {});
     if (lv.pack) { if (!lv.hook) return; info.hook = lv.hook; info.hookSub = lv.hookSub || ''; }   /* パックの授業は、パックに書いた「なぞ」だけを出す */
     if (!info.hook || L.review != null) return;
@@ -15629,14 +15827,14 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     if (!p.h) { home(); return true; }
     try { history.replaceState(null, '', '#' + p.h); } catch (e) {} route(); return true;
   }
-  document.addEventListener('click', e => { const b = e.target.closest('.back'); if (!b || document.body.classList.contains('in-lesson')) return; if (NAV.length >= 2) { e.preventDefault(); e.stopImmediatePropagation(); navBack(); } }, true);
+  document.addEventListener('click', e => { const b = e.target.closest('.back'); if (!b || b.classList.contains('inpage') || document.body.classList.contains('in-lesson')) return; if (NAV.length >= 2) { e.preventDefault(); e.stopImmediatePropagation(); navBack(); } }, true);
   /* 「←」がない画面にも、1つ前の画面があれば「← もどる」を出す。ある画面のボタンも「もどる」と書く */
   const TOPS = ['', 'learn', 'progress', 'menu', 'invest'];
   const navMark = () => {
     if (document.body.classList.contains('in-lesson') || NAV.length < 2) return;
     const cur = NAV[NAV.length - 1]; if (TOPS.includes(cur.h)) return;
     const root = document.getElementById('app'); if (!root) return;
-    const bs = root.querySelectorAll('.back');
+    const bs = root.querySelectorAll('.back:not(.inpage)');
     if (bs.length) { bs.forEach(b => { if (!b.dataset.nv) { b.dataset.nv = '1'; b.innerHTML = '← ' + R('もどる'); b.removeAttribute('aria-label'); } }); return; }
     if (root.querySelector('.v3-nvb')) return;
     const host = root.querySelector('.home-top, .topbar'); if (!host) return;
@@ -15656,7 +15854,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   const lessonFor = n => (isMoney() ? (n === 1 ? (window.LESSONS || []).find(l => l.pack && !l.cur && l.no === 1) || curLv() : (window.LESSONS || []).find(l => !l.cur && l.no === n)) : (window.LESSONS || []).find(l => l.cur === CUR.id && l.no === n)) || null;
   const lvNo = lv => lv.no || 1;
   const lvTitle = lv => lv.title || SESSION1.title;
-  const backToSession = () => sessionPage(L && L.lv ? lvNo(L.lv) : 1);
+  const backToSession = () => { if (L && L.lv && L.lv.free) { const lv = L.lv; document.removeEventListener('keydown', onKey); freeBack(lv); return; } sessionPage(L && L.lv ? lvNo(L.lv) : 1); };
   window.__L = () => (L ? { i: L.i, li: L.li, key: L.lv.key } : null);
 
   /* =======================================================
@@ -16510,7 +16708,8 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   const MCO = window.MEET_CO || [];
   const coById = id => MCO.find(c => c.id === id);
   const MEET_HINT = { buy: 'お金{かね}と、どんな物{もの}やサービスを交換{こうかん}している？', flow: 'この会社{かいしゃ}に入{はい}ったお金{かね}は、だれに届{とど}く？', tax: '税金{ぜいきん}と、どこでつながる？', fund: '大{おお}きなお金{かね}とのかかわりは？', fx: '円高{えんだか}・円安{えんやす}で、何{なに}がかわる？', rate: '金利{きんり}がかわると、どうなる？', earn: 'どうやってお金{かね}をかせいでいる？', strong: 'この会社{かいしゃ}の強{つよ}みは？', risk: 'うまくいかなくなるのは、どんなとき？', save: 'お金{かね}をためる・そなえることと、どうつながる？', work: 'どんな仕事{しごと}がある？', help: 'だれのこまりごとを助{たす}けている？', shop: 'お客{きゃく}さんに来{き}てもらうくふうは？', tool: 'どんな道具{どうぐ}をつくっている？', town: '町{まち}とのつながりは？', fun: 'どんな楽{たの}しさを売{う}っている？', world: '世界{せかい}とのつながりは？' };
-  let meetN = 0, meetCo = null;
+  let meetN = 0, meetCo = null, meetMode = 'sess', ytCat = 'all', ytMon = 0;
+  function freeBack(lv) { stopAll(); document.body.classList.remove('in-lesson'); if (lv.key === 'yutai-1') { meetMode = 'yutai'; meetCo = null; ftPage('meet'); } else learn(); }
   function meetGo(n) { meetN = n || meetN || 1; meetCo = null; ftPage('meet'); }
   /* この回の企業：MEET_MAP（決めた企業とつながり）→ カリキュラムの meet → 題名のことばで選ぶ */
   function meetList(n) {
@@ -16541,12 +16740,17 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     const host = $('#ftBody'); if (!host) return;
     const kiso = gradeOf(CUR) === 'kiso', W = kiso ? '会社{かいしゃ}' : '企業{きぎょう}';
     if (!meetN || meetN > NS()) meetN = (nextSess() && nextSess().c === CUR ? nextSess().n : 1);
+    if (meetCo && meetCo.my != null) { ytMyDetail(host); return; }
     if (meetCo) { meetDetail(host, meetCo, kiso, W); return; }
+    const modeNav = `<nav class="mt-mode" aria-label="${PLAIN('出会{であ}い方{かた}')}"><button type="button" data-mm="sess" aria-pressed="${meetMode === 'sess'}">${R('この回{かい}の' + W)}</button><button type="button" data-mm="yutai" aria-pressed="${meetMode === 'yutai'}">🎁 ${R('株主優待{かぶぬしゆうたい}で出会{であ}う')}</button></nav>`;
+    const bindMode = () => $$('[data-mm]', host).forEach(b => b.addEventListener('click', () => { meetMode = b.dataset.mm; meetPaint(); }));
+    if (meetMode === 'yutai') { ytPaint(host, modeNav); bindMode(); return; }
     const L = meetList(meetN), se = CUR.course.sessions[meetN - 1] || {}, info = CUR.info[meetN] || {};
     const cardHTML = (x, tag) => { const co = x.co, p = meetPct(co), I = indOf(co.ind), cd = cardOfCo(co);
       return `<li><button type="button" class="mt-co" data-co="${co.id}">${avatar(co, 64)}<span class="mt-n"><b>${R(co.name)}</b><small>${R(I.t)}</small></span>
         <span class="mt-p" role="img" aria-label="わかった度 ${p}パーセント"><i style="width:${p}%"></i></span><span class="mt-pt">${p === 100 ? '★ ' : ''}${R('わかった度{ど}')} ${p}%</span>${cd ? `<span class="mt-cd">${R(W + 'カード')}</span>` : ''}${tag ? `<span class="mt-tag">${R(tag)}</span>` : ''}</button></li>`; };
     host.innerHTML = `${talkHTML(kiso ? TALK.meetK : TALK.meet, kiso ? 'つかいかた' : 'ミラ博士{はかせ}たちの解説{かいせつ}', !uiSeen['hp-meet'])}
+      ${modeNav}
       <nav class="mt-sess" aria-label="${PLAIN('回{かい}をえらぶ')}">${SN().map(k => `<button type="button" data-mn="${k}" aria-pressed="${k === meetN}">${R(`第{だい}${k}回{かい}`)}</button>`).join('')}</nav>
       <p class="mt-q"><small>${R(`第{だい}${meetN}回{かい}`)}</small><b>${R(se.t || '')}</b>${info.hook ? `<span>${R(info.hook)}</span>` : ''}</p>
       ${L.first.length ? `<h2 class="mt-h">${R('まずはこの' + W)}</h2><ul class="mt-grid">${L.first.map(x => cardHTML(x)).join('')}</ul>` : `<p class="note">${R('この回{かい}の' + W + 'は、じゅんびちゅうだよ。')}</p>`}
@@ -16555,22 +16759,121 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       <p class="note">${R('会社{かいしゃ}のせりふは、わかりやすくするための演出{えんしゅつ}だよ。くわしいことは、会社{かいしゃ}の公式{こうしき}サイトで確{たし}かめよう。')}</p>`;
     if (!uiSeen['hp-meet']) { uiSeen['hp-meet'] = 1; try { localStorage.setItem(UIKEY, JSON.stringify(uiSeen)); } catch (e) {} }
     $$('[data-mn]', host).forEach(b => b.addEventListener('click', () => { meetN = +b.dataset.mn; meetPaint(); }));
+    bindMode();
     { const on = $('[data-mn][aria-pressed="true"]', host), nav = $('.mt-sess', host); if (on && nav) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2); }
     $$('[data-co]', host).forEach(b => b.addEventListener('click', () => { const all = [].concat(L.first, L.more, L.sur ? [L.sur] : []); meetCo = all.find(x => x.co.id === b.dataset.co) || null; meetPaint(); scrollTop(); }));
+  }
+  /* ---------- 株主優待で企業と出会う（データは MEET_YUTAI。chk が空のものは「要確認」） ---------- */
+  const YT_IC = { food: '🍙', out: '🎢', shop: '🛍️', toy: '🧸' };
+  const ytMonths = y => (y.m || []).join('・') + '月{がつ}';
+  const ytLearnHTML = () => `<details class="yt-learn sheet"><summary>📝 ${R('学{まな}ぶことのまとめ（読{よ}むだけ）')}</summary>
+    <ol>
+      <li><b>${R('株主優待{かぶぬしゆうたい}ってなに？')}</b>${R('株{かぶ}を持{も}っている人{ひと}（株主{かぶぬし}）に、会社{かいしゃ}が自分{じぶん}たちの商品{しょうひん}や割引券{わりびきけん}などを贈{おく}るしくみ。すべての会社{かいしゃ}がしているわけではないよ。')}</li>
+      <li><b>${R('いつの株主{かぶぬし}がもらえる？')}</b>${R('決{き}められた日{ひ}（権利確定日{けんりかくていび}）に、株主{かぶぬし}の名簿{めいぼ}に名前{なまえ}がのっている人{ひと}がもらえる。名簿{めいぼ}にのるには、その2営業日{えいぎょうび}前{まえ}までに株{かぶ}を買{か}う。')}</li>
+      <li><b>${R('何株{なんかぶ}いる？いくらいる？')}</b>${R('「100株{かぶ}から」のように株数{かぶすう}が決{き}まっている。必要{ひつよう}なお金{かね}＝株価{かぶか}×株数{かぶすう}。')}</li>
+      <li><b>${R('利回{りまわ}り')}</b>${R('1年{ねん}でもらえるもの÷株{かぶ}を買{か}ったお金{かね}×100。配当{はいとう}利回{りまわ}り＝1株{かぶ}の配当{はいとう}÷株価{かぶか}×100、優待{ゆうたい}利回{りまわ}り＝優待{ゆうたい}を円{えん}にした金額{きんがく}÷（株価{かぶか}×株数{かぶすう}）×100。')}</li>
+      <li><b>${R('気{き}をつけること')}</b>${R('優待{ゆうたい}は変{か}わったり、なくなったりする。株価{かぶか}が下{さ}がると、優待{ゆうたい}より大{おお}きくへることもある。権利{けんり}の日{ひ}のあとは株価{かぶか}が下{さ}がりやすい。')}</li>
+      <li><b>${R('会社{かいしゃ}はなぜ優待{ゆうたい}をする？')}</b>${R('商品{しょうひん}を知{し}ってもらう・ファンになってもらう・長{なが}く株{かぶ}を持{も}ってもらうため。いっぽうで、優待{ゆうたい}をやめて配当{はいとう}で返{かえ}す会社{かいしゃ}もある。')}</li>
+    </ol></details>`;
+  function ytPaint(host, nav) {
+    const Y = window.MEET_YUTAI || {}, CAT = window.MEET_YUTAI_CAT || [['all', 'すべて']], my = DB.yutaiMy || [];
+    const all = Object.keys(Y).map(id => ({ id, co: coById(id), y: Y[id] })).filter(x => x.co);
+    const list = all.filter(x => (ytCat === 'all' || x.y.cat === ytCat) && (!ytMon || (x.y.m || []).includes(ytMon)));
+    const mons = [...new Set(all.flatMap(x => x.y.m || []))].sort((a, b) => a - b);
+    host.innerHTML = `${nav}
+      <p class="mt-q"><small>${R('株主優待{かぶぬしゆうたい}から')}</small><b>${R('気{き}になる優待{ゆうたい}から、会社{かいしゃ}と出会{であ}おう')}</b><span>${R('この優待{ゆうたい}は、どんな会社{かいしゃ}が、なぜ贈{おく}っているのかな？')}</span></p>
+      ${window.LV_YUTAI ? (() => { const r0 = (DB.levels || {})['yutai-1'] || {}, n = window.LV_YUTAI.slides.length;
+        return `<button type="button" class="yt-les" id="ytLes"><span class="yt-ic" aria-hidden="true">📘</span><span><b>${R('スライドで学{まな}ぶ：株主優待{かぶぬしゆうたい}のしくみ')}</b><small>${R(r0.done ? 'クリアずみ・もう一度{いちど}見{み}られるよ' : r0.idx ? `つづきから（${r0.idx + 1}／${n}）` : '約{やく}10分{ぷん}・スライドとクイズ')}</small></span><span class="yt-go">${r0.done ? '↺' : '▶'}</span></button>`; })() : ''}
+      ${ytLearnHTML()}
+      <div class="yt-f" role="group" aria-label="${PLAIN('しぼりこむ')}">${CAT.map(c => `<button type="button" data-yc-cat="${c[0]}" aria-pressed="${ytCat === c[0]}">${c[0] === 'all' ? '' : (YT_IC[c[0]] || '') + ' '}${R(c[1])}</button>`).join('')}
+        <label class="yt-mon">${R('権利{けんり}の月{つき}')} <select id="ytMon"><option value="0">${PLAIN('ぜんぶ')}</option>${mons.map(m => `<option value="${m}"${m === ytMon ? ' selected' : ''}>${m}月</option>`).join('')}</select></label></div>
+      ${list.length ? `<ul class="yt-grid">${list.map(x => `<li><button type="button" class="yt-c" data-yt="${x.id}"><span class="yt-ic" aria-hidden="true">${YT_IC[x.y.cat] || '🎁'}</span><b class="yt-t">${R(x.y.t)}</b>
+          <span class="yt-co">${avatar(x.co, 40)}<span>${R(x.co.name)}</span></span><span class="yt-m">${x.y.sh}${R('株{かぶ}から・権利{けんり}')} ${R(ytMonths(x.y))}</span>${x.y.chk ? '' : `<span class="yt-chk">${R('要確認{ようかくにん}')}</span>`}</button></li>`).join('')}</ul>` : `<p class="note">${R('この条件{じょうけん}の優待{ゆうたい}は、まだないよ。')}</p>`}
+      <h2 class="mt-h">${R('自分{じぶん}で調{しら}べた優待{ゆうたい}')}</h2>
+      ${my.length ? `<ul class="yt-grid">${my.map((m, i) => `<li><button type="button" class="yt-c mine" data-ytm="${i}"><span class="yt-ic" aria-hidden="true">📝</span><b class="yt-t">${ESC(m.t || '')}</b><span class="yt-co"><span>${ESC(m.name || '')}</span></span><span class="yt-m">${ESC(String(m.sh || '?'))}${R('株{かぶ}から')}${m.m ? '・' + ESC(m.m) : ''}</span><span class="yt-chk me">${R('自分{じぶん}で調{しら}べた')}</span></button></li>`).join('')}</ul>` : ''}
+      <details class="yt-add sheet"><summary>＋ ${R('優待{ゆうたい}を調{しら}べて足{た}す')}</summary>
+        <p class="note">${R('会社{かいしゃ}の公式{こうしき}サイトの「株主優待{かぶぬしゆうたい}」のページで調{しら}べよう。')}</p>
+        <div class="yt-in">
+          <label>${R('会社{かいしゃ}の名前{なまえ}')}<input id="yaN" maxlength="40"></label>
+          <label>${R('優待{ゆうたい}の内容{ないよう}')}<input id="yaT" maxlength="60"></label>
+          <label>${R('必要{ひつよう}な株数{かぶすう}')}<input id="yaS" inputmode="numeric" maxlength="6" placeholder="100"></label>
+          <label>${R('権利{けんり}の月{つき}')}<input id="yaM" maxlength="20" placeholder="3月・9月"></label>
+          <label class="w">${R('調{しら}べたサイト（URL）')}<input id="yaU" maxlength="200" inputmode="url"></label>
+        </div>
+        <button class="btn go" type="button" id="yaGo">${R('一覧{いちらん}に足{た}す')}</button></details>
+      <p class="note">${R('この一覧{いちらん}は、おすすめではないよ。会社{かいしゃ}を知{し}るための入{い}り口{ぐち}だよ。「要確認{ようかくにん}」の優待{ゆうたい}は、先生{せんせい}といっしょに公式{こうしき}サイトで確{たし}かめよう。')}</p>`;
+    const yl = $('#ytLes', host); if (yl) yl.addEventListener('click', () => { const r0 = (DB.levels || {})['yutai-1'] || {}; lesson('yutai-1', r0.done ? 0 : (r0.idx || 0)); });
+    const lr = $('.yt-learn', host); if (lr) lr.addEventListener('toggle', () => { if (!lr.open && !uiSeen['hp-yt']) { uiSeen['hp-yt'] = 1; try { localStorage.setItem(UIKEY, JSON.stringify(uiSeen)); } catch (e) {} } });
+    $$('[data-yc-cat]', host).forEach(b => b.addEventListener('click', () => { ytCat = b.dataset.ycCat; meetPaint(); }));
+    $('#ytMon', host).addEventListener('change', e => { ytMon = +e.target.value; meetPaint(); });
+    $$('[data-yt]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.yt, y = Y[id];
+      meetCo = { co: coById(id), yt: y, hint: 'この優待{ゆうたい}は、会社{かいしゃ}にとってどんな意味{いみ}がある？', ans: y.why || '' }; meetPaint(); scrollTop(); }));
+    $$('[data-ytm]', host).forEach(b => b.addEventListener('click', () => { meetCo = { my: +b.dataset.ytm }; meetPaint(); scrollTop(); }));
+    $('#yaGo', host).addEventListener('click', () => { const v = id => ($('#' + id, host).value || '').trim();
+      if (!v('yaN') || !v('yaT')) { toast(PLAIN('会社{かいしゃ}の名前{なまえ}と優待{ゆうたい}の内容{ないよう}を書{か}こう')); return; }
+      DB.yutaiMy = DB.yutaiMy || []; DB.yutaiMy.push({ name: v('yaN'), t: v('yaT'), sh: parseInt(v('yaS').replace(/[^0-9]/g, ''), 10) || 100, m: v('yaM'), url: v('yaU'), d: ymd() }); save();
+      toast(PLAIN('一覧{いちらん}に足{た}したよ')); meetPaint(); });
+  }
+  function ytBox(key, y) {
+    const c = (DB.yutaiCalc || {})[key] || {};
+    const url = /^https?:\/\//.test(y.url || '') ? y.url : '';
+    return `<section class="yt-box sheet">
+      <h3>🎁 ${R('株主優待{かぶぬしゆうたい}')}</h3>
+      <dl class="yt-dl"><dt>${R('内容{ないよう}')}</dt><dd>${y.my ? ESC(y.t) : R(y.t)}</dd><dt>${R('必要{ひつよう}な株数{かぶすう}')}</dt><dd>${y.sh}${R('株{かぶ}')}</dd><dt>${R('権利{けんり}の月{つき}')}</dt><dd>${y.my ? ESC(y.m || '?') : R(ytMonths(y))}</dd></dl>
+      ${y.my ? `<p class="yt-ok">${R('自分{じぶん}で調{しら}べた日{ひ}')}：${ESC(y.d || '')}</p>` : y.chk ? `<p class="yt-ok">${ESC(y.chk)} ${R('に公式{こうしき}サイトで確認{かくにん}')}</p>` : `<p class="yt-warn">${R('いまの内容{ないよう}は例{れい}だよ。会社{かいしゃ}の公式{こうしき}サイトで、今{いま}の優待{ゆうたい}を確{たし}かめよう。優待{ゆうたい}は変{か}わったり、なくなったりするよ。')}</p>`}
+      ${url ? `<p class="yt-src"><a href="${ESC(url)}" target="_blank" rel="noopener">${R('調{しら}べたサイト')} ↗</a></p>` : ''}
+      <h4>${R('利回{りまわ}りを計算{けいさん}しよう')}</h4>
+      <p class="yt-ex">${R('利回{りまわ}り ＝ 1年{ねん}でもらえるもの ÷ 株{かぶ}を買{か}ったお金{かね} × 100')}</p>
+      <div class="yt-in">
+        <label>${R('株価{かぶか}（1株{かぶ}）')}<span><input data-yk="p" inputmode="numeric" value="${ESC(c.p || '')}" placeholder="例 2000"> ${R('円{えん}')}</span></label>
+        <label>${R('株数{かぶすう}')}<span><input data-yk="n" inputmode="numeric" value="${ESC(c.n || y.sh)}"> ${R('株{かぶ}')}</span></label>
+        <label>${R('1株{かぶ}の配当{はいとう}（1年{ねん}）')}<span><input data-yk="d" inputmode="decimal" value="${ESC(c.d || '')}" placeholder="例 40"> ${R('円{えん}')}</span></label>
+        <label>${R('優待{ゆうたい}を円{えん}にすると（1年{ねん}）')}<span><input data-yk="v" inputmode="numeric" value="${ESC(c.v || '')}" placeholder="例 3000"> ${R('円{えん}')}</span></label>
+      </div>
+      <div class="yt-out" data-ykout="1"></div>
+      <p class="note">${R('株価{かぶか}や配当{はいとう}は、毎日{まいにち}・毎年{まいとし}かわるよ。新聞{しんぶん}や会社{かいしゃ}のサイトで調{しら}べて入{い}れよう。優待{ゆうたい}の金額{きんがく}は、お店{みせ}で買{か}うといくらかで考{かんが}えよう。')}</p>
+    </section>`;
+  }
+  function ytBind(host, key, y) {
+    const out = $('[data-ykout]', host); if (!out) return;
+    const pct = (a, b) => b > 0 ? (a / b * 100).toFixed(2) + '%' : '—';
+    const calc = () => { const c = (DB.yutaiCalc || {})[key] || {}, p = +c.p || 0, n = +(c.n || y.sh) || 0, d = +c.d || 0, v = +c.v || 0, cost = p * n;
+      if (!p) { out.innerHTML = `<p class="note">${R('株価{かぶか}を入{い}れると、計算{けいさん}できるよ。')}</p>`; return; }
+      out.innerHTML = `<div class="yt-r"><span>${R('株{かぶ}を買{か}うお金{かね}')}</span><b>${yen(cost)}</b></div>
+        <div class="yt-r"><span>${R('配当{はいとう}（1年{ねん}）')}</span><b>${yen(d * n)}</b></div>
+        <div class="yt-r"><span>${R('配当{はいとう}利回{りまわ}り')}</span><b>${pct(d * n, cost)}</b></div>
+        <div class="yt-r"><span>${R('優待{ゆうたい}利回{りまわ}り')}</span><b>${v ? pct(v, cost) : '—'}</b></div>
+        <div class="yt-r all"><span>${R('合計{ごうけい}の利回{りまわ}り')}</span><b>${pct(d * n + v, cost)}</b></div>`; };
+    $$('[data-yk]', host).forEach(i => i.addEventListener('input', () => { DB.yutaiCalc = DB.yutaiCalc || {}; const c = DB.yutaiCalc[key] = DB.yutaiCalc[key] || {};
+      c[i.dataset.yk] = i.value.replace(/[^0-9.]/g, '').slice(0, 10); save(); calc(); }));
+    calc();
+  }
+  function ytMyDetail(host) {
+    const i = meetCo.my, m = (DB.yutaiMy || [])[i]; if (!m) { meetCo = null; meetPaint(); return; }
+    const y = { my: 1, t: m.t, sh: m.sh || 100, m: m.m, url: m.url, d: m.d };
+    host.innerHTML = `<button class="back inpage" type="button" id="mtBack">← ${R('株主優待{かぶぬしゆうたい}の一覧{いちらん}')}</button>
+      <section class="mt-d sheet"><div class="mt-dh"><span class="yt-ic big" aria-hidden="true">📝</span><div><small>${R('自分{じぶん}で調{しら}べた優待{ゆうたい}')}</small><h2>${ESC(m.name)}</h2></div></div></section>
+      ${ytBox('my' + i + ':' + m.name, y)}
+      <div class="mt-acts"><button class="btn" type="button" id="ytDel">${R('この優待{ゆうたい}を消{け}す')}</button></div>`;
+    $('#mtBack').addEventListener('click', () => { meetCo = null; meetPaint(); scrollTop(); });
+    $('#ytDel').addEventListener('click', async () => { const ok = await modal(`<p>${R('この優待{ゆうたい}を一覧{いちらん}から消{け}す？')}</p>`, [{ t: 'やめる', v: false }, { t: '消{け}す', v: true, cls: 'go' }]);
+      if (!ok) return; DB.yutaiMy.splice(i, 1); save(); meetCo = null; meetPaint(); });
+    ytBind(host, 'my' + i + ':' + m.name, y);
   }
   function meetDetail(host, x, kiso, W) {
     const co = x.co, I = indOf(co.ind), o = meetRec(co.id).o || [], p = meetPct(co), cd = cardOfCo(co);
     const Q = [['sell', '何{なに}を売{う}っているの？', co.sell], ['earn', 'どうやってお金{かね}をかせいでいるの？', co.earn], ['near', 'どこで会{あ}える？', co.near], ['fact', 'いつ、どうやって始{はじ}まったの？', co.fact]].concat(co.sur ? [['sur', 'じつは…意外{いがい}な一面{いちめん}は？', co.sur]] : []);
-    host.innerHTML = `<button class="back" type="button" id="mtBack">← ${R(`第{だい}${meetN}回{かい}の${W}`)}</button>
+    host.innerHTML = `<button class="back inpage" type="button" id="mtBack">← ${R(x.yt ? '株主優待{かぶぬしゆうたい}の一覧{いちらん}' : `第{だい}${meetN}回{かい}の${W}`)}</button>
       <section class="mt-d sheet">
         <div class="mt-dh">${avatar(co, 96)}<div><small>${R(I.t)}</small><h2>${R(co.name)}</h2><span class="mt-p big" role="img" aria-label="わかった度 ${p}パーセント"><i style="width:${p}%"></i></span><span class="mt-pt">${R('わかった度{ど}')} ${p}%</span></div></div>
         <div class="mt-say"><p>${R(co.intro)}</p></div>
         <p class="mt-avn">${R('アバターの見方{みかた}：服{ふく}の色{いろ}と持{も}ち物{もの}＝業界{ぎょうかい}、白{しろ}い髪{かみ}＝長{なが}く続{つづ}く会社{かいしゃ}、体{からだ}の大{おお}きさ＝会社{かいしゃ}の大{おお}きさ、地球{ちきゅう}＝海外{かいがい}でも活躍{かつやく}')}</p>
       </section>
+      ${x.yt ? ytBox(co.id, x.yt) : ''}
       <h3 class="mt-h">${R(W + 'に聞{き}く（カードを開{ひら}こう）')}</h3>
       <ul class="mt-qs">${Q.map(q => `<li class="${o.includes(q[0]) ? 'on' : ''}"><button type="button" data-q="${q[0]}" aria-expanded="${o.includes(q[0])}">${R(q[1])}</button><p${o.includes(q[0]) ? '' : ' hidden'}>${R(q[2])}</p></li>`).join('')}</ul>
       <section class="mt-link sheet">
-        <h3>${R(`第{だい}${meetN}回{かい}とのつながり`)}</h3>
+        <h3>${R(x.yt ? '優待{ゆうたい}と会社{かいしゃ}のつながり' : `第{だい}${meetN}回{かい}とのつながり`)}</h3>
         <p class="mt-hint"><small>${R('ヒント')}</small>${R(x.hint)}</p>
         <label class="vh" for="mtMy">${R('自分{じぶん}の予想{よそう}')}</label><textarea id="mtMy" rows="2" maxlength="200" placeholder="${PLAIN('答{こた}えを見{み}る前{まえ}に、予想{よそう}を書{か}いてみよう（書{か}かなくても見{み}られるよ）')}">${ESC(meetRec(co.id).my || '')}</textarea>
         <button class="btn${o.includes('link') ? '' : ' go'}" type="button" id="mtAns" aria-expanded="${o.includes('link')}">${R(o.includes('link') ? '答{こた}え' : '答{こた}えを見{み}る')}</button>
@@ -16579,6 +16882,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
       <div class="mt-acts">${cd ? `<button class="btn" type="button" id="mtCard">${R(W + 'カードを見{み}る')}</button>${kiso ? '' : `<button class="btn go" type="button" id="mtInv">${R('投資{とうし}へ')}</button>`}`
         : `<button class="btn go" type="button" id="mtMake">＋ ${R(W + 'カードにする')}</button>`}</div>`;
     const repaint = () => { const y = window.scrollY; meetPaint(); window.scrollTo(0, y); };
+    if (x.yt) ytBind(host, co.id, x.yt);
     $('#mtBack').addEventListener('click', () => { meetCo = null; meetPaint(); scrollTop(); });
     $$('[data-q]', host).forEach(b => b.addEventListener('click', () => { const was = meetPct(co); meetOpen(co, b.dataset.q); if (was < 100 && meetPct(co) === 100) { toast(`${PLAIN(co.name)}のことが、よくわかったね！`); confetti(); } repaint(); const nb = $(`[data-q="${b.dataset.q}"]`); if (nb) nb.focus({ preventScroll: true }); }));
     $('#mtMy').addEventListener('input', e => { DB.meet = DB.meet || {}; const r = DB.meet[co.id] = DB.meet[co.id] || { o: [] }; r.my = e.target.value.slice(0, 200); save(); });
@@ -18025,16 +18329,16 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
   const U = (kanji, kana) => (L && L.lv.kana ? kana : kanji);
 
   function lesson(key, start, opt = {}) {
-    { const lv0 = lvByKey(key), c0 = curOfLv(lv0); if (lv0 && !sessOpen(c0, lvNo(lv0))) { setCur(c0); sessionPage(lvNo(lv0)); return; } }
+    { const lv0 = lvByKey(key), c0 = curOfLv(lv0); if (lv0 && !lv0.free && !sessOpen(c0, lvNo(lv0))) { setCur(c0); sessionPage(lvNo(lv0)); return; } }
     logEv('study', key);
     stopAll(); setHash('', true); document.body.classList.add('in-lesson');
-    const lv = lvByKey(key); setCur(curOfLv(lv));
+    const lv = lvByKey(key); if (!lv.free) setCur(curOfLv(lv));
     L = { lv, r: rec(key), i: start || 0, lines: [], li: 0, typer: null, autoT: null, player: null, allMode: false, review: opt.review };
     if (lv.kana) document.documentElement.dataset.furi = 'on';
     app.innerHTML = `<div class="lesson" style="--tc:${SCOL[lvNo(lv)]}">
       <header class="hud">
         <span class="hud-lv ${lv.key}">${R(teacher ? '講師{こうし}' : lv.label)}</span>
-        <div class="hud-t"><small>${R(`第{だい}${lvNo(lv)}回{かい}　` + lvTitle(lv))}</small><b id="hudCh"></b></div>
+        <div class="hud-t"><small>${R((lv.free ? '' : `第{だい}${lvNo(lv)}回{かい}　`) + lvTitle(lv))}</small><b id="hudCh"></b></div>
         <span class="hud-coin" id="hudCoin"></span>
         <button class="hbtn" type="button" id="bVoice"><span class="e">🔈</span><span class="lbl">${R(U('声{こえ}', 'こえ'))}</span></button>
         ${lv.kana ? '' : `<button class="hbtn" type="button" id="bFuri"><span class="e">あ</span><span class="lbl">ふりがな</span></button>`}
@@ -18467,6 +18771,7 @@ window.MEET_CUR = { stock: ['earn', 'strong'], asset: ['save', 'risk'], career: 
     if (L.review != null) { testQ(L.lv.key, L.review); return; }
     if (!slideReady()) return;
     if (L.i >= L.lv.slides.length - 1) {
+      if (L.lv.free) { const lv = L.lv; L.r.done = true; save(); logEv('done', lv.key); document.removeEventListener('keydown', onKey); freeBack(lv); toast(PLAIN(lvTitle(lv) + '、クリア！')); confetti(); return; }
       const first = !L.r.done, snap0 = first ? gameSnap() : null, key0 = L.lv.key, no0 = lvNo(L.lv); L.r.done = true; save(); logEv('done', key0);
       if ((TESTS[key0] || []).length && (first || !(L.r.test && L.r.test.done))) testIntro(key0); else done(key0);
       if (snap0) celebrate(snap0, `第{だい}${no0}回{かい}クリア！`);
