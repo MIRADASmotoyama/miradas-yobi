@@ -4183,6 +4183,13 @@ body:has(.modal) .toast{top:12px!important;bottom:auto!important;height:auto;wid
 .yc-star{color:#e7a20b;font-weight:800;font-size:14px}
 .yc-star.big{font-size:18px}
 .yt-hero{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 14px;margin:8px 0}
+.yt-hint{margin:-4px 0 8px;font-size:13px;color:#5a6480}
+.yt-phw{display:grid;gap:6px}
+.yt-phl{position:relative;display:block;cursor:pointer}
+.yt-cam{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.yt-phl .yt-cam{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap}
+.yt-avb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0}
+.yt-unph{justify-self:center;border:0;background:none;color:#5a6480;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
 .yt-hpic{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;display:grid;place-items:center;font-size:72px;line-height:1;background:linear-gradient(160deg,#fff6e0,#ffe7b8)}
 .yt-hero h2{font-family:var(--display);font-size:22px;margin:2px 0 8px;line-height:1.4}
 .yt-hero small{font-weight:800;color:#9a6a00}
@@ -15400,6 +15407,92 @@ window.MEET_YUTAI = {
   nitori: { g: '家具{かぐ}のお店{みせ}の割引券{わりびきけん}', ic: '🛋️', sh: 100, m: [3], cat: 'shop', why: 'お店{みせ}で家具{かぐ}や雑貨{ざっか}を買{か}ってもらいたいから', chk: '' },
   rakuten: { g: 'スマホのデータ', ic: '📱', sh: 100, m: [12], cat: 'shop', why: '自分{じぶん}たちのスマホを使{つか}ってもらいたいから', chk: '' }
 };
+/* v26：株主優待の会社をふやす（中身は例。変わることがある） */
+window.MEET_CO.push(
+  { id: 'kirin', name: 'キリンホールディングス', ind: 'food', old: 1, big: 1, fam: 3,
+    sell: 'ジュースやお茶{ちゃ}などの飲{の}み物{もの}', earn: '飲{の}み物{もの}をつくって、お店{みせ}や自動販売機{じどうはんばいき}で売{う}る', near: 'コンビニやスーパーの飲{の}み物{もの}の棚{たな}', fact: '1907年{ねん}にビールの会社{かいしゃ}として始{はじ}まった',
+    intro: 'ぼくはキリン。ジュースやお茶{ちゃ}などの飲{の}み物{もの}をつくっているよ。健康{けんこう}のための商品{しょうひん}にも力{ちから}を入{い}れているんだ。',
+    links: { shop: '新{あたら}しい味{あじ}の飲{の}み物{もの}を出{だ}して、手{て}にとってもらうくふうをしている。', strong: '長{なが}く愛{あい}されているブランドがあることが強{つよ}み。', work: '味{あじ}を考{かんが}える人{ひと}・工場{こうじょう}で働{はたら}く人{ひと}・お店{みせ}に売{う}りこむ人{ひと}がいる。' } },
+  { id: 'kikkoman', name: 'キッコーマン', ind: 'food', old: 1, world: 1, fam: 3,
+    sell: 'しょうゆなどの調味料{ちょうみりょう}', earn: 'しょうゆやつゆをつくって、日本{にほん}と外国{がいこく}で売{う}る', near: '家{いえ}の台所{だいどころ}やスーパーの調味料{ちょうみりょう}の棚{たな}', fact: '外国{がいこく}でも、しょうゆをたくさん売{う}っている',
+    intro: 'わたしはキッコーマン。しょうゆをつくっている会社{かいしゃ}だよ。アメリカなど外国{がいこく}にも工場{こうじょう}があるんだ。',
+    links: { fx: '外国{がいこく}での売{う}り上{あ}げが多{おお}いので、円安{えんやす}だと円{えん}にしたときの売{う}り上{あ}げがふえる。', strong: '外国{がいこく}でも「しょうゆ」の名前{なまえ}を広{ひろ}めてきたことが強{つよ}み。', shop: '外国{がいこく}の料理{りょうり}にも合{あ}う使{つか}い方{かた}を伝{つた}えている。' } },
+  { id: 'yakult', name: 'ヤクルト本社{ほんしゃ}', ind: 'food', world: 1, fam: 3,
+    sell: '乳酸菌飲料{にゅうさんきんいんりょう}などの飲{の}み物{もの}', earn: '飲{の}み物{もの}をつくって、届{とど}ける人{ひと}やお店{みせ}を通{とお}して売{う}る', near: 'スーパーの飲{の}み物{もの}の棚{たな}や、家{いえ}に届{とど}けてくれる人{ひと}', fact: '1935年{ねん}に乳酸菌飲料{にゅうさんきんいんりょう}のヤクルトが生{う}まれた',
+    intro: 'ぼくはヤクルト。おなかの健康{けんこう}を考{かんが}えた飲{の}み物{もの}をつくっているよ。家{いえ}まで届{とど}ける売{う}り方{かた}もしているんだ。',
+    links: { shop: '家{いえ}まで届{とど}ける人{ひと}がいて、お客{きゃく}さんと顔{かお}を合{あ}わせて売{う}っている。', strong: '研究{けんきゅう}をつづけて、健康{けんこう}を考{かんが}えた商品{しょうひん}をつくってきたことが強{つよ}み。', work: '研究{けんきゅう}する人{ひと}・工場{こうじょう}で働{はたら}く人{ひと}・届{とど}ける人{ひと}がいる。' } },
+  { id: 'morinaga', name: '森永製菓{もりながせいか}', ind: 'food', old: 1, fam: 3,
+    sell: 'ハイチュウなどのお菓子{かし}', earn: 'お菓子{かし}やアイスをつくって、お店{みせ}で売{う}る', near: 'スーパーやコンビニのお菓子{かし}の棚{たな}', fact: '1899年{ねん}に西洋{せいよう}のお菓子{かし}の店{みせ}として始{はじ}まった',
+    intro: 'ぼくは森永製菓{もりながせいか}。キャラメルやハイチュウなどのお菓子{かし}をつくっているよ。120年{ねん}以上{いじょう}つづく会社{かいしゃ}なんだ。',
+    links: { shop: '季節{きせつ}ごとに新{あたら}しい味{あじ}を出{だ}して、楽{たの}しんでもらうくふうをしている。', fx: 'チョコの原料{げんりょう}のカカオは外国{がいこく}から買{か}うので、円安{えんやす}だと高{たか}くなる。', work: 'お菓子{かし}を考{かんが}える人{ひと}・工場{こうじょう}で働{はたら}く人{ひと}・売{う}りこむ人{ひと}がいる。' } },
+  { id: 'glico', name: '江崎{えざき}グリコ', ind: 'food', old: 1, fam: 3,
+    sell: 'ポッキーなどのお菓子{かし}', earn: 'お菓子{かし}やアイス・飲{の}み物{もの}をつくって、お店{みせ}で売{う}る', near: 'スーパーやコンビニのお菓子{かし}の棚{たな}', fact: '1922年{ねん}に大阪{おおさか}でキャラメルのグリコを売{う}り出{だ}した',
+    intro: 'わたしは江崎{えざき}グリコ。ポッキーやアイスをつくっているよ。大阪{おおさか}の看板{かんばん}も有名{ゆうめい}なんだ。',
+    links: { shop: 'おまけや看板{かんばん}など、楽{たの}しく覚{おぼ}えてもらうくふうをしてきた。', strong: '長{なが}く売{う}れつづける人気{にんき}のお菓子{かし}があることが強{つよ}み。', fx: '原料{げんりょう}を外国{がいこく}から買{か}うので、円安{えんやす}だと材料{ざいりょう}が高{たか}くなる。' } },
+  { id: 'zensho', name: 'ゼンショーホールディングス', ind: 'food', big: 1, fam: 3,
+    sell: 'すき家{いえ}などの食事{しょくじ}', earn: '牛丼{ぎゅうどん}やハンバーグなど、いろいろなお店{みせ}で食事{しょくじ}を売{う}る', near: '駅前{えきまえ}や道路{どうろ}ぞいのすき家{いえ}', fact: 'すき家{いえ}など、たくさんの名前{なまえ}のお店{みせ}をもっている',
+    intro: 'ぼくはゼンショー。すき家{いえ}などのお店{みせ}をやっているよ。材料{ざいりょう}を自分{じぶん}たちで仕入{しい}れて、安{やす}く出{だ}すくふうをしているんだ。',
+    links: { strong: '材料{ざいりょう}を仕入{しい}れてから、お店{みせ}で出{だ}すまでを自分{じぶん}たちでやっていることが強{つよ}み。', fx: '牛肉{ぎゅうにく}など外国{がいこく}から買{か}う材料{ざいりょう}は、円安{えんやす}だと高{たか}くなる。', work: 'お店{みせ}で働{はたら}く人{ひと}・材料{ざいりょう}を仕入{しい}れる人{ひと}・メニューを考{かんが}える人{ひと}がいる。' } },
+  { id: 'kurasushi', name: 'くら寿司{すし}', ind: 'food', world: 1, fam: 3,
+    sell: '回転{かいてん}ずしの食事{しょくじ}', earn: '回転{かいてん}ずしのお店{みせ}で、すしなどを売{う}る', near: '道路{どうろ}ぞいの回転{かいてん}ずし屋{や}さん', fact: '大阪{おおさか}で始{はじ}まり、アメリカなど外国{がいこく}にもお店{みせ}がある',
+    intro: 'わたしはくら寿司{すし}。回転{かいてん}ずしのお店{みせ}をやっているよ。お皿{さら}を入{い}れるとゲームが回{まわ}るしかけも考{かんが}えたんだ。',
+    links: { shop: 'お皿{さら}を入{い}れて遊{あそ}べるしかけで、家族{かぞく}で楽{たの}しんでもらうくふうをしている。', strong: 'タッチパネルなど、新{あたら}しいしくみをどんどん取{と}り入{い}れていることが強{つよ}み。', risk: '魚{さかな}がとれにくくなると、材料{ざいりょう}が高{たか}くなることがある。' } },
+  { id: 'mos', name: 'モスフードサービス', ind: 'food', fam: 2,
+    sell: 'モスバーガーの食事{しょくじ}', earn: 'お店{みせ}でハンバーガーを売{う}る（お店{みせ}の多{おお}くはフランチャイズ）', near: '駅前{えきまえ}や街{まち}なかのモスバーガー', fact: '1972年{ねん}に東京{とうきょう}でモスバーガーの1号{ごう}店{みせ}が開{ひら}いた',
+    intro: 'ぼくはモスフードサービス。モスバーガーをやっているよ。注文{ちゅうもん}を受{う}けてからつくるのが自慢{じまん}なんだ。',
+    links: { strong: '注文{ちゅうもん}を受{う}けてからつくる、できたてのおいしさが強{つよ}み。', shop: '日本{にほん}の野菜{やさい}を使{つか}うなど、安心{あんしん}して食{た}べてもらうくふうをしている。', work: 'お店{みせ}で働{はたら}く人{ひと}・野菜{やさい}の農家{のうか}と話{はな}す人{ひと}・メニューを考{かんが}える人{ひと}がいる。' } },
+  { id: 'toridoll', name: 'トリドールホールディングス', ind: 'food', world: 1, fam: 2,
+    sell: '丸亀{まるがめ}製麺{せいめん}のうどんなどの食事{しょくじ}', earn: 'うどんなどのお店{みせ}で食事{しょくじ}を売{う}る', near: 'ショッピングモールや道路{どうろ}ぞいのうどん屋{や}さん', fact: '丸亀{まるがめ}製麺{せいめん}のほかに、外国{がいこく}でもいろいろなお店{みせ}をやっている',
+    intro: 'ぼくはトリドール。丸亀{まるがめ}製麺{せいめん}など、うどんのお店{みせ}をやっているよ。お店{みせ}で粉{こな}からめんをつくっているんだ。',
+    links: { strong: 'お店{みせ}でめんをつくる、できたての見{み}せ方{かた}が強{つよ}み。', fx: '小麦{こむぎ}は外国{がいこく}から買{か}うことが多{おお}いので、円安{えんやす}だと高{たか}くなる。', shop: 'つくるところを見{み}せて、楽{たの}しんでもらうくふうをしている。' } },
+  { id: 'toho', name: '東宝{とうほう}', ind: 'fun', old: 1, fam: 3,
+    sell: '映画{えいが}や演劇{えんげき}', earn: '映画{えいが}をつくって配{くば}り、映画館{えいがかん}でチケットを売{う}る', near: 'TOHOシネマズなどの映画館{えいがかん}', fact: '1954年{ねん}に映画{えいが}「ゴジラ」をつくった',
+    intro: 'わたしは東宝{とうほう}。映画{えいが}をつくったり、映画館{えいがかん}をやったりしているよ。ゴジラが生{う}まれた会社{かいしゃ}なんだ。',
+    links: { strong: '人気{にんき}のキャラクターや作品{さくひん}を長{なが}く大事{だいじ}にしていることが強{つよ}み。', shop: '映画館{えいがかん}で、大{おお}きな画面{がめん}と音{おと}で楽{たの}しんでもらうくふうをしている。', work: '映画{えいが}をつくる人{ひと}・映画館{えいがかん}で働{はたら}く人{ひと}・宣伝{せんでん}する人{ひと}がいる。' } },
+  { id: 'fujikyu', name: '富士急行{ふじきゅうこう}', ind: 'move', old: 1, fam: 2,
+    sell: '電車{でんしゃ}やバス・遊園地{ゆうえんち}', earn: '電車{でんしゃ}やバスを走{はし}らせ、遊園地{ゆうえんち}やホテルもやっている', near: '富士山{ふじさん}のまわりの電車{でんしゃ}やバス・遊園地{ゆうえんち}', fact: '富士山{ふじさん}のまわりで、乗{の}りものと遊{あそ}べる場所{ばしょ}の両方{りょうほう}をやっている',
+    intro: 'ぼくは富士急行{ふじきゅうこう}。富士山{ふじさん}のまわりで、電車{でんしゃ}やバスを走{はし}らせているよ。遊園地{ゆうえんち}もやっているんだ。',
+    links: { strong: '乗{の}りものと遊{あそ}べる場所{ばしょ}を、セットで楽{たの}しんでもらえることが強{つよ}み。', shop: '外国{がいこく}から来{く}る人{ひと}にも、富士山{ふじさん}の観光{かんこう}を楽{たの}しんでもらうくふうをしている。', risk: '天気{てんき}が悪{わる}い日{ひ}や、旅行{りょこう}する人{ひと}が減{へ}ると、お客{きゃく}さんが少{すく}なくなる。' } },
+  { id: 'round1', name: 'ラウンドワン', ind: 'fun', world: 1, fam: 2,
+    sell: 'ボウリングやゲーム・スポーツの遊{あそ}び場{ば}', earn: 'ボウリングやカラオケ・スポーツの場所{ばしょ}を時間{じかん}で貸{か}す', near: '大{おお}きな道路{どうろ}ぞいのラウンドワン', fact: 'アメリカにもたくさんのお店{みせ}がある',
+    intro: 'わたしはラウンドワン。ボウリングやカラオケ、スポーツを1つの建物{たてもの}で楽{たの}しめる場所{ばしょ}をやっているよ。',
+    links: { strong: 'いろいろな遊{あそ}びが1か所{しょ}でできることが強{つよ}み。', shop: '友{とも}だちや家族{かぞく}で長{なが}く楽{たの}しめる料金{りょうきん}のくふうをしている。', fx: 'アメリカのお店{みせ}のもうけは、円安{えんやす}だと円{えん}にしたときにふえる。' } },
+  { id: 'tokyometro', name: '東京{とうきょう}地下鉄{ちかてつ}', ind: 'move', big: 1, fam: 3,
+    sell: '地下鉄{ちかてつ}の電車{でんしゃ}', earn: '東京{とうきょう}で地下鉄{ちかてつ}を走{はし}らせて、乗{の}る人{ひと}から運賃{うんちん}をもらう', near: '東京{とうきょう}の地下鉄{ちかてつ}（東京{とうきょう}メトロ）の駅{えき}', fact: '2024年{ねん}に株{かぶ}を売{う}り買{か}いできるようになった（上場{じょうじょう}）',
+    intro: 'ぼくは東京{とうきょう}地下鉄{ちかてつ}。東京{とうきょう}メトロの名前{なまえ}で、地下鉄{ちかてつ}を走{はし}らせているよ。毎日{まいにち}たくさんの人{ひと}を運{はこ}んでいるんだ。',
+    links: { strong: '人{ひと}が多{おお}い東京{とうきょう}で、毎日{まいにち}使{つか}われる電車{でんしゃ}をもっていることが強{つよ}み。', work: '運転{うんてん}する人{ひと}・駅{えき}で働{はたら}く人{ひと}・線路{せんろ}や電車{でんしゃ}を点検{てんけん}する人{ひと}がいる。', risk: '大{おお}きな地震{じしん}などで電車{でんしゃ}が止{と}まると、たくさんの人{ひと}がこまる。' } },
+  { id: 'bandainamco', name: 'バンダイナムコホールディングス', ind: 'fun', big: 1, world: 1, fam: 3,
+    sell: 'おもちゃやゲーム・プラモデル', earn: 'おもちゃやゲームをつくって売{う}る。遊{あそ}べるお店{みせ}もやっている', near: 'おもちゃ屋{や}さんやゲームセンター', fact: '2005年{ねん}にバンダイとナムコが1つのグループになった',
+    intro: 'ぼくはバンダイナムコ。おもちゃやゲーム、プラモデルをつくっているよ。いろいろなキャラクターのグッズもあるんだ。',
+    links: { strong: '1つのキャラクターを、おもちゃ・ゲーム・アニメなどいろいろな形{かたち}で楽{たの}しめるようにしていることが強{つよ}み。', fx: '外国{がいこく}でもたくさん売{う}っているので、円安{えんやす}だと円{えん}にしたときの売{う}り上{あ}げがふえる。', work: 'おもちゃを考{かんが}える人{ひと}・ゲームをつくる人{ひと}・売{う}りこむ人{ひと}がいる。' } },
+  { id: 'yamada', name: 'ヤマダホールディングス', ind: 'shop', big: 1, fam: 3,
+    sell: 'テレビや冷蔵庫{れいぞうこ}などの家電{かでん}', earn: '家電{かでん}のお店{みせ}で、テレビや冷蔵庫{れいぞうこ}などを売{う}る', near: '大{おお}きな道路{どうろ}ぞいのヤマダデンキ', fact: '群馬県{ぐんまけん}の小{ちい}さな電気屋{でんきや}さんから始{はじ}まった',
+    intro: 'わたしはヤマダホールディングス。ヤマダデンキで家電{かでん}を売{う}っているよ。家具{かぐ}や家{いえ}づくりもしているんだ。',
+    links: { strong: '家電{かでん}だけでなく、家具{かぐ}や家{いえ}づくりまで、くらしをまるごとあつかうことが強{つよ}み。', shop: 'ポイントや、まとめて買{か}うと安{やす}くなるくふうをしている。', work: 'お店{みせ}で説明{せつめい}する人{ひと}・家電{かでん}を運{はこ}んでつける人{ひと}がいる。' } },
+  { id: 'abcmart', name: 'エービーシー・マート', ind: 'shop', fam: 2,
+    sell: 'スニーカーなどのくつ', earn: 'くつのお店{みせ}で、いろいろな会社{かいしゃ}のくつや自分{じぶん}の会社{かいしゃ}のくつを売{う}る', near: 'ショッピングモールや駅前{えきまえ}のくつ屋{や}さん', fact: '日本{にほん}のほかに、韓国{かんこく}などにもお店{みせ}がある',
+    intro: 'ぼくはエービーシー・マート。くつのお店{みせ}をやっているよ。自分{じぶん}たちでつくったくつも売{う}っているんだ。',
+    links: { strong: 'たくさんの種類{しゅるい}のくつを1つのお店{みせ}で選{えら}べることが強{つよ}み。', fx: 'くつの多{おお}くは外国{がいこく}でつくるので、円安{えんやす}だと仕入{しい}れが高{たか}くなる。', shop: 'はやりに合{あ}わせて、すぐに品物{しなもの}を入{い}れかえるくふうをしている。' } }
+);
+Object.assign(window.MEET_YUTAI, {
+  kirin: { g: 'ジュースなどの飲{の}み物{もの}', ic: '🧃', sh: 100, m: [12], cat: 'food', why: '自分{じぶん}たちの飲{の}み物{もの}を味{あじ}わって、長{なが}く応援{おうえん}してもらいたいから', chk: '' },
+  kikkoman: { g: 'しょうゆなどの調味料{ちょうみりょう}', ic: '🥢', sh: 100, m: [3], cat: 'food', why: '家{いえ}で使{つか}って、会社{かいしゃ}を身近{みじか}に感{かん}じてもらいたいから', chk: '' },
+  yakult: { g: '飲{の}み物{もの}などの商品{しょうひん}', ic: '🥛', sh: 100, m: [3], cat: 'food', why: '商品{しょうひん}を使{つか}って、健康{けんこう}の考{かんが}え方{かた}を知{し}ってもらいたいから', chk: '' },
+  morinaga: { g: 'ハイチュウなどのお菓子{かし}', ic: '🍬', sh: 100, m: [3], cat: 'food', why: 'お菓子{かし}を食{た}べて、ファンになってもらいたいから', chk: '' },
+  glico: { g: 'ポッキーなどのお菓子{かし}', ic: '🥨', sh: 100, m: [12], cat: 'food', why: '新{あたら}しいお菓子{かし}を味{あじ}わってもらいたいから', chk: '' },
+  zensho: { g: 'すき家{いえ}などの食事券{しょくじけん}', ic: '🥩', sh: 100, m: [3, 9], cat: 'food', why: 'お店{みせ}に来{き}てもらうきっかけにしたいから', chk: '' },
+  kurasushi: { g: '回転{かいてん}ずしの食事券{しょくじけん}', ic: '🍣', sh: 100, m: [4, 10], cat: 'food', why: '家族{かぞく}でお店{みせ}に来{き}てもらいたいから', chk: '' },
+  mos: { g: 'モスバーガーの食事券{しょくじけん}', ic: '🍔', sh: 100, m: [3, 9], cat: 'food', why: 'お店{みせ}に来{き}て、できたての味{あじ}を知{し}ってもらいたいから', chk: '' },
+  toridoll: { g: 'うどんの食事券{しょくじけん}', ic: '🍲', sh: 100, m: [3, 9], cat: 'food', why: 'お店{みせ}に来{き}てもらうきっかけにしたいから', chk: '' },
+  toho: { g: '映画{えいが}の招待券{しょうたいけん}', ic: '🎬', sh: 100, m: [2, 8], cat: 'out', why: '映画館{えいがかん}で映画{えいが}を楽{たの}しんでもらいたいから', chk: '' },
+  fujikyu: { g: '電車{でんしゃ}や遊園地{ゆうえんち}の券{けん}', ic: '🎡', sh: 100, m: [3, 9], cat: 'out', why: '富士山{ふじさん}のまわりに遊{あそ}びに来{き}てもらいたいから', chk: '' },
+  round1: { g: 'ボウリングなどの割引券{わりびきけん}', ic: '🎳', sh: 100, m: [3, 9], cat: 'out', why: 'お店{みせ}で遊{あそ}んでもらうきっかけにしたいから', chk: '' },
+  tokyometro: { g: '地下鉄{ちかてつ}の乗車券{じょうしゃけん}', ic: '🚇', sh: 100, m: [3, 9], cat: 'out', why: '地下鉄{ちかてつ}に乗{の}って、沿線{えんせん}に出{で}かけてもらいたいから', chk: '' },
+  bandainamco: { g: 'おもちゃなどのグッズ', ic: '🤖', sh: 100, m: [3], cat: 'toy', why: '商品{しょうひん}で遊{あそ}んで、ファンになってもらいたいから', chk: '' },
+  kokuyo: { g: 'ノートなどの文房具{ぶんぼうぐ}', ic: '📒', sh: 100, m: [12], cat: 'shop', why: '文房具{ぶんぼうぐ}を使{つか}って、会社{かいしゃ}を身近{みじか}に感{かん}じてもらいたいから', chk: '' },
+  yamada: { g: '家電{かでん}のお店{みせ}の買{か}い物{もの}券{けん}', ic: '📺', sh: 100, m: [3, 9], cat: 'shop', why: 'お店{みせ}に来{き}て、買{か}い物{もの}してもらいたいから', chk: '' },
+  abcmart: { g: 'くつのお店{みせ}の買{か}い物{もの}券{けん}', ic: '👟', sh: 100, m: [2, 8], cat: 'shop', why: 'お店{みせ}に来{き}て、くつを選{えら}んでもらいたいから', chk: '' }
+});
 window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}'], ['out', ' お出{で}かけ'], ['shop', ' 買{か}い物{もの}'], ['toy', '🧸 おもちゃ']];
 
 </script>
@@ -16814,8 +16907,10 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
   /* ---------- 株主優待で企業と出会う（v25：もらえるものから会社を知る・優待カード） ----------
      データは MEET_YUTAI（g もらえるもの、ic 絵、sh 株数、m 権利の月、why 会社にとっての意味）。優待カードは DB.ytCards */
   const ytCards = () => (DB.ytCards = DB.ytCards || []);
+  window.__coPics = () => (DB.coPic = DB.coPic || {});
   const ytCardOf = id => ytCards().find(c => c.co === id);
-  const ytPic = (c, ic, cls) => c && c.ph ? `<img class="${cls}" src="${ESC(c.ph)}" alt="">` : `<span class="${cls} emo" aria-hidden="true">${ic || '🎁'}</span>`;
+  const ytPhs = () => (DB.ytPh = DB.ytPh || {});
+  const ytPic = (c, ic, cls, id) => { const ph = (id && ytPhs()[id]) || (c && c.ph) || (c && c.co && ytPhs()[c.co]); return ph ? `<img class="${cls}" src="${ESC(ph)}" alt="">` : `<span class="${cls} emo" aria-hidden="true">${ic || '🎁'}</span>`; };
   function ytPaint(host, nav) {
     const Y = window.MEET_YUTAI || {}, CAT = window.MEET_YUTAI_CAT || [['all', 'すべて']], cards = ytCards();
     const all = Object.keys(Y).map(id => ({ id, co: coById(id), y: Y[id] })).filter(x => x.co);
@@ -16826,10 +16921,10 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       ${window.LV_YUTAI ? `<button type="button" class="yt-les" id="ytLes"><span class="yt-ic" aria-hidden="true">📘</span><span><b>${R('スライドで学{まな}ぶ：株主優待{かぶぬしゆうたい}ってなに？')}</b><small>${R(r0.done ? 'クリアずみ・もう一度{いちど}見{み}られるよ' : r0.idx ? `つづきから（${r0.idx + 1}／${n}）` : '約{やく}10分{ぷん}・スライドとクイズ')}</small></span><span class="yt-go">${r0.done ? '↺' : '▶'}</span></button>` : ''}
       ${cards.length ? `<h2 class="mt-h">${R('わたしの優待{ゆうたい}カード')}（${cards.length}）</h2><ul class="yc-grid">${cards.map(c => { const co = coById(c.co), y = Y[c.co] || {};
         return `<li><button type="button" class="yc-mini" data-ycard="${ESC(c.id)}">${ytPic(c, y.ic, 'yc-pic')}<b>${ESC(c.g || '')}</b><small>${co ? R(co.name) : ''}</small>${c.star ? `<span class="yc-star">${'★'.repeat(c.star)}</span>` : ''}</button></li>`; }).join('')}</ul>` : ''}
-      <h2 class="mt-h">${R('どんな優待{ゆうたい}がある？')}</h2>
+      <h2 class="mt-h">${R('どんな優待{ゆうたい}がある？')}</h2><p class="yt-hint">📷 ${R('優待{ゆうたい}をえらぶと、写真{しゃしん}や会社{かいしゃ}のアイコンを入{い}れられるよ')}（${all.length}${R('社{しゃ}')}）</p>
       <div class="yt-f" role="group" aria-label="${PLAIN('しぼりこむ')}">${CAT.map(c => `<button type="button" data-yc-cat="${c[0]}" aria-pressed="${ytCat === c[0]}">${R(c[1])}</button>`).join('')}</div>
       <ul class="yt-grid">${list.map(x => { const mc = ytCardOf(x.id);
-        return `<li><button type="button" class="yt-c" data-yt="${x.id}">${ytPic(mc, x.y.ic, 'yt-pic')}<b class="yt-t">${R(x.y.g)}</b>
+        return `<li><button type="button" class="yt-c" data-yt="${x.id}">${ytPic(mc, x.y.ic, 'yt-pic', x.id)}<b class="yt-t">${R(x.y.g)}</b>
           <span class="yt-co">${avatar(x.co, 36)}<span>${R(x.co.name)}</span></span>${mc ? `<span class="yt-have">${R('カードにしたよ')}</span>` : ''}</button></li>`; }).join('')}</ul>
       <p class="note">${R('優待{ゆうたい}の中身{なかみ}は、変{か}わったりなくなったりすることがあるよ。この一覧{いちらん}は、おすすめではなく、会社{かいしゃ}を知{し}るための入{い}り口{ぐち}だよ。')}</p>`;
     const yl = $('#ytLes', host); if (yl) yl.addEventListener('click', () => { const q = (DB.levels || {})['yutai-1'] || {}; lesson('yutai-1', q.done ? 0 : (q.idx || 0)); });
@@ -16843,9 +16938,10 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const y = (window.MEET_YUTAI || {})[id], co = coById(id); if (!y || !co) { meetCo = null; meetPaint(); return; }
     const mc = ytCardOf(id), I = indOf(co.ind);
     host.innerHTML = `${ytBackBtn()}
-      <section class="yt-hero sheet">${ytPic(mc, y.ic, 'yt-hpic')}
+      <section class="yt-hero sheet"><div class="yt-phw"><label class="yt-phl">${ytPic(mc, y.ic, 'yt-hpic', id)}<input type="file" accept="image/*" id="ytPhF" hidden><span class="yt-cam">📷 ${R(ytPhs()[id] ? '写真{しゃしん}をかえる' : '写真{しゃしん}を入{い}れる')}</span></label>${ytPhs()[id] ? `<button type="button" class="yt-unph" id="ytPhX">${R('絵{え}にもどす')}</button>` : ''}</div>
         <div><small>${R('株主優待{かぶぬしゆうたい}でもらえるもの')}</small><h2>${R(y.g)}</h2>
-        <p class="yt-hco">${avatar(co, 48)}<span><b>${R(co.name)}</b><small>${R(I.t)}</small></span></p></div></section>
+        <p class="yt-hco">${avatar(co, 48)}<span><b>${R(co.name)}</b><small>${R(I.t)}</small></span></p>
+        <p class="yt-avb"><label class="yt-cam sm">📷 ${R('アイコンを写真{しゃしん}に')}<input type="file" accept="image/*" id="ytAvF" hidden></label>${coPics()[id] ? `<button type="button" class="yt-unph" id="ytAvX">${R('もとにもどす')}</button>` : ''}</p></div></section>
       <div class="mt-say"><p>${R(co.intro)}</p></div>
       <ul class="yt-rows">
         <li><span class="yt-ri" aria-hidden="true">🏢</span><div><b>${R('どんな会社{かいしゃ}？')}</b><p>${R(co.sell + 'の会社{かいしゃ}。' + co.near + 'で会{あ}えるよ。')}</p></div></li>
@@ -16856,12 +16952,17 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       <button class="btn go yt-big" type="button" id="ytMk">${mc ? R('優待{ゆうたい}カードを見{み}る') : '＋ ' + R('優待{ゆうたい}カードにする')}</button>
       <p class="note">${R('優待{ゆうたい}の中身{なかみ}は、変{か}わることがあるよ。')}</p>`;
     ytBackBind();
+    const pf = async (inp, max, sq, put) => { const f = inp.files && inp.files[0]; if (!f) return; try { put(await imgShrink(f, max, 0.72, sq)); save(); meetPaint(); } catch (er) { toast(PLAIN('写真{しゃしん}を読{よ}みこめなかったよ')); } };
+    $('#ytPhF').addEventListener('change', e => pf(e.target, 480, false, d => { ytPhs()[id] = d; }));
+    $('#ytAvF').addEventListener('change', e => pf(e.target, 160, true, d => { coPics()[id] = d; }));
+    const px = $('#ytPhX'); if (px) px.addEventListener('click', () => { delete ytPhs()[id]; save(); meetPaint(); });
+    const ax = $('#ytAvX'); if (ax) ax.addEventListener('click', () => { delete coPics()[id]; save(); meetPaint(); });
     $('#ytMk').addEventListener('click', () => { meetCo = mc ? { card: mc.id } : { edit: { co: id } }; meetPaint(); scrollTop(); });
   }
   function ytCardEdit(host, ed) {
     const Y = window.MEET_YUTAI || {}, cur = ed.id ? ytCards().find(c => c.id === ed.id) : null;
     const coId = cur ? cur.co : ed.co, co = coById(coId), y = Y[coId] || {};
-    const d = { g: cur ? cur.g : PLAIN(y.g || ''), ph: cur ? cur.ph || '' : '', memo: cur ? cur.memo || '' : '', star: cur ? cur.star || 0 : 0 };
+    const d = { g: cur ? cur.g : PLAIN(y.g || ''), ph: cur ? cur.ph || '' : (ytPhs()[coId] || ''), memo: cur ? cur.memo || '' : '', star: cur ? cur.star || 0 : 0 };
     const draw = () => {
       host.innerHTML = `${ytBackBtn(cur ? '優待{ゆうたい}カード' : '優待{ゆうたい}にもどる')}
         <section class="yc-edit sheet"><h2>${R(cur ? '優待{ゆうたい}カードを書{か}きなおす' : '優待{ゆうたい}カードをつくろう')}</h2>
@@ -17617,6 +17718,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     { id: 'money', t: 'お金{かね}・銀行{ぎんこう}', cloth: '#1b4a8a', item: 'coin', bg: '#e4ecf7' }, { id: 'other', t: 'そのほか', cloth: '#5a6480', item: 'star', bg: '#eef1f6' }
   ];
   const indOf = id => IND.find(x => x.id === id) || IND[IND.length - 1];
+  function coPics() { try { return window.__coPics ? window.__coPics() : {}; } catch (e) { return {}; } }
   /* 企業アバター：業界＝服の色と持ち物、古い会社＝白い髪、大きい会社＝体格、海外＝背景の地球（顔写真は使わない） */
   const AV_SK = 'stroke="#0f264d" stroke-width="2.4" stroke-linejoin="round"';
   const AV_ITEM = {
@@ -17634,6 +17736,8 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
   const CARD_ICC = ['#fff1e2', '#d6ebff', '#dcf5e7', '#ffe3ee', '#ece5ff', '#fbf0d2', '#e4ecf7', '#ffffff'];
   function avatar(c, size = 92, bgOverride) {
     const rr = Math.round(size * .18);
+    const cp = c && !c.avm && c.id ? coPics()[c.id] : '';
+    if (cp) return `<img class="av av-pic" src="${ESC(cp)}" alt="" style="width:${size}px;height:${size}px;border-radius:${rr}px;object-fit:cover">`;
     if (c && c.avm === 'pic' && c.pic) return `<img class="av av-pic" src="${ESC(c.pic)}" alt="" style="width:${size}px;height:${size}px;border-radius:${rr}px">`;
     if (c && c.avm === 'ic' && c.ic) return `<span class="av av-ic" aria-hidden="true" style="width:${size}px;height:${size}px;border-radius:${rr}px;background:${c.icc || indOf(c.ind).bg}">${icon(c.ic, Math.round(size * .7))}</span>`;
     const I = indOf(c.ind), bw = c.big === 1 ? 34 : 26, hair = c.old === 1 ? '#c9ced8' : '#3b2a20';
