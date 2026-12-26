@@ -5055,7 +5055,22 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .pt-ri{flex:none;width:44px;height:44px;border-radius:50%;background:#1f7a5a;display:grid;place-items:center;font-size:22px}
 .pt-rb .tx{display:grid;flex:1;min-width:0}.pt-rb .tx b{font-size:17px}.pt-rb .tx small{font-size:13px;color:#3d5249}
 .pt-rb .mt{flex:none;font-weight:800;color:#1f7a5a}
-.pt-full{position:fixed;inset:0;z-index:9999;background:#fbfaf6;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,4vw,48px);overflow:auto}
+.pt-md{border:2px dashed #9fb4d3;border-radius:14px;padding:10px 12px;background:#fff;display:grid;gap:8px}
+.pt-md>b{font-size:15px}.pt-md>small{font-size:12.5px;color:#5a6480}
+.pt-mdl{display:grid;gap:8px}
+.pt-mi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1.5px solid #d5deeb;border-radius:12px;padding:6px 8px}
+.pt-mi img{width:96px;height:64px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.pt-mi a{flex:1;min-width:120px;font-weight:700;color:#1f5fa8;word-break:break-all}
+.pt-msel select{min-height:38px;border:1.5px solid #c9d4e5;border-radius:8px;font:inherit;font-size:13px;max-width:200px}
+.pt-mx{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid #c9d4e5;background:#fff;cursor:pointer;font-size:15px}
+.pt-mda{display:flex;flex-wrap:wrap;gap:8px}.pt-mda .btn{cursor:pointer}
+.pt-mlf{display:grid;gap:6px}
+.pt-dkm{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pt-mimg{width:120px;height:80px;object-fit:cover;border-radius:8px;cursor:zoom-in;border:1.5px solid #d5deeb}
+.pt-mimg.big{width:auto;height:auto;max-width:100%;max-height:42vh;object-fit:contain}
+.pt-mlink{font-weight:700;color:#1f5fa8;font-size:14px;word-break:break-all}.pt-mlink.big{font-size:20px;padding:8px 14px;border:2px solid #1f5fa8;border-radius:12px;background:#fff;text-decoration:none}
+.pt-fm{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pt-full{position:fixed;inset:0;z-index:5000;background:#fbfaf6;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,4vw,48px);overflow:auto}
 .pt-fw{max-width:1000px;margin:0 auto;display:grid;gap:14px}.pt-fw p{margin:0;font-size:clamp(22px,3.6vw,40px);line-height:1.8;font-weight:800;color:#14553e}.pt-fw small{color:#5a6480;font-size:14px}
 .pt-fx{align-self:center;min-width:160px;min-height:52px;font-size:18px}
 .pt-big{display:grid;gap:12px;text-align:left}.pt-big p{margin:0;font-size:clamp(20px,3.4vw,30px);line-height:1.8;font-weight:800;color:#14553e}.pt-big small{color:#5a6480}
@@ -19384,10 +19399,13 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       if (k === 'inside' || k === 'dd') { const d = (P.data || {})[v.kind]; return !d ? '' : k === 'dd' ? Math.abs(d.dd) + '%' : d.inside + '（MSCI）'; } return val(k); };
     /* [[ … ]] の中は、入っていないところがあれば文ごと出さない */
     const fillT = t => String(t || '').replace(/\[\[([\s\S]*?)\]\]/g, (m, x) => ((x.match(/\{(\w+)\}/g) || []).every(k => String(deckVal(k.slice(1, -1))).trim()) ? x : '')).replace(/\{(\w+)\}/g, (m, k) => ESC(deckVal(k) || '＿＿'));
-    const scriptHTML = () => P.deck ? P.deck.map(sc => `<div class="pt-dk"><b>${fillT(sc.t)}</b><p>${fillT(sc.say)}</p></div>`).join('') : `<p>${script2()}</p>`;
+    st.media = st.media || [];
+    const mdDef = () => (P.deck ? Math.min(5, P.deck.length - 1) : 0);
+    const mdHTML = (k, big) => st.media.filter(m => (m.s || 0) === k).map(m => m.t === 'img' ? `<img class="pt-mimg${big ? ' big' : ''}" src="${ESC(m.src)}" alt="${PLAIN('発表{はっぴょう}で見{み}せる写真{しゃしん}')}" data-zoomable>` : `<a class="pt-mlink${big ? ' big' : ''}" href="${ESC(m.u)}" target="_blank" rel="noopener">🔗 ${ESC(m.n || m.u)}</a>`).join('');
+    const scriptHTML = () => P.deck ? P.deck.map((sc, k) => `<div class="pt-dk"><b>${fillT(sc.t)}</b><p>${fillT(sc.say)}</p>${st.media.some(m => (m.s || 0) === k) ? `<div class="pt-dkm">${mdHTML(k)}</div>` : ''}</div>`).join('') : `<p>${script2()}</p>`;
     const unesc = t => t.replace(/&[a-z#0-9]+;/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m] || m));
     const scriptPlain = () => unesc(P.deck ? P.deck.map(sc => fillT(sc.t) + '\n' + fillT(sc.say)).join('\n') : script2());
-    const keep = () => { const F = facts(); r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => val(f.id) || (f.opt ? '' : '＿＿')).filter(Boolean).join(' ／ ')}${val(it.f[0].id + '_why') ? `（理由：${val(it.f[0].id + '_why')}）` : ''}`).join('\n') + (F ? `\n中身：${F.inside}\nリスク：${F.risk}` : '') + (P.deck ? '\n【発表原稿】\n' : '\n【1分の発表】') + scriptPlain(); save(); };
+    const keep = () => { const F = facts(); r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => val(f.id) || (f.opt ? '' : '＿＿')).filter(Boolean).join(' ／ ')}${val(it.f[0].id + '_why') ? `（理由：${val(it.f[0].id + '_why')}）` : ''}`).join('\n') + (F ? `\n中身：${F.inside}\nリスク：${F.risk}` : '') + (P.deck ? '\n【発表原稿】\n' : '\n【1分の発表】') + scriptPlain() + (st.media.length ? '\n【見せる資料】\n' + st.media.map(m => `${P.deck && P.deck[m.s || 0] ? unesc(fillT(P.deck[m.s || 0].t)).slice(0, 1) + ' ' : ''}${m.t === 'img' ? '写真' : (m.n || '') + ' ' + m.u}`).join('\n') : ''); save(); };
     const scrollBox = () => (isPhoneP() || !host.closest('#sBody') ? null : $('#sBody'));
     const repaint = () => { const b = scrollBox(), y = b ? b.scrollTop : window.scrollY; paint(); if (b) b.scrollTop = y; else window.scrollTo(0, y); };
     const own = {};
@@ -19402,11 +19420,27 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           ${it.why ? `<div class="pt-why"><span class="pt-wl">${R('なぜ、それにした？（理由{りゆう}）')}</span><input type="text" class="pt-in" data-pt="${f.id}_why" maxlength="100" value="${ESC(v[f.id + '_why'] || '')}" placeholder="${PLAIN('自分{じぶん}の言葉{ことば}で書{か}こう。下{した}の例{れい}を押{お}してもいいよ')}" aria-label="${PLAIN(it.t + ' の理由')}">
             ${(it.why.ex || []).length ? `<div class="pt-wx">${it.why.ex.map(x => `<button type="button" data-wx="${f.id}_why" data-wv="${ESC(x)}">${R(x)}</button>`).join('')}</div>` : ''}</div>` : ''}
         </li>`; }).join('')}</ol>
+        <section class="pt-md" aria-label="発表で見せる写真・リンク"><b>📎 ${R('発表{はっぴょう}で見{み}せる写真{しゃしん}・リンク')}</b><small>${R('入{い}れたら、どのスライドで見{み}せるかを選{えら}ぼう（写真{しゃしん}は4枚{まい}まで）')}</small>
+          ${st.media.length ? `<div class="pt-mdl">${st.media.map((m, i) => `<div class="pt-mi">${m.t === 'img' ? `<img src="${ESC(m.src)}" alt="" data-zoomable>` : `<a href="${ESC(m.u)}" target="_blank" rel="noopener">🔗 ${ESC(m.n || m.u)}</a>`}
+            ${P.deck ? `<label class="pt-msel"><span class="vh">${PLAIN('見{み}せるスライド')}</span><select data-ms="${i}">${P.deck.map((sc, k) => `<option value="${k}"${(m.s || 0) === k ? ' selected' : ''}>${ESC(unesc(fillT(sc.t)).slice(0, 18))}</option>`).join('')}</select></label>` : ''}
+            <button type="button" class="pt-mx" data-mx="${i}" aria-label="${PLAIN('消{け}す')}">✕</button></div>`).join('')}</div>` : ''}
+          <div class="pt-mda"><label class="btn">📷 ${R('写真{しゃしん}を入{い}れる')}<input type="file" accept="image/*" data-mf hidden></label><button type="button" class="btn" data-ml>🔗 ${R('リンクを入{い}れる')}</button></div>
+          <div class="pt-mlf" hidden><input type="url" class="pt-in" data-mlu placeholder="https://" aria-label="URL"><input type="text" class="pt-in" data-mln maxlength="40" placeholder="${PLAIN('名前{なまえ}（例{れい}：金融庁{きんゆうちょう}のNISAのページ）')}" aria-label="${PLAIN('リンクの名前')}"><button type="button" class="btn go" data-mla>${R('入{い}れる')}</button></div>
+        </section>
         ${F ? `<div class="pt-auto2"><b>${R('数字{すうじ}は自動{じどう}で入{はい}るよ')}</b><span>${R('中身{なかみ}：' + F.inside)}</span><span>${R('リスク：' + F.risk)}</span></div>` : ''}
         <section class="pt-sc"><b>🎤 ${R(P.deck ? `発表{はっぴょう}原稿{げんこう}（${P.deck.length}枚{まい}・選{えら}んだところが入{はい}るよ）` : '1分{ぷん}の発表{はっぴょう}原稿{げんこう}')}</b><div id="ptScript" class="pt-scb">${scriptHTML()}</div>
           <div class="pt-acts"><button type="button" class="btn" data-ptbig>${R(P.deck ? '発表{はっぴょう}モード（1枚{まい}ずつ大{おお}きく）' : '大{おお}きく表示{ひょうじ}')}</button>${o.lesson ? `<button type="button" class="btn go" data-ptok>${R('できた！')}</button>` : ''}</div></section>
         ${P.src ? `<p class="pt-src">${R('数字{すうじ}の出典{しゅってん}：' + P.src)}</p>` : ''}`;
       $$('[data-po]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.po; own[id] = !own[id]; if ((P.items.find(it => it.f[0].id === id).f[0].o || []).includes(v[id])) v[id] = ''; keep(); repaint(); const t = $(`[data-pt="${id}"]`, host); if (t) t.focus(); }));
+      $$('[data-mf]', host).forEach(inp => inp.addEventListener('change', async () => { const f = inp.files && inp.files[0]; if (!f) return;
+        if (st.media.filter(m => m.t === 'img').length >= 4) { toast('写真{しゃしん}は4枚{まい}までだよ'); return; }
+        try { const src = await imgShrink(f, 900, 0.72); st.media.push({ t: 'img', src, s: mdDef() }); keep(); repaint(); } catch (e) { toast('写真{しゃしん}を読{よ}みこめなかったよ'); } }));
+      $$('[data-ml]', host).forEach(b => b.addEventListener('click', () => { const f = $('.pt-mlf', host); f.hidden = !f.hidden; if (!f.hidden) $('[data-mlu]', host).focus(); }));
+      $$('[data-mla]', host).forEach(b => b.addEventListener('click', () => { const u = $('[data-mlu]', host).value.trim(), n = $('[data-mln]', host).value.trim().slice(0, 40);
+        if (!okUrl(u)) { toast('https:// ではじまるURLを入{い}れてね'); $('[data-mlu]', host).focus(); return; }
+        st.media.push({ t: 'link', u, n, s: mdDef() }); keep(); repaint(); }));
+      $$('[data-ms]', host).forEach(sel => sel.addEventListener('change', () => { const m = st.media[+sel.dataset.ms]; if (m) { m.s = +sel.value; keep(); repaint(); } }));
+      $$('[data-mx]', host).forEach(b => b.addEventListener('click', () => { st.media.splice(+b.dataset.mx, 1); keep(); repaint(); }));
       $$('[data-wx]', host).forEach(b => b.addEventListener('click', () => { v[b.dataset.wx] = b.dataset.wv; keep(); repaint(); }));
       $$('[data-zs]', host).forEach(b => b.addEventListener('click', () => { const im = b.querySelector('img'); if (!im || b._z) return; b._z = 1; im.setAttribute('data-zoomable', ''); im.click(); im.removeAttribute('data-zoomable'); b._z = 0; }));
       $$('[data-pf]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.pf, x = b.dataset.pv;
@@ -19421,7 +19455,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         const ov = document.createElement('div'); ov.className = 'pt-full'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '1分の発表');
         let pg = 0; const N = P.deck ? P.deck.length : 1;
         const draw = () => { const sc = P.deck ? P.deck[pg] : null;
-          ov.innerHTML = sc ? `<div class="pt-fw"><small>${pg + 1}／${N}</small><h2 class="pt-ft">${fillT(sc.t)}</h2>${(sc.pts || []).length ? `<ul class="pt-fp">${sc.pts.map(x => `<li>${fillT(x)}</li>`).join('')}</ul>` : ''}<p>${fillT(sc.say)}</p>${pg === N - 1 && P.src ? `<small>${R('出典{しゅってん}：' + P.src)}</small>` : ''}</div>
+          ov.innerHTML = sc ? `<div class="pt-fw"><small>${pg + 1}／${N}</small><h2 class="pt-ft">${fillT(sc.t)}</h2>${(sc.pts || []).length ? `<ul class="pt-fp">${sc.pts.map(x => `<li>${fillT(x)}</li>`).join('')}</ul>` : ''}${st.media.some(m => (m.s || 0) === pg) ? `<div class="pt-fm">${mdHTML(pg, true)}</div>` : ''}<p>${fillT(sc.say)}</p>${pg === N - 1 && P.src ? `<small>${R('出典{しゅってん}：' + P.src)}</small>` : ''}</div>
             <div class="pt-fn"><button type="button" class="btn" data-fp="-1"${pg ? '' : ' disabled'}>◀ ${R('前{まえ}')}</button><button type="button" class="btn go pt-fx">${R('とじる')}</button><button type="button" class="btn" data-fp="1"${pg < N - 1 ? '' : ' disabled'}>${R('次{つぎ}')} ▶</button></div>`
             : `<div class="pt-fw"><small>${R('1分{ぷん}の発表{はっぴょう}')}</small><p>${script2()}</p><small>${R('数字{すうじ}の出典{しゅってん}：' + (P.src || ''))}</small></div><button type="button" class="btn go pt-fx">${R('とじる')}</button>`;
           $('.pt-fx', ov).addEventListener('click', close);
