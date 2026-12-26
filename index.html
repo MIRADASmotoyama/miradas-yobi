@@ -5044,6 +5044,11 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .pt-ft{margin:0;font-size:clamp(22px,3.4vw,34px);color:#16233f}
 .pt-fp{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:clamp(16px,2.2vw,22px);line-height:1.7;color:#16233f}
 .pt-fn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pt-fn .btn{min-height:52px;min-width:110px;font-size:17px}
+.pt-why{display:grid;gap:4px;border-top:1.5px dashed #d5deeb;padding-top:8px}
+.pt-wl{font-size:13px;font-weight:800;color:#b95a0c}
+.pt-wx{display:flex;flex-wrap:wrap;gap:4px}
+.pt-wx button{min-height:34px;padding:3px 10px;border:1.5px solid #f3c99a;border-radius:999px;background:#fffaf3;font:inherit;font-size:13px;cursor:pointer;color:#5a3a10;text-align:left}
+.pt-opt{display:grid;gap:2px;font-size:13px;font-weight:700;color:#1f7a5a}
 .pt-full{position:fixed;inset:0;z-index:9999;background:#fbfaf6;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,4vw,48px);overflow:auto}
 .pt-fw{max-width:1000px;margin:0 auto;display:grid;gap:14px}.pt-fw p{margin:0;font-size:clamp(22px,3.6vw,40px);line-height:1.8;font-weight:800;color:#14553e}.pt-fw small{color:#5a6480;font-size:14px}
 .pt-fx{align-self:center;min-width:160px;min-height:52px;font-size:18px}
@@ -19334,7 +19339,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const man = y => (Math.round(y / 1000) / 10).toLocaleString('ja-JP') + '万円';
     const D = () => (P.data || {})[v.kind] || null;
     const val = id => Array.isArray(v[id]) ? v[id].join('・') : String(v[id] || '');
-    const filled = it => it.f.every(f => val(f.id).trim());
+    const filled = it => it.f.filter(f => !f.opt).every(f => val(f.id).trim());
     const autoText = a => { const d = D(); if (!d) return '';
       if (a === 'inside') return d.inside + '（MSCI）';
       if (a === 'risk') return `10年の年率${d.y10}・値動き${d.sd}・最大下落${d.dd}%。費用は目論見書で確認（信託報酬の平均${d.cost}）`;
@@ -19346,12 +19351,14 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const facts = () => { const d = D(); return d ? { inside: d.inside + '（MSCI）', risk: `過去には${Math.abs(d.dd)}%下がったこともある（最大下落 ${d.dd}%）` } : null; };
     const script2 = () => { const d = D(), q = x => ESC(x || '＿＿');
       return `私は${q(v.goal)}のために、${q(v.kind)}を毎月${q(v.month)}（仮）でつみたてることを提案します。選んだ理由は、${q(v.why)}です。中身は、${q(d && d.inside)}です。ただし、${d ? `過去には${Math.abs(d.dd)}%下がったこともある` : '下がることもある'}というリスクがあります。下がったときは「${q(v.rule)}」と決めています。決めるのはおうちの人です。考えてもらえますか？`; };
-    const deckVal = k => { if (k === 'total') { const mo = num(v.month), yr = num(v.years); return mo && yr ? man(mo * 12 * yr) : ''; } return val(k); };
-    const fillT = t => String(t || '').replace(/\{(\w+)\}/g, (m, k) => ESC(deckVal(k) || '＿＿'));
+    const deckVal = k => { if (k === 'total') { const mo = num(v.month), yr = num(v.years); return mo && yr ? man(mo * 12 * yr) : ''; }
+      if (k === 'inside' || k === 'dd') { const d = (P.data || {})[v.kind]; return !d ? '' : k === 'dd' ? Math.abs(d.dd) + '%' : d.inside + '（MSCI）'; } return val(k); };
+    /* [[ … ]] の中は、入っていないところがあれば文ごと出さない */
+    const fillT = t => String(t || '').replace(/\[\[([\s\S]*?)\]\]/g, (m, x) => ((x.match(/\{(\w+)\}/g) || []).every(k => String(deckVal(k.slice(1, -1))).trim()) ? x : '')).replace(/\{(\w+)\}/g, (m, k) => ESC(deckVal(k) || '＿＿'));
     const scriptHTML = () => P.deck ? P.deck.map(sc => `<div class="pt-dk"><b>${fillT(sc.t)}</b><p>${fillT(sc.say)}</p></div>`).join('') : `<p>${script2()}</p>`;
     const unesc = t => t.replace(/&[a-z#0-9]+;/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m] || m));
     const scriptPlain = () => unesc(P.deck ? P.deck.map(sc => fillT(sc.t) + '\n' + fillT(sc.say)).join('\n') : script2());
-    const keep = () => { const F = facts(); r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => val(f.id) || '＿＿').join(' ／ ')}`).join('\n') + (F ? `\n中身：${F.inside}\nリスク：${F.risk}` : '') + (P.deck ? '\n【発表原稿】\n' : '\n【1分の発表】') + scriptPlain(); save(); };
+    const keep = () => { const F = facts(); r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => val(f.id) || (f.opt ? '' : '＿＿')).filter(Boolean).join(' ／ ')}${val(it.f[0].id + '_why') ? `（理由：${val(it.f[0].id + '_why')}）` : ''}`).join('\n') + (F ? `\n中身：${F.inside}\nリスク：${F.risk}` : '') + (P.deck ? '\n【発表原稿】\n' : '\n【1分の発表】') + scriptPlain(); save(); };
     const scrollBox = () => (isPhoneP() || !host.closest('#sBody') ? null : $('#sBody'));
     const repaint = () => { const b = scrollBox(), y = b ? b.scrollTop : window.scrollY; paint(); if (b) b.scrollTop = y; else window.scrollTo(0, y); };
     const own = {};
@@ -19362,12 +19369,16 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           <div class="pt-ih"><span class="n">${filled(it) ? '✓' : it.no}</span><b>${R(it.t)}</b>${(it.ref || []).length ? `<button type="button" class="pt-sl" data-zs="${ESC(base + it.ref[0])}" aria-label="${PLAIN('スライドを見{み}る')}"><img src="${base + it.ref[0]}" alt="" loading="lazy"><span>${R('スライド')}</span></button>` : ''}</div>
           <div class="pt-ch" role="group">${(f.o || []).map(x => `<button type="button" data-pf="${f.id}" data-pv="${ESC(x)}" aria-pressed="${cur === x}">${R(x)}</button>`).join('')}<button type="button" class="pt-own" data-po="${f.id}" aria-pressed="${!!(custom || own[f.id])}">✏️ ${R('自分{じぶん}で書{か}く')}</button></div>
           ${custom || own[f.id] ? `<input type="text" class="pt-in" data-pt="${f.id}" maxlength="80" value="${ESC(custom ? cur : '')}" placeholder="${PLAIN('自分{じぶん}の言葉{ことば}で')}" aria-label="${PLAIN(it.t)}">` : ''}
+          ${it.f.slice(1).map(g => `<label class="pt-opt"><span>${R(g.l || '')}</span><input type="text" class="pt-in" data-pt="${g.id}" maxlength="60" value="${ESC(v[g.id] || '')}"></label>`).join('')}
+          ${it.why ? `<div class="pt-why"><span class="pt-wl">${R('なぜ、それにした？（理由{りゆう}）')}</span><input type="text" class="pt-in" data-pt="${f.id}_why" maxlength="100" value="${ESC(v[f.id + '_why'] || '')}" placeholder="${PLAIN('自分{じぶん}の言葉{ことば}で書{か}こう。下{した}の例{れい}を押{お}してもいいよ')}" aria-label="${PLAIN(it.t + ' の理由')}">
+            ${(it.why.ex || []).length ? `<div class="pt-wx">${it.why.ex.map(x => `<button type="button" data-wx="${f.id}_why" data-wv="${ESC(x)}">${R(x)}</button>`).join('')}</div>` : ''}</div>` : ''}
         </li>`; }).join('')}</ol>
         ${F ? `<div class="pt-auto2"><b>${R('数字{すうじ}は自動{じどう}で入{はい}るよ')}</b><span>${R('中身{なかみ}：' + F.inside)}</span><span>${R('リスク：' + F.risk)}</span></div>` : ''}
         <section class="pt-sc"><b>🎤 ${R(P.deck ? `発表{はっぴょう}原稿{げんこう}（${P.deck.length}枚{まい}・選{えら}んだところが入{はい}るよ）` : '1分{ぷん}の発表{はっぴょう}原稿{げんこう}')}</b><div id="ptScript" class="pt-scb">${scriptHTML()}</div>
           <div class="pt-acts"><button type="button" class="btn" data-ptbig>${R(P.deck ? '発表{はっぴょう}モード（1枚{まい}ずつ大{おお}きく）' : '大{おお}きく表示{ひょうじ}')}</button>${o.lesson ? `<button type="button" class="btn go" data-ptok>${R('できた！')}</button>` : ''}</div></section>
         ${P.src ? `<p class="pt-src">${R('数字{すうじ}の出典{しゅってん}：' + P.src)}</p>` : ''}`;
       $$('[data-po]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.po; own[id] = !own[id]; if ((P.items.find(it => it.f[0].id === id).f[0].o || []).includes(v[id])) v[id] = ''; keep(); repaint(); const t = $(`[data-pt="${id}"]`, host); if (t) t.focus(); }));
+      $$('[data-wx]', host).forEach(b => b.addEventListener('click', () => { v[b.dataset.wx] = b.dataset.wv; keep(); repaint(); }));
       $$('[data-zs]', host).forEach(b => b.addEventListener('click', () => { const im = b.querySelector('img'); if (!im || b._z) return; b._z = 1; im.setAttribute('data-zoomable', ''); im.click(); im.removeAttribute('data-zoomable'); b._z = 0; }));
       $$('[data-pf]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.pf, x = b.dataset.pv;
         if (b.dataset.pm) { const a = Array.isArray(v[id]) ? v[id] : []; v[id] = a.includes(x) ? a.filter(y => y !== x) : a.concat(x); } else v[id] = v[id] === x ? '' : x;
