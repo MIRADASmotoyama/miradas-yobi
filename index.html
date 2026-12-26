@@ -5034,6 +5034,11 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .pt-sc p{margin:0;font-size:16px;line-height:1.9;font-weight:700;color:#14553e}
 .pt-acts{display:flex;flex-wrap:wrap;gap:8px}
 .pt-src{margin:0;font-size:12px;color:#5a6480}
+.pt-sl{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;border:1.5px solid #c9d4e5;border-radius:10px;background:#fff;padding:3px 8px 3px 3px;font:inherit;font-size:12.5px;font-weight:700;color:#1f5fa8;cursor:zoom-in;min-height:40px}
+.pt-sl img{width:52px;height:29px;object-fit:cover;border-radius:6px}
+.pt-own{border-style:dashed!important;color:#5a6480!important}
+.pt-own[aria-pressed="true"]{background:#fff!important;color:#1f7a5a!important;border-color:#1f7a5a!important}
+.pt-auto2{display:grid;gap:2px;border-radius:12px;background:#f4f7fb;padding:8px 12px;font-size:14px;line-height:1.7}.pt-auto2 b{font-size:12.5px;color:#5a6480}
 .pt-full{position:fixed;inset:0;z-index:9999;background:#fbfaf6;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,4vw,48px);overflow:auto}
 .pt-fw{max-width:1000px;margin:0 auto;display:grid;gap:14px}.pt-fw p{margin:0;font-size:clamp(22px,3.6vw,40px);line-height:1.8;font-weight:800;color:#14553e}.pt-fw small{color:#5a6480;font-size:14px}
 .pt-fx{align-self:center;min-width:160px;min-height:52px;font-size:18px}
@@ -19333,42 +19338,43 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       return ''; };
     const script = () => { const d = D(), q = x => ESC(x || '＿＿');
       return `私は${q(v.goal)}のために、${q(v.kind)}を毎月${q(v.month)}（仮）でつみたてることを提案します。選んだ理由は、${q(v.why)}からです。根拠は、${q(v.inside)}です。ただし、${d ? `過去には${Math.abs(d.dd)}%下がったこともある` : '下がることもある'}というリスクがあります。下がったときは「${q(val('rule'))}」と決めています。決めるのはおうちの人です。考えてもらえますか？`; };
-    const keep = () => { r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => (f.l ? PLAIN(f.l) + ' ' : '') + (val(f.id) || '＿＿')).join(' ／ ')}`).join('\n') + '\n【1分の発表】' + script().replace(/&[a-z#0-9]+;/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m] || m)); save(); };
+    const facts = () => { const d = D(); return d ? { inside: d.inside + '（MSCI）', risk: `過去には${Math.abs(d.dd)}%下がったこともある（最大下落 ${d.dd}%）` } : null; };
+    const script2 = () => { const d = D(), q = x => ESC(x || '＿＿');
+      return `私は${q(v.goal)}のために、${q(v.kind)}を毎月${q(v.month)}（仮）でつみたてることを提案します。選んだ理由は、${q(v.why)}です。中身は、${q(d && d.inside)}です。ただし、${d ? `過去には${Math.abs(d.dd)}%下がったこともある` : '下がることもある'}というリスクがあります。下がったときは「${q(v.rule)}」と決めています。決めるのはおうちの人です。考えてもらえますか？`; };
+    const keep = () => { const F = facts(); r.ws[sl.id] = P.items.map(it => `${it.no} ${PLAIN(it.t)}：${it.f.map(f => val(f.id) || '＿＿').join(' ／ ')}`).join('\n') + (F ? `\n中身：${F.inside}\nリスク：${F.risk}` : '') + '\n【1分の発表】' + script2().replace(/&[a-z#0-9]+;/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m] || m)); save(); };
     const scrollBox = () => (isPhoneP() || !host.closest('#sBody') ? null : $('#sBody'));
     const repaint = () => { const b = scrollBox(), y = b ? b.scrollTop : window.scrollY; paint(); if (b) b.scrollTop = y; else window.scrollTo(0, y); };
+    const own = {};
     const paint = () => {
-      const nDone = P.items.filter(filled).length;
-      host.innerHTML = `<div class="pt-h">${o.lesson ? '<span></span>' : `<b>📝 ${R(P.title || '発表{はっぴょう}ワークシート')}</b>`}<small>${R('できた項目{こうもく}')} ${nDone}／${P.items.length}</small></div>
-        <p class="pt-lead">${R('選択肢{せんたくし}から選{えら}ぶか、自分{じぶん}の言葉{ことば}で書{か}こう。わからないときは「スライドを見{み}る」を開{ひら}こう。')}</p>
-        <ol class="pt-l">${P.items.map(it => `<li class="pt-it${filled(it) ? ' ok' : ''}">
-          <div class="pt-ih"><span class="n">${filled(it) ? '✓' : it.no}</span><b>${R(it.t)}</b></div>
-          ${it.tip ? `<p class="pt-tip">${R(it.tip)}</p>` : ''}
-          ${(it.ref || []).length ? `<details class="pt-ref"><summary>📖 ${R('スライドを見{み}る')}</summary><div class="pt-imgs">${it.ref.map(f => `<figure><img src="${base + f}" alt="${PLAIN('関係{かんけい}するスライド')}" data-zoomable loading="lazy">${o.lesson ? `<button type="button" class="pt-go" data-gof="${ESC(f)}">${R('この場面{ばめん}へもどる')}</button>` : ''}</figure>`).join('')}</div><small>${R('スライドをおすと、大{おお}きく見{み}られるよ')}</small></details>` : ''}
-          ${it.f.map(f => `<div class="pt-f">${f.l ? `<span class="pt-fl">${R(f.l)}</span>` : ''}
-            ${(f.o || []).length ? `<div class="pt-ch" role="group">${f.o.map(x => `<button type="button" data-pf="${f.id}" data-pv="${ESC(x)}"${f.multi ? ' data-pm="1"' : ''} aria-pressed="${f.multi ? (v[f.id] || []).includes(x) : v[f.id] === x}">${R(x)}</button>`).join('')}</div>` : ''}
-            ${it.auto ? `<button type="button" class="btn pt-auto" data-pa="${it.auto}" data-paf="${f.id}"${autoText(it.auto) ? '' : ' disabled'}>${R(!autoText(it.auto) ? (it.auto === 'mix' ? '先{さき}に②と③を選{えら}ぼう' : '先{さき}に③の種類{しゅるい}を選{えら}ぼう') : it.auto === 'mix' ? '計算{けいさん}して入{い}れる' : 'カルテの数字{すうじ}を入{い}れる')}</button>` : ''}
-            ${f.multi ? '' : `<input type="text" class="pt-in" data-pt="${f.id}" maxlength="140" value="${ESC(v[f.id] || '')}" placeholder="${PLAIN((f.o || []).length ? '自分{じぶん}の言葉{ことば}で書{か}いてもいいよ' : 'ボタンで入{い}れるか、自分{じぶん}で書{か}こう')}" aria-label="${PLAIN(it.t + (f.l ? ' ' + f.l : ''))}">`}
-          </div>`).join('')}
-        </li>`).join('')}</ol>
-        <section class="pt-sc"><b>🎤 ${R('1分{ぷん}の発表{はっぴょう}原稿{げんこう}（自動{じどう}でできるよ）')}</b><p id="ptScript">${script()}</p>
-          <div class="pt-acts"><button type="button" class="btn" data-ptbig>${R('大{おお}きく表示{ひょうじ}して発表{はっぴょう}する')}</button>${o.lesson ? `<button type="button" class="btn go" data-ptok>${R('できた！')}</button>` : ''}</div></section>
+      const nDone = P.items.filter(filled).length, F = facts();
+      host.innerHTML = `<div class="pt-h">${o.lesson ? `<b>${R('タップして選{えら}ぶだけ')}</b>` : `<b>📝 ${R(P.title || '発表{はっぴょう}ワークシート')}</b>`}<small>${nDone}／${P.items.length}</small></div>
+        <ol class="pt-l">${P.items.map(it => { const f = it.f[0], cur = v[f.id] || '', custom = cur && !(f.o || []).includes(cur); return `<li class="pt-it${filled(it) ? ' ok' : ''}">
+          <div class="pt-ih"><span class="n">${filled(it) ? '✓' : it.no}</span><b>${R(it.t)}</b>${(it.ref || []).length ? `<button type="button" class="pt-sl" data-zs="${ESC(base + it.ref[0])}" aria-label="${PLAIN('スライドを見{み}る')}"><img src="${base + it.ref[0]}" alt="" loading="lazy"><span>${R('スライド')}</span></button>` : ''}</div>
+          <div class="pt-ch" role="group">${(f.o || []).map(x => `<button type="button" data-pf="${f.id}" data-pv="${ESC(x)}" aria-pressed="${cur === x}">${R(x)}</button>`).join('')}<button type="button" class="pt-own" data-po="${f.id}" aria-pressed="${!!(custom || own[f.id])}">✏️ ${R('自分{じぶん}で書{か}く')}</button></div>
+          ${custom || own[f.id] ? `<input type="text" class="pt-in" data-pt="${f.id}" maxlength="80" value="${ESC(custom ? cur : '')}" placeholder="${PLAIN('自分{じぶん}の言葉{ことば}で')}" aria-label="${PLAIN(it.t)}">` : ''}
+        </li>`; }).join('')}</ol>
+        ${F ? `<div class="pt-auto2"><b>${R('数字{すうじ}は自動{じどう}で入{はい}るよ')}</b><span>${R('中身{なかみ}：' + F.inside)}</span><span>${R('リスク：' + F.risk)}</span></div>` : ''}
+        <section class="pt-sc"><b>🎤 ${R('1分{ぷん}の発表{はっぴょう}原稿{げんこう}')}</b><p id="ptScript">${script2()}</p>
+          <div class="pt-acts"><button type="button" class="btn" data-ptbig>${R('大{おお}きく表示{ひょうじ}')}</button>${o.lesson ? `<button type="button" class="btn go" data-ptok>${R('できた！')}</button>` : ''}</div></section>
         ${P.src ? `<p class="pt-src">${R('数字{すうじ}の出典{しゅってん}：' + P.src)}</p>` : ''}`;
+      $$('[data-po]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.po; own[id] = !own[id]; if ((P.items.find(it => it.f[0].id === id).f[0].o || []).includes(v[id])) v[id] = ''; keep(); repaint(); const t = $(`[data-pt="${id}"]`, host); if (t) t.focus(); }));
+      $$('[data-zs]', host).forEach(b => b.addEventListener('click', () => { const im = b.querySelector('img'); if (!im || b._z) return; b._z = 1; im.setAttribute('data-zoomable', ''); im.click(); im.removeAttribute('data-zoomable'); b._z = 0; }));
       $$('[data-pf]', host).forEach(b => b.addEventListener('click', () => { const id = b.dataset.pf, x = b.dataset.pv;
         if (b.dataset.pm) { const a = Array.isArray(v[id]) ? v[id] : []; v[id] = a.includes(x) ? a.filter(y => y !== x) : a.concat(x); } else v[id] = v[id] === x ? '' : x;
-        keep(); repaint(); }));
-      $$('[data-pt]', host).forEach(t => { t.addEventListener('input', () => { v[t.dataset.pt] = t.value.slice(0, 140); keep(); const sp = $('#ptScript', host); if (sp) sp.innerHTML = script(); });
+        own[id] = false; keep(); repaint(); }));
+      $$('[data-pt]', host).forEach(t => { t.addEventListener('input', () => { v[t.dataset.pt] = t.value.slice(0, 140); keep(); const sp = $('#ptScript', host); if (sp) sp.innerHTML = script2(); });
         t.addEventListener('change', () => repaint()); });
       $$('[data-pa]', host).forEach(b => b.addEventListener('click', () => { const tx = autoText(b.dataset.pa); if (!tx) return; v[b.dataset.paf] = tx; keep(); repaint(); }));
       $$('[data-gof]', host).forEach(b => b.addEventListener('click', () => { if (!L) return; const f = b.dataset.gof, k = L.lv.slides.findIndex(x => String(x.v || '').includes('/' + f) || String(x.v || '').includes('"' + f + '"'));
         if (k >= 0) { goSlide(k); toast('提案書{ていあんしょ}にもどるときは「次{つぎ}へ」で進{すす}もう。書{か}いたことは保存{ほぞん}されているよ'); } }));
       $$('[data-ptbig]', host).forEach(b => b.addEventListener('click', () => {
         const ov = document.createElement('div'); ov.className = 'pt-full'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '1分の発表');
-        ov.innerHTML = `<div class="pt-fw"><small>${R('1分{ぷん}の発表{はっぴょう}　家族{かぞく}への投資{とうし}提案{ていあん}')}</small><p>${script()}</p><small>${R('数字{すうじ}の出典{しゅってん}：' + (P.src || ''))}</small></div><button type="button" class="btn go pt-fx">${R('とじる')}</button>`;
+        ov.innerHTML = `<div class="pt-fw"><small>${R('1分{ぷん}の発表{はっぴょう}　家族{かぞく}への投資{とうし}提案{ていあん}')}</small><p>${script2()}</p><small>${R('数字{すうじ}の出典{しゅってん}：' + (P.src || ''))}</small></div><button type="button" class="btn go pt-fx">${R('とじる')}</button>`;
         document.body.appendChild(ov); const x = $('.pt-fx', ov); x.focus();
         const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); b.focus(); }, esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
         x.addEventListener('click', close); document.addEventListener('keydown', esc, true); }));
       $$('[data-ptok]', host).forEach(b => b.addEventListener('click', () => { const miss = P.items.filter(it => !filled(it)).map(it => it.no);
-        if (miss.length) { toast(`まだの項目{こうもく}があるよ：${miss.map(n => '①②③④⑤⑥⑦⑧'[n - 1] || n).join('')}`); return; }
+        if (miss.length) { toast(`まだ選{えら}んでいないよ：${miss.map(n => '①②③④⑤⑥⑦⑧'[n - 1] || n).join('')}`); return; }
         keep(); if (slideReady()) nextSlide(); else toast('会話{かいわ}を読{よ}んでから進{すす}もう'); }));
     };
     paint();
