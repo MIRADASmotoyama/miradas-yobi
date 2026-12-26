@@ -5076,6 +5076,124 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .pt-big{display:grid;gap:12px;text-align:left}.pt-big p{margin:0;font-size:clamp(20px,3.4vw,30px);line-height:1.8;font-weight:800;color:#14553e}.pt-big small{color:#5a6480}
 .wsdr .pt-imgs{grid-template-columns:1fr}
 </style>
+<style id="v31">
+/* v31 ワークシートの一覧：書き方・まだ／書けた・スライドへ */
+.wsl-q{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wsl-q small{font:600 12px/1.6 var(--ui,sans-serif);color:#5b6a84}
+.wsl-it .tg{background:#fff3e0;color:#b45309}
+.wsl-it .tg.ok{background:#e3f5ea;color:#16653a}
+.wsl-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.wsl-sl{display:inline-flex;align-items:center;gap:4px;border:2px solid #c9d3e3;background:#fff;border-radius:999px;padding:4px 12px;font:800 12.5px var(--ui,sans-serif);color:#1d3a78;cursor:pointer}
+
+/* v31 ニュース：見出しで並べる・レベル別 */
+.v3-nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.v3-nlb{width:100%;display:flex;align-items:center;gap:10px;padding:8px;border:2px solid #e1e7f0;border-left:6px solid var(--sc);border-radius:14px;background:#fff;text-align:left;cursor:pointer;color:#0f264d}
+.v3-nlb.seen{opacity:.75}
+.v3-nlt{flex:none;width:72px;height:54px;border-radius:9px;overflow:hidden;background:#f3f6fb;display:grid;place-items:center}
+.v3-nlt img{width:100%;height:100%;object-fit:cover}.v3-nlf{display:block;width:100%;height:100%}.v3-nlf svg{width:100%;height:100%}
+.v3-nlx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.v3-nlx em{font-style:normal;font:800 11px var(--ui,sans-serif);color:var(--sc)}
+.v3-nlx b{font:800 14px/1.45 var(--display,sans-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3-nlall{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:800 13px var(--ui,sans-serif);color:#1d3a78;cursor:pointer;padding:4px 2px}
+.nwlv{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.nwlv-t{display:flex;gap:4px;flex-wrap:wrap}
+.nwlv-t button{border:2px solid #c9d3e3;background:#fff;border-radius:999px;padding:3px 12px;font:800 12px var(--ui,sans-serif);color:#1d3a78;cursor:pointer}
+.nwlv-t button[aria-pressed="true"]{background:#1d3a78;border-color:#1d3a78;color:#fff}
+.nwlv-p,.nwlv-q{margin:0;padding:8px 10px;border-radius:10px;font:700 14px/1.75 var(--ui,sans-serif);color:#0f264d}
+.nwlv-p{background:#fff8e1}.nwlv-q{background:#eaf3ff}
+.nwlv-p b,.nwlv-q b{display:block;font-size:11.5px;color:#8a6a10}.nwlv-q b{color:#1d5fae}
+.nwlv-b{display:flex;gap:8px;flex-wrap:wrap}
+.nwlv-o,.nwlv-e{border:2px solid #c9d3e3;background:#fff;border-radius:999px;padding:5px 14px;font:800 13px var(--ui,sans-serif);color:#1d3a78;cursor:pointer}
+.nwed{text-align:left;max-height:64vh;overflow:auto;max-width:560px}
+.nwed h2{margin:0;font:900 18px var(--display,sans-serif)}.nwed-l{margin:4px 0;font:800 13px var(--ui,sans-serif);color:#1d3a78}.nwed-n{margin:0 0 8px;font:600 12px var(--ui,sans-serif);color:#6b7a93}
+.nwed fieldset{border:2px solid #e1e7f0;border-radius:12px;margin:0 0 8px;padding:6px 10px 10px}.nwed legend{font:900 13px var(--display,sans-serif);padding:0 4px}
+.nwed label{display:flex;flex-direction:column;gap:2px;margin-top:6px}.nwed label span{font:800 11.5px var(--ui,sans-serif);color:#5b6a84}
+.nwed textarea{font:600 14px/1.6 var(--ui,sans-serif);border:2px solid #c9d3e3;border-radius:8px;padding:6px 8px;resize:vertical}
+
+/* v31 投資信託 */
+.fd-box{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #bfe3dc;border-radius:16px;background:#effaf7;margin:10px 0}
+.fd-box .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#fff}
+.fd-box div{flex:1;min-width:0}.fd-box b{display:block;font:900 15px var(--display,sans-serif);color:#0f264d}.fd-box small{display:block;font:600 12px/1.6 var(--ui,sans-serif);color:#3b5a55}
+.fd-box .btn{flex:none}
+@media (max-width:600px){.fd-box{flex-wrap:wrap}.fd-box div{flex:1 1 calc(100% - 64px)}.fd-box .btn{width:100%}}
+.fd-add{text-align:left;max-width:520px}.fd-add h2{margin:0 0 6px;font:900 19px var(--display,sans-serif)}
+.fd-lead{margin:0 0 10px;font:600 13.5px/1.8 var(--ui,sans-serif);color:#2c3a55}
+.fd-types{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.fd-types button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border:2px solid #dbe3ef;border-radius:12px;background:#fff;cursor:pointer;color:#0f264d}
+.fd-types button[aria-checked="true"]{border-color:#0f8a7e;box-shadow:0 0 0 3px #bfe3dc}
+.fd-types .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--fc)}
+.fd-types b{display:block;font:900 14px var(--display,sans-serif)}.fd-types small{display:block;font:600 11.5px var(--ui,sans-serif);color:#5b6a84}
+.fd-l{display:flex;flex-direction:column;gap:4px;margin-top:8px}.fd-l span{font:800 12px var(--ui,sans-serif);color:#5b6a84}
+.fd-l input{font:700 15px var(--ui,sans-serif);border:2px solid #c9d3e3;border-radius:10px;padding:8px 10px}
+/* v31 先生ポータル */
+.tp{min-height:100vh;background:#f4f6fb}
+.tp-w{max-width:1120px;margin:0 auto;padding:12px 20px 60px;display:flex;flex-direction:column;gap:16px}
+.tp-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.tp-hd small{font:800 11px var(--ui,sans-serif);letter-spacing:.14em;color:#6b7a93}
+.tp-hd h1{margin:2px 0 0;font:900 26px var(--display,sans-serif);color:#0f264d}
+.tp-date{font:800 15px var(--ui,sans-serif);color:#3b4a66}
+.tp-today{background:#fff;border:2px solid #dde4ef;border-top:6px solid var(--cc);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 #dde4ef}
+.tp-pick{display:flex;flex-wrap:wrap;gap:10px}
+.tp-pick label,.tp-rf label{display:flex;flex-direction:column;gap:4px;flex:1 1 240px;min-width:0}
+.tp-pick label>span,.tp-rf label>span{font:800 12px var(--ui,sans-serif);color:#5b6a84}
+.tp select,.tp input,.tp textarea{font:700 15px var(--ui,sans-serif);color:#0f264d;border:2px solid #c9d3e3;border-radius:10px;padding:8px 10px;background:#fff;width:100%;box-sizing:border-box}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp-main{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.tp-ti small{font:800 13px var(--ui,sans-serif);color:var(--cc)}
+.tp-ti h2{margin:2px 0 6px;font:900 24px/1.35 var(--display,sans-serif);color:#0f264d}
+.tp-ti p{margin:0;font:700 14px/1.6 var(--ui,sans-serif);color:#3b4a66}
+.tp-ti p b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#0f264d;color:#fff;font-size:12px}
+.tp-code{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border:3px dashed var(--cc);border-radius:16px;background:#fffbea;cursor:pointer;min-width:220px}
+.tp-code small{font:800 12px var(--ui,sans-serif);color:#6b5a1e}
+.tp-code b{font:900 32px var(--display,sans-serif);letter-spacing:.08em;color:#0f264d}
+.tp-code span{font:700 11px var(--ui,sans-serif);color:#8a7a3e}
+.tp-go{display:flex;flex-wrap:wrap;gap:8px}
+.tp-go .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px}
+.tp-go .btn.big{font-size:18px;padding:10px 26px}
+.tp-grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
+.tp-box{background:#fff;border:2px solid #dde4ef;border-radius:18px;padding:14px 16px}
+.tp-box>h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:900 17px var(--display,sans-serif);color:#0f264d}
+.tp-box>h2 small{margin-left:auto;font:700 11px var(--ui,sans-serif);color:#8592a8}
+.tp-box>h2 .btn{margin-left:auto;font-size:13px;min-height:34px;padding:4px 12px}
+.tp-rf{display:flex;flex-direction:column;gap:8px}
+.tp-rf>label{flex:none}
+.tp-rrow{display:flex;gap:8px;flex-wrap:wrap}
+.tp-rrow label{flex:1 1 140px}
+.tp-rbt{display:flex;gap:8px}
+.tp-rl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tp-ri{border:1.5px solid #e3e8f1;border-radius:12px;padding:8px 12px;background:#fafbfd}
+.tp-ri header{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 13px var(--ui,sans-serif);color:#0f264d}
+.tp-ri header span{display:flex;gap:4px}
+.tp-ri header button,.tp-act button{border:1.5px solid #c9d3e3;background:#fff;border-radius:8px;padding:3px 9px;font:800 12px var(--ui,sans-serif);color:#1d3a78;cursor:pointer}
+.tp-ri p{margin:4px 0 0;font:600 13px/1.6 var(--ui,sans-serif);color:#2c3a55;white-space:pre-wrap}
+.tp-ri p i{font-style:normal;display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;background:#eef2f8;font-weight:800;font-size:11px;color:#5b6a84}
+.tp-empty{margin:0;font:600 13px var(--ui,sans-serif);color:#7a879c}
+.tp-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp-tiles button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:2px solid #e1e7f0;border-radius:14px;background:#fff;cursor:pointer;color:#0f264d}
+.tp-tiles button:hover,.tp-act button:hover,.tp-ri header button:hover{border-color:var(--cc);background:#f7f9fd}
+.tp-tiles b{display:block;font:900 14px var(--display,sans-serif)}
+.tp-tiles small{display:block;font:600 11px var(--ui,sans-serif);color:#6b7a93}
+.tp-tw{overflow-x:auto}
+.tp-t{width:100%;border-collapse:collapse;font:700 14px var(--ui,sans-serif);color:#0f264d}
+.tp-t th{text-align:left;font-size:12px;color:#6b7a93;padding:6px 8px;border-bottom:2px solid #e3e8f1}
+.tp-t td{padding:8px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+.tp-t td:first-child{width:2em;font-weight:900;color:var(--cc)}
+.tp-t td b{font:900 16px var(--display,sans-serif);letter-spacing:.06em;white-space:nowrap}
+.tp-t tr.on td{background:#fffbea}
+.tp-act{display:flex;flex-wrap:wrap;gap:4px}
+.tp-gm{max-height:70vh;overflow:auto;text-align:left}
+.tp-gm h2{font:900 18px var(--display,sans-serif);margin:0 0 8px}
+.tbar .tb-pt{border:0;border-radius:999px;padding:4px 12px;font:800 13px var(--ui,sans-serif);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;margin-right:4px}
+.tbar .tb-pt.on{background:#f3c64b;color:#0f264d}
+@media (max-width:760px){.tp-grid{grid-template-columns:1fr}.tp-main{grid-template-columns:1fr}.tp-code{min-width:0}.tp-tiles{grid-template-columns:1fr 1fr}.tp-w{padding:10px 12px 90px}}
+/* v31 授業する：簡潔に */
+.tk-csel select{font:800 14px var(--ui,sans-serif);border:2px solid #c4d0e2;border-radius:999px;padding:6px 14px;background:#fff;color:#0f264d;max-width:100%}
+.tk-tabs{display:flex;flex-direction:column;gap:8px}
+.tk-docs{margin:0 16px 24px;border:2px solid #e1e7f0;border-radius:14px;background:#fff}
+.tk-docs>summary{cursor:pointer;padding:12px 16px;font:800 14px var(--ui,sans-serif);color:#1d3a78}
+.tk-docs[open]>summary{border-bottom:1px solid #e1e7f0}
+.tk-docs .tk-acc{padding:12px 16px}
+</style>
 <style id="bk-sushi">
 .bpage .wq.cz .czl{margin:4px 0 0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:2}
 .bpage .czb{display:inline-flex;align-items:flex-end;justify-content:center;position:relative;min-width:6.2em;min-height:1.7em;margin:0 .25em;border-bottom:2px solid var(--cc,#a8322d);vertical-align:bottom;padding:0 .3em}
@@ -15235,7 +15353,7 @@ window.MEDIA = (function () {
   const lid = (w, t) => { let h = 0x811c9dc5; const s = String(w) + '\u0001' + String(t); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
   const AUD = new Set(), AIN = new Set();
   /* 音声のファイル：画像といっしょのまとめ（AIN）か、音声だけのまとめ */
-  const aurl = k => (k === '_common' ? 'audio/lessons/_common.json' : (AIN.has(k) ? 'img/lessons/' : 'audio/lessons/') + k + '.json');
+  const aurl = k => (k === '_common' || /^fb-/.test(k) ? 'audio/lessons/' + k + '.json' : (AIN.has(k) ? 'img/lessons/' : 'audio/lessons/') + k + '.json');
   /* まとめ画像：<img data-pk="キー" data-pf="01.webp"> に、読みこんだ画像を入れる */
   const fill = im => {
     if (im.dataset.pdone) return; im.dataset.pdone = '1';
@@ -15724,7 +15842,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         if (tok !== speakTok) return;
         const u = m && m[line[2].aid];
         if (u) speakLine([who, text, { audio: u }], onend);
-        else if (!speak(text, who, onend) && onend) setTimeout(() => { if (tok === speakTok) onend(); }, Math.max(1200, PLAIN(text).length * 140));
+        else if ((line[2].noTts || !speak(text, who, onend)) && onend) setTimeout(() => { if (tok === speakTok) onend(); }, Math.max(1200, PLAIN(text).length * 140));
       });
       return true;
     }
@@ -16066,7 +16184,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       if (a.kind !== 'guess') streakHit(ok, b);
       bumpCoins(b);
       const react = o.r || (ok ? '正解{せいかい}！' : a.kind === 'guess' ? 'なるほど！ いっしょにたしかめよう。' : 'おしい！ いっしょにたしかめよう。');
-      L.lines.splice(L.li + 1, 0, [who, react]);
+      L.lines.splice(L.li + 1, 0, fbLine([who, react]));
       showLine(L.li + 1);
     }));
   }
@@ -16126,8 +16244,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     if (location.hash.replace('#', '') === 'class') home(); else route();
   }
   /* 先生用の画面のときだけ、いちばん上に出す帯 */
-  const tBar = (on) => isT() ? `<div class="tbar"><span class="tb-t"><b class="tb-tag">先生用</b>${YBT() ? ybSwitch(on) : '<small>授業の進め方・答え・クラスの記録を表示しています</small>'}</span><button class="btn" type="button" data-tleave="1">生徒用の画面にもどす</button></div>` : '';
+  const tBar = (on) => isT() ? `<div class="tbar"><span class="tb-t"><b class="tb-tag">先生用</b><button type="button" class="tb-pt${on === 'portal' ? ' on' : ''}" data-tportal="1">ポータル</button>${YBT() ? ybSwitch(on) : '<small>授業の進め方・答え・クラスの記録を表示しています</small>'}</span><button class="btn" type="button" data-tleave="1">生徒用の画面にもどす</button></div>` : '';
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-tportal]')) { portal(); return; }
     if (e.target.closest('[data-tleave]')) { leaveTeacher(); if (YBT()) location.reload(); }
     else if (e.target.closest('[data-ybsw]')) { const v = e.target.closest('[data-ybsw]').dataset.ybsw; if (v === 'teach') ybTeach(); else studentsPage(); }
     else if (e.target.closest('[data-tenter]')) enterTeacher();
@@ -16164,7 +16283,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     if (!p.h) { home(); return true; }
     try { history.replaceState(null, '', '#' + p.h); } catch (e) {} route(); return true;
   }
-  document.addEventListener('click', e => { const b = e.target.closest('.back'); if (!b || b.classList.contains('inpage') || b.classList.contains('up') || document.body.classList.contains('in-lesson')) return; if (NAV.length >= 2) { e.preventDefault(); e.stopImmediatePropagation(); navBack(); } }, true);
+  document.addEventListener('click', e => { const b = e.target.closest('.back'); if (!b || !b.classList.contains('v3-nvb') || document.body.classList.contains('in-lesson')) return; if (NAV.length >= 2) { e.preventDefault(); e.stopImmediatePropagation(); navBack(); } }, true);
   /* 「←」がない画面にも、1つ前の画面があれば「← もどる」を出す。ある画面のボタンも「もどる」と書く */
   const TOPS = ['', 'learn', 'progress', 'menu', 'invest'];
   const navMark = () => {
@@ -16172,8 +16291,8 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const cur = NAV[NAV.length - 1]; if (TOPS.includes(cur.h)) return;
     const root = document.getElementById('app'); if (!root) return;
     if (root.querySelector('.back.up')) return;
-    const bs = root.querySelectorAll('.back:not(.inpage)');
-    if (bs.length) { bs.forEach(b => { if (!b.dataset.nv) { b.dataset.nv = '1'; b.innerHTML = '← ' + R('もどる'); b.removeAttribute('aria-label'); } }); return; }
+    /* v31：「←」は、いつも決まった親の画面へ（行き先の名前のまま）。前の画面へもどる自動の「もどる」は、←がない画面だけ */
+    if (root.querySelector('.back:not(.inpage)')) return;
     if (root.querySelector('.v3-nvb')) return;
     const host = root.querySelector('.home-top, .topbar'); if (!host) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'back v3-nvb'; b.dataset.nv = '1'; b.innerHTML = '← ' + R('もどる');
@@ -16704,6 +16823,123 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       else { const m = $('#lkMsg'); m.innerHTML = R(v ? 'ちがうみたい。先生{せんせい}にもう一度{いちど}聞{き}いてみよう。' : '合言葉{あいことば}を入{い}れてね。'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); $('#lkIn').focus(); } });
   }
   /* 先生用：合言葉の一覧（級ごと・印刷できる） */
+  /* ================= v31：先生ポータル（先生のホーム）。今日の授業・合言葉・資料・ふり返りを1画面に ================= */
+  const TP_RK = 'miradas-teach-refl-v1';
+  const tpRefl = () => { try { return JSON.parse(localStorage.getItem(TP_RK) || '[]') || []; } catch (e) { return []; } };
+  const tpReflSave = a => { try { localStorage.setItem(TP_RK, JSON.stringify(a.slice(0, 300))); } catch (e) {} };
+  const tpToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function tpLast() {
+    let last = ''; try { last = localStorage.getItem('miradas-teach-last') || ''; } catch (e) {}
+    const [cid, n] = last.split(':'); const c = CURS.find(x => x.id === cid) || CUR || CURS[0];
+    return { c, n: Math.max(1, Math.min(c.course.sessions.length || 8, +n || 1)) };
+  }
+  function portal(o = {}) {
+    if (!isT()) { home(); return; }
+    stopAll(); setHash('portal'); document.body.classList.remove('in-lesson'); applyFuri();
+    const L0 = tpLast(), c = o.c || L0.c, n = o.n || L0.n; setCur(c);
+    try { localStorage.setItem('miradas-teach-last', c.id + ':' + n); } catch (e) {}
+    const P = x => PLAIN(x || ''), sess = c.course.sessions, se = sess[n - 1] || {}, info = c.info[n] || {}, plv = lessonFor(n), bk = BOOKS()[c.id];
+    const code = esc0(codeOf(c, n));
+    const curOpts = GRADES.map(g => { const cs = cursOf(g.id); return cs.length ? `<optgroup label="${esc0(P(g.t))}">${cs.map(x => `<option value="${x.id}"${x === c ? ' selected' : ''}>${esc0(P(x.tag || ''))}　${esc0(P(x.course.name.split('｜').pop()))}</option>`).join('')}</optgroup>` : ''; }).join('');
+    const tiles = [
+      ['tpStu', 'school', '生徒を見る', YBT() ? '一覧・授業形態・記録' : 'クラスの記録'],
+      ['tpGuide', 'notebook', '授業の進め方', '導入の説明と各回の流れ'],
+      ['tpRep', 'paper', '保護者むけの報告', '授業報告書・週のレポート'],
+      ['tpBooks', 'clip', '教科書・ワークシート', '本だな（印刷できる）'],
+      ['tpCards', 'idcard', '企業カード', 'カードの一覧・印刷'],
+      ['tpNews', 'present', 'ミラダス新聞', '今週のニュースとクイズ']
+    ];
+    const R0 = tpRefl(), mine = R0.filter(x => x.cur === c.id);
+    const edit = o.edit ? R0.find(x => x.id === o.edit) : null;
+    const rn = edit ? edit.n : n;
+    app.innerHTML = `<div class="page tp" style="--cc:${c.color || '#1d3a78'}">${tBar('portal')}
+      <div class="tp-w">
+        <header class="tp-hd"><div><small>TEACHER PORTAL</small><h1>先生ポータル</h1></div><span class="tp-date">${tpToday().replace(/-/g, '/')}</span></header>
+        <section class="tp-today" aria-label="今日の授業">
+          <div class="tp-pick">
+            <label><span>カリキュラム</span><select id="tpCur">${curOpts}</select></label>
+            <label><span>回</span><select id="tpN">${sess.map((x, k) => `<option value="${k + 1}"${k + 1 === n ? ' selected' : ''}>第${k + 1}回　${esc0(P(x.t))}</option>`).join('')}</select></label>
+          </div>
+          <div class="tp-main">
+            <div class="tp-ti"><small>${esc0(P(c.tag || ''))}　${esc0(P(c.course.name.split('｜').pop()))}</small><h2>第${n}回　${esc0(P(se.t))}</h2>${info.goal ? `<p><b>めあて</b>${esc0(P(info.goal))}</p>` : ''}</div>
+            <button class="tp-code" type="button" id="tpCode" aria-label="合言葉を大きく映す"><small>この回の合言葉</small><b>${code}</b><span>タップで大きく映す</span></button>
+          </div>
+          <div class="tp-go">
+            <button class="btn go big" type="button" id="tpTeach">${icon('present', 26)}<span>授業をはじめる</span></button>
+            ${plv ? `<button class="btn" type="button" id="tpSlide">${icon('present', 22)}<span>スライド（事前学習）</span></button>` : ''}
+            <button class="btn" type="button" id="tpWs">${icon('notebook', 22)}<span>ワークシート</span></button>
+            ${bk ? `<button class="btn" type="button" id="tpBook">${icon('clip', 22)}<span>教科書</span></button>` : ''}
+            <button class="btn" type="button" id="tpSess">${icon('school', 22)}<span>生徒の画面</span></button>
+          </div>
+        </section>
+        <div class="tp-grid">
+          <section class="tp-box tp-refl" id="tpRefl" aria-labelledby="tpRH">
+            <h2 id="tpRH">${icon('notebook', 22)}授業のふり返り<small>この端末に保存</small></h2>
+            <div class="tp-rf">
+              <div class="tp-rrow"><label><span>日付</span><input type="date" id="rfD" value="${edit ? esc0(edit.d) : tpToday()}"></label>
+                <label><span>回</span><select id="rfN">${sess.map((x, k) => `<option value="${k + 1}"${k + 1 === rn ? ' selected' : ''}>第${k + 1}回</option>`).join('')}</select></label></div>
+              <label><span>よかったこと・子どもの反応</span><textarea id="rfG" rows="2" placeholder="例：クイズで全員が手をあげた">${edit ? esc0(edit.good || '') : ''}</textarea></label>
+              <label><span>次に変えること</span><textarea id="rfX" rows="2" placeholder="例：探究の時間をあと5分ふやす">${edit ? esc0(edit.next || '') : ''}</textarea></label>
+              <label><span>気になった生徒・メモ</span><textarea id="rfK" rows="2" placeholder="例：〇〇さんが発表でがんばった">${edit ? esc0(edit.kids || '') : ''}</textarea></label>
+              <div class="tp-rbt"><button class="btn go" type="button" id="rfSave">${edit ? '更新する' : '保存する'}</button>${edit ? '<button class="btn quiet" type="button" id="rfCancel">やめる</button>' : ''}</div>
+            </div>
+            <div class="tp-rl">${mine.length ? mine.slice(0, 6).map(x => `<article class="tp-ri"><header><b>${esc0(x.d.replace(/-/g, '/'))}　第${x.n}回</b><span><button type="button" data-rfe="${x.id}">直す</button><button type="button" data-rfc="${x.id}">コピー</button><button type="button" data-rfx="${x.id}">消す</button></span></header>
+              ${x.good ? `<p><i>よかった</i>${esc0(x.good)}</p>` : ''}${x.next ? `<p><i>次は</i>${esc0(x.next)}</p>` : ''}${x.kids ? `<p><i>メモ</i>${esc0(x.kids)}</p>` : ''}</article>`).join('') : '<p class="tp-empty">まだありません。授業のあとに、ひとことだけでも書いておきましょう。</p>'}</div>
+          </section>
+          <section class="tp-box" aria-labelledby="tpTH">
+            <h2 id="tpTH">${icon('star', 22)}よく使う</h2>
+            <ul class="tp-tiles">${tiles.map(t => `<li><button type="button" id="${t[0]}">${icon(t[1], 26)}<span><b>${t[2]}</b><small>${t[3]}</small></span></button></li>`).join('')}</ul>
+          </section>
+        </div>
+        <section class="tp-box tp-mat" aria-labelledby="tpMH">
+          <h2 id="tpMH">${icon('clip', 22)}このカリキュラムの資料と合言葉<button class="btn quiet" type="button" id="tpCodes">全部の合言葉・印刷</button></h2>
+          <div class="tp-tw"><table class="tp-t"><thead><tr><th scope="col">回</th><th scope="col">授業</th><th scope="col">合言葉</th><th scope="col">資料</th></tr></thead><tbody>
+          ${sess.map((x, k) => { const m = k + 1, lv = lessonFor(m); return `<tr class="${m === n ? 'on' : ''}"><td>${m}</td><td>${esc0(P(x.t))}</td><td><b>${esc0(codeOf(c, m))}</b></td>
+            <td class="tp-act"><button type="button" data-mt="${m}">授業する</button>${lv ? `<button type="button" data-ms="${m}">スライド</button>` : ''}<button type="button" data-mw="${m}">ワーク</button><button type="button" data-mg="${m}">進め方</button></td></tr>`; }).join('')}
+          </tbody></table></div>
+        </section>
+      </div></div>`;
+    const go = (fn) => { setCur(c); fn(); };
+    $('#tpCur').addEventListener('change', e => { const x = CURS.find(k => k.id === e.target.value); if (x) portal({ c: x, n: 1 }); });
+    $('#tpN').addEventListener('change', e => portal({ c, n: +e.target.value }));
+    const bigCode = m => modal(`<div class="tk-bigcode"><small>第${m}回の合言葉</small><b>${esc0(codeOf(c, m))}</b><p>生徒は「授業」→ 第${m}回のページで入力します。</p></div>`, [{ t: 'とじる', v: 1 }]);
+    $('#tpCode').addEventListener('click', () => bigCode(n));
+    $('#tpTeach').addEventListener('click', () => go(() => teachPage(n)));
+    { const b = $('#tpSlide'); if (b) b.addEventListener('click', () => go(() => lesson(plv.key))); }
+    $('#tpWs').addEventListener('click', () => go(() => worksheetPage(n)));
+    { const b = $('#tpBook'); if (b) b.addEventListener('click', () => bookView(c.id)); }
+    $('#tpSess').addEventListener('click', () => go(() => sessionPage(n)));
+    $('#tpStu').addEventListener('click', () => (YBT() ? studentsPage() : classView()));
+    $('#tpGuide').addEventListener('click', () => go(() => learn()));
+    $('#tpRep').addEventListener('click', () => reportPage());
+    $('#tpBooks').addEventListener('click', () => shelf());
+    $('#tpCards').addEventListener('click', () => cardsPage());
+    $('#tpNews').addEventListener('click', () => { if (NW) NW.route('news'); else home(); });
+    $('#tpCodes').addEventListener('click', () => codesPage());
+    $$('[data-mt]').forEach(b => b.addEventListener('click', () => go(() => teachPage(+b.dataset.mt))));
+    $$('[data-ms]').forEach(b => b.addEventListener('click', () => go(() => { const lv = lessonFor(+b.dataset.ms); if (lv) lesson(lv.key); })));
+    $$('[data-mw]').forEach(b => b.addEventListener('click', () => go(() => worksheetPage(+b.dataset.mw))));
+    $$('[data-mg]').forEach(b => b.addEventListener('click', () => { const m = +b.dataset.mg; modal(`<div class="tp-gm"><h2>第${m}回　${esc0(P((sess[m - 1] || {}).t))}</h2>${withCur(c, () => teacherGuide(m, c.info[m] || {})).replace('<details ', '<details open ')}</div>`, [{ t: 'とじる', v: 1 }]); }));
+    $('#rfSave').addEventListener('click', () => {
+      const v = { d: $('#rfD').value || tpToday(), n: +$('#rfN').value, good: $('#rfG').value.trim(), next: $('#rfX').value.trim(), kids: $('#rfK').value.trim() };
+      if (!v.good && !v.next && !v.kids) { toast('ひとことでも書いてね'); return; }
+      const a = tpRefl();
+      if (edit) { const i = a.findIndex(x => x.id === edit.id); if (i >= 0) a[i] = Object.assign(a[i], v); }
+      else a.unshift(Object.assign({ id: Date.now().toString(36), cur: c.id, at: new Date().toISOString() }, v));
+      a.sort((x, y) => (y.d + y.at).localeCompare(x.d + x.at)); tpReflSave(a); toast('保存しました'); portal({ c, n });
+      setTimeout(() => { const r = $('#tpRefl'); if (r) r.scrollIntoView({ block: 'start' }); }, 30);
+    });
+    { const b = $('#rfCancel'); if (b) b.addEventListener('click', () => portal({ c, n })); }
+    $$('[data-rfe]').forEach(b => b.addEventListener('click', () => { portal({ c, n, edit: b.dataset.rfe }); setTimeout(() => { const r = $('#tpRefl'); if (r) r.scrollIntoView({ block: 'start' }); }, 30); }));
+    $$('[data-rfx]').forEach(b => b.addEventListener('click', async () => { if (await modal('<p>このふり返りを消しますか？</p>', [{ t: 'やめる', v: 0 }, { t: '消す', v: 1, cls: 'go' }])) { tpReflSave(tpRefl().filter(x => x.id !== b.dataset.rfx)); portal({ c, n }); } }));
+    $$('[data-rfc]').forEach(b => b.addEventListener('click', () => {
+      const x = tpRefl().find(k => k.id === b.dataset.rfc); if (!x) return;
+      const t = `${x.d}　${P(c.course.name.split('｜').pop())} 第${x.n}回「${P((sess[x.n - 1] || {}).t)}」\nよかったこと：${x.good}\n次に変えること：${x.next}\nメモ：${x.kids}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('コピーしました')).catch(() => modal(`<textarea rows="6" style="width:100%">${esc0(t)}</textarea>`, [{ t: 'とじる', v: 1 }]));
+    }));
+    if (o.refl) setTimeout(() => { const r = $('#tpRefl'); if (r) { r.scrollIntoView({ block: 'start' }); const g = $('#rfG'); if (g) g.focus(); } }, 30);
+    ftSet('home'); if (!o.refl) scrollTop();
+  }
   function codesPage() {
     stopAll(); setHash('codes'); document.body.classList.remove('in-lesson'); applyFuri();
     const list = GRADES.map(g => ({ g, cs: cursOf(g.id) })).filter(x => x.cs.length);
@@ -16799,13 +17035,13 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const cur = () => stages[T.i], txt = () => TX[cur().k] || { say: '', do: '', kid: '', kidH: '' };
     app.innerHTML = `<div class="tk" style="--cc:${CUR.color || '#1d3a78'}">
       <header class="tk-hd">
-        <button class="back" type="button" id="tkBack">← もどる</button>${YBT() ? ybSwitch('teach') : ''}
+        <button class="back up" type="button" id="tkBack">← ポータル</button>
         <div class="tk-ti"><small>${P(CUR.tag || '')}　${P(CUR.course.name)}</small><b>第${n}回　${P(sess.t)}</b></div>
         <button class="tk-code" type="button" id="tkCode">合言葉 <b>${esc0(codeOf(CUR, n))}</b></button>
         <button class="btn go tk-pjb" type="button" id="tkPj">${icon('present', 26)}<span>${plv ? 'みんなに映す（スライド）' : 'みんなに映す'}</span></button>
       </header>
       <nav class="tk-tabs" aria-label="授業をえらぶ">
-        ${tkSibs().length > 1 ? `<div class="tk-tc" role="tablist" aria-label="カリキュラム">${tkSibs().map(c => `<button type="button" role="tab" aria-selected="${c === CUR}" class="${c === CUR ? 'on' : ''}" data-tkc="${c.id}" style="--tcc:${c.color || '#1d3a78'}">${PLAIN(c.tag || '')} ${PLAIN(c.course.name)}</button>`).join('')}</div>` : ''}
+        <label class="tk-csel"><span class="vh">カリキュラム</span><select id="tkCsel">${tkSibs().map(c => `<option value="${c.id}"${c === CUR ? ' selected' : ''}>${PLAIN(c.tag || '')}　${PLAIN(c.course.name.split('｜').pop())}</option>`).join('')}</select></label>
         <div class="tk-tn" role="tablist" aria-label="回">${CUR.course.sessions.map((x, k) => `<button type="button" role="tab" aria-selected="${k + 1 === n}" class="${k + 1 === n ? 'on' : ''}${lessonFor(k + 1) ? '' : ' nosl'}" data-tkn="${k + 1}"><b>第${k + 1}回</b><small>${esc0(PLAIN(x.t || ''))}</small></button>`).join('')}</div>
       </nav>
       <div class="tk-goal"><b>めあて</b><span>${P(info.goal)}</span></div>
@@ -16820,17 +17056,18 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       </div>
       <div class="tk-more">
         ${plv ? `<button class="btn" type="button" id="tkLesson">${icon('present', 24)}<span>事前学習をひらく（スライド）</span></button>` : ''}
+        <button class="btn" type="button" id="tkSess">${icon('school', 24)}<span>生徒の画面</span></button>
+        <button class="btn" type="button" id="tkAsk">${icon('question', 24)}<span>問いかけを映す</span></button>
+        <button class="btn" type="button" id="tkRefl">${icon('notebook', 24)}<span>ふり返りを書く</span></button>
         <button class="btn" type="button" id="tkCards">${icon('idcard', 24)}<span>企業カード</span></button>
-        <button class="btn" type="button" id="tkSess">${icon('school', 24)}<span>生徒の画面（この回）</span></button>
-        <button class="btn" type="button" id="tkAsk">${icon('question', 24)}<span>問いかけを映す（字だけ・大きく）</span></button>
       </div>
-      <div class="tk-acc">
+      <details class="tk-docs"><summary>くわしい資料（準備・進め方・声かけ・チェック）</summary><div class="tk-acc">
         ${info.prep ? `<details><summary>準備するもの</summary><ul>${info.prep.map(x => `<li>${P(x)}</li>`).join('')}</ul></details>` : ''}
         ${plv && plv.guide ? guideHTML(plv) : ''}
         <details><summary>この回の進め方（くわしく）</summary><div class="tk-tg">${teacherGuide(n, info).replace(/^<details class="adults tguide"><summary>[^<]*<\/summary>/, '').replace(/<\/details>\s*$/, '')}</div></details>
         <details><summary>子どもへの声かけのコツ</summary><ul>${(CUR.course.adults || []).concat(info.tips || []).map(x => `<li>${P(x)}</li>`).join('')}</ul></details>
         <details><summary>授業の前に（チェック）</summary><ul class="tk-chk">${['タブレットでサイトを開き、級と名前が入っているか', '合言葉を黒板に書く（生徒は各回のページで入力）', '音が出るか（事前学習の声）', '企業カードの画面が開けるか'].map((x, k) => `<li><label><input type="checkbox" data-ck="${k}"> ${x}</label></li>`).join('')}</ul></details>
-      </div>
+      </div></details>
     </div>`;
     const paint = () => {
       const st = cur(), t = txt(), lim = (st.m || 0) * 60000, used = tkUsed(T), rem = lim - used;
@@ -16874,9 +17111,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       $('.tk-pjx', pj).addEventListener('click', close);
       $$('[data-pk]', pj).forEach(b => b.addEventListener('click', () => { const v = +b.dataset.pk; if (v) go(T.i + v); else toggle(); }));
     };
-    $('#tkBack').addEventListener('click', () => { clearInterval(tkTimer); sessionPage(n); });
+    $('#tkBack').addEventListener('click', () => { clearInterval(tkTimer); portal({ c: CUR, n }); });
     $$('[data-tkn]').forEach(b => b.addEventListener('click', () => { clearInterval(tkTimer); teachPage(+b.dataset.tkn); }));
-    $$('[data-tkc]').forEach(b => b.addEventListener('click', () => { const c = CURS.find(x => x.id === b.dataset.tkc); if (!c) return; clearInterval(tkTimer); setCur(c); teachPage(1); }));
+    { const cs = $('#tkCsel'); if (cs) cs.addEventListener('change', () => { const c = CURS.find(x => x.id === cs.value); if (!c) return; clearInterval(tkTimer); setCur(c); teachPage(1); }); }
     { const on = $('.tk-tn .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     $('#tkCode').addEventListener('click', () => modal(`<div class="tk-bigcode"><small>この回の合言葉</small><b>${esc0(codeOf(CUR, n))}</b><p>生徒は「授業」→ 第${n}回のページで入力します。</p></div>`, [{ t: 'とじる', v: 1 }]));
     $('#tkPj').addEventListener('click', () => (plv ? tkSlides(plv, n, () => ({ t: tkFmt(cur().m * 60000 - tkUsed(T)), over: cur().m * 60000 - tkUsed(T) < 0, run: T.run }), toggle) : openPj()));
@@ -16889,6 +17126,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     { const l = $('#tkLesson'); if (l) l.addEventListener('click', openLesson); }
     $('#tkCards').addEventListener('click', () => { clearInterval(tkTimer); cardsPage(); });
     $('#tkSess').addEventListener('click', () => { clearInterval(tkTimer); sessionPage(n); });
+    $('#tkRefl').addEventListener('click', () => { clearInterval(tkTimer); portal({ c: CUR, n, refl: true }); });
     const CK = 'miradas-teach-ck-' + CUR.id + '-' + n; let ck = {}; try { ck = JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) {}
     $$('[data-ck]').forEach(c => { c.checked = !!ck[c.dataset.ck]; c.addEventListener('change', () => { ck[c.dataset.ck] = c.checked; try { localStorage.setItem(CK, JSON.stringify(ck)); } catch (e) {} }); });
     paintMain(); paint();
@@ -17328,14 +17566,16 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         const r = rec(lv.key); r.ws = r.ws || {};
         const se = CUR.course.sessions[n - 1] || {};
         const done = x => { const v = (r.ws[x.id] || '').trim(); return !!v && v !== wsTpl(x.ws) && v.replace(/＿＿/g, '').trim(); };
+        const firstTodo = items.find(x => !x.ws.pitch && !x.ws.look && !done(x));
         app.innerHTML = `<div class="page wsp" style="--sc:${SCOL[n]}">${tBar()}
           <div class="topbar"><button class="back" type="button" id="wsBack">← ${R(`第{だい}${n}回{かい}`)}</button>${logoH()}</div>
           <div class="v3">
             <div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}　${se.t || ''}`)}</small><h1 class="v3-h1">${R('ワークシート')}</h1><p class="v3-lbl" style="margin:4px 0 0">${R(`${items.filter(done).length}／${items.length} 書{か}いた・自動{じどう}で保存{ほぞん}されるよ`)}</p></div>
             <div class="ws-sub">${YB() ? `<p class="ws-auto">${icon('star', 20)}<span>${R('書{か}いたら、自動{じどう}で保存{ほぞん}されて先生{せんせい}にとどくよ')}</span></p>` : `<button class="btn go" type="button" id="wsSubmit">${icon('paper', 22)}<span>${R('先生{せんせい}に出{だ}す（ファイルにする）')}</span></button>`}</div>
             <ol class="wsl" style="list-style:none;margin:0;padding:0">${items.map((x, k) => x.ws.pitch ? `<li class="wsl-it think${done(x) ? ' ok' : ''}"><details class="wsl-d" open><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><b>${R(x.ws.q)}</b><span class="tg">${R('発表{はっぴょう}')}</span></summary><div class="pt" data-pti="${k}"></div></details></li>` : x.ws.look ? `<li class="wsl-it look${done(x) ? ' ok' : ''}" data-czi="${k}"><details class="wsl-d"><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><b class="wsl-pv">${ESC(PLAIN(x.ws.look.cloze).replace(/\[[^\]]+\]/g, '＿＿'))}</b><span class="tg">${R('穴{あな}うめ')}</span></summary>${x.prevV ? `<div class="wsl-sl" aria-hidden="true">${x.prevV}</div>` : ''}${czHTML()}<div class="wr-row"><span></span><button class="btn" type="button" data-czok="${k}">${R('こたえあわせ')}</button></div></details></li>`
-              : `<li class="wsl-it think${done(x) ? ' ok' : ''}"><details class="wsl-d"><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><b>${R(x.ws.q)}</b><span class="tg">${R('自分{じぶん}の考{かんが}え')}</span></summary>
-              <label class="vh" for="wl${k}">${R(x.ws.q)}</label><textarea id="wl${k}" data-wl="${x.id}" rows="2" maxlength="300">${ESC(r.ws[x.id] != null ? r.ws[x.id] : wsTpl(x.ws))}</textarea>${x.ws.hint ? `<span class="tp">${R('ヒント：' + x.ws.hint)}</span>` : ''}</details></li>`).join('')}</ol>
+              : `<li class="wsl-it think${done(x) ? ' ok' : ''}"><details class="wsl-d"${x === firstTodo ? ' open' : ''}><summary class="h"><span class="n">${done(x) ? '✓' : k + 1}</span><span class="wsl-q"><b>${R(x.ws.q)}</b>${x.ws.tpl && !done(x) ? `<small>${R('書{か}き方{かた}：' + x.ws.tpl)}</small>` : ''}</span><span class="tg${done(x) ? ' ok' : ''}">${R(done(x) ? '書{か}けた' : 'まだ')}</span></summary>
+              <label class="vh" for="wl${k}">${R(x.ws.q)}</label><textarea id="wl${k}" data-wl="${x.id}" rows="3" maxlength="300" placeholder="${ESC(PLAIN(x.ws.tpl || ''))}">${ESC(r.ws[x.id] != null ? r.ws[x.id] : wsTpl(x.ws))}</textarea>
+              <div class="wsl-help">${x.ws.hint ? `<span class="tp">${R('ヒント：' + x.ws.hint)}</span>` : ''}<button type="button" class="wsl-sl" data-wsl="${lv.slides.indexOf(x)}">${icon('present', 18)}<span>${R('このスライドを見{み}る')}</span></button></div></details></li>`).join('')}</ol>
             <button class="v3-go" type="button" id="wsStart">▶ ${R('事前{じぜん}学習{がくしゅう}といっしょに書{か}く')}</button>
             <button class="v3-link" type="button" id="wsInq"><span>${R('探究{たんきゅう}のまとめ（写真{しゃしん}・リンク）')}</span><span aria-hidden="true">›</span></button>
             <button class="v3-link" type="button" id="wsPrint2"><span>${R('印刷{いんさつ}・PDFにする')}</span><span aria-hidden="true">›</span></button>
@@ -17347,6 +17587,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           $('[data-czok]', li).addEventListener('click', () => { const v = cz.check(); if (v) { li.classList.add('ok'); $('.n', li).textContent = '✓'; if (v === true) toast('ぜんぶ あってるよ！'); } }); });
         $('#wsBack').addEventListener('click', () => sessionPage(n));
         $('#wsStart').addEventListener('click', () => lesson(lv.key, r.done ? 0 : (r.idx || 0)));
+        $$('[data-wsl]').forEach(b => b.addEventListener('click', () => lesson(lv.key, Math.max(0, +b.dataset.wsl))));
         $('#wsInq').addEventListener('click', () => worksheetPage(n, true));
         $('#wsPrint2').addEventListener('click', () => window.print());
         ftSet('lesson'); scrollTop(); return;
@@ -17958,7 +18199,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     { id: 'food', t: '食品{しょくひん}', cloth: '#f08a24', item: 'rice', bg: '#fff1e2' }, { id: 'tech', t: '電子{でんし}・IT', cloth: '#2f80ed', item: 'chip', bg: '#d6ebff' },
     { id: 'move', t: '乗{の}りもの・交通{こうつう}', cloth: '#21a366', item: 'train', bg: '#dcf5e7' }, { id: 'fun', t: 'ゲーム・エンタメ', cloth: '#e5579b', item: 'game', bg: '#ffe3ec' },
     { id: 'life', t: 'くらしの品{しな}', cloth: '#8b5cf6', item: 'cosme', bg: '#ece5ff' }, { id: 'shop', t: 'お店{みせ}', cloth: '#c5891b', item: 'bag', bg: '#fbf0d2' },
-    { id: 'money', t: 'お金{かね}・銀行{ぎんこう}', cloth: '#1b4a8a', item: 'coin', bg: '#e4ecf7' }, { id: 'other', t: 'そのほか', cloth: '#5a6480', item: 'star', bg: '#eef1f6' }
+    { id: 'money', t: 'お金{かね}・銀行{ぎんこう}', cloth: '#1b4a8a', item: 'coin', bg: '#e4ecf7' }, { id: 'fund', t: '投資信託{とうししんたく}', cloth: '#0f8a7e', item: 'coin', bg: '#dcf3ef' }, { id: 'other', t: 'そのほか', cloth: '#5a6480', item: 'star', bg: '#eef1f6' }
   ];
   const indOf = id => IND.find(x => x.id === id) || IND[IND.length - 1];
   function coPics() { try { return window.__coPics ? window.__coPics() : {}; } catch (e) { return {}; } }
@@ -18001,7 +18242,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     return { cards, trades, prices, cash, hold, last, stock, total: cash + stock };
   }
   const cardById = id => INV().cards.find(c => c.id === id);
-  const metText = m => !m ? '' : m.from === 'lesson' ? `${m.curName || ''} 第{だい}${m.no}回{かい}` : m.from === 'news' ? 'ミラダス新聞{しんぶん}' : m.from === 'meet' ? '企業{きぎょう}と出会{であ}う' : m.from === 'yutai' ? '株主優待{かぶぬしゆうたい}' : 'そのほか';
+  const metText = m => !m ? '' : m.from === 'fund' ? '投資信託{とうししんたく}' : m.from === 'lesson' ? `${m.curName || ''} 第{だい}${m.no}回{かい}` : m.from === 'news' ? 'ミラダス新聞{しんぶん}' : m.from === 'meet' ? '企業{きぎょう}と出会{であ}う' : m.from === 'yutai' ? '株主優待{かぶぬしゆうたい}' : 'そのほか';
   const chgHTML = (now, base) => { if (!base) return ''; const d = (now - base) / base * 100, up = d >= 0; return `<span class="chg ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'}${Math.abs(d).toFixed(1)}%</span>`; };
   const holdTag = (c, S) => { const h = S.hold[c.id]; return h && h.qty > 0 ? `<span class="cd-tag inv">${R('投資中{とうしちゅう}')}</span>` : `<span class="cd-tag like">${R(DB.grade === 'kiso' ? 'おうえん' : '気{き}になる')}</span>`; };
   const WORD_EX = ['この技術{ぎじゅつ}が 広{ひろ}がってほしい', 'この商品{しょうひん}が おもしろい', 'こんな会社{かいしゃ}があるのを 初{はじ}めて知{し}った', 'もっと調{しら}べてみたい', 'これから どうなるのか 気{き}になる'];
@@ -18234,6 +18475,44 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
   }
   /* ---------- 投資タブ ---------- */
   let ivTab = 'all', ivGroup = 'none', ivFlt = false;
+  /* v31：投資信託（ファンド）。カードと同じしくみで、単位は「口（1口＝1万口）」、ねだんは「基準価額」 */
+  const FUNDS = [
+    { k: 'world', t: '全世界{ぜんせかい}の株式{かぶしき}', s: '世界{せかい}中{じゅう}の会社{かいしゃ}にまとめて投資{とうし}', ic: 'globe', c: '#d6ebff' },
+    { k: 'us', t: 'アメリカの株式{かぶしき}', s: 'アメリカの大{おお}きな会社{かいしゃ}にまとめて投資{とうし}', ic: 'rocket', c: '#ffe3ee' },
+    { k: 'jp', t: '日本{にほん}の株式{かぶしき}', s: '日本{にほん}の会社{かいしゃ}にまとめて投資{とうし}', ic: 'factory', c: '#fff1e2' },
+    { k: 'bond', t: '債券{さいけん}', s: '国{くに}や会社{かいしゃ}にお金{かね}を貸{か}す。値動{ねうご}きは小{ちい}さめ', ic: 'bank', c: '#e4ecf7' },
+    { k: 'mix', t: 'バランス型{がた}', s: '株式{かぶしき}と債券{さいけん}などを組{く}み合{あ}わせる', ic: 'tree', c: '#dcf5e7' }
+  ];
+  const isFund = c => !!c && c.ind === 'fund';
+  function fundify(root) {
+    if (!root) return;
+    root.querySelectorAll('ruby').forEach(r => { const b = (r.firstChild && r.firstChild.nodeType === 3 ? r.firstChild.nodeValue : '');
+      if (b === '株価') r.outerHTML = R('基準価額{きじゅんかがく}'); else if (b === '株') r.outerHTML = R('口{くち}'); });
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+    ns.forEach(t => { if (t.parentNode && t.parentNode.nodeName !== 'RT' && /株/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/株価/g, '基準価額').replace(/株/g, '口'); });
+    root.querySelectorAll('[aria-label]').forEach(e => e.setAttribute('aria-label', e.getAttribute('aria-label').replace(/株価/g, '基準価額').replace(/株/g, '口')));
+    root.querySelectorAll('input[placeholder]').forEach(e => { e.placeholder = e.placeholder.replace(/株価/g, '基準価額'); });
+  }
+  function fundAdd() {
+    let pick = 'world';
+    modal(`<div class="fd-add"><h2>${R('投資信託{とうししんたく}を入{い}れる')}</h2>
+      <p class="fd-lead">${R('投資信託{とうししんたく}は、たくさんの会社{かいしゃ}などに「まとめて」投資{とうし}する商品{しょうひん}。プロが運用{うんよう}して、ねだん（基準価額{きじゅんかがく}）は毎日{まいにち}かわるよ。')}</p>
+      <div class="fd-types" role="radiogroup" aria-label="種類">${FUNDS.map((f, i) => `<button type="button" role="radio" data-fk="${f.k}" aria-checked="${i === 0}" style="--fc:${f.c}"><span class="ic">${icon(f.ic, 26)}</span><span><b>${R(f.t)}</b><small>${R(f.s)}</small></span></button>`).join('')}</div>
+      <label class="fd-l"><span>${R('商品名{しょうひんめい}（わかれば・なくてもOK）')}</span><input id="fdName" type="text" maxlength="40" placeholder="例：〇〇 全世界株式インデックス"></label>
+      <label class="fd-l"><span>${R('えらんだ理由{りゆう}')}</span><input id="fdWhy" type="text" maxlength="80" placeholder="例：1つの会社より、まとめての方がリスクが小さいから"></label></div>`,
+      [{ t: 'やめる', v: 0 }, { t: '入{い}れる', v: 1, cls: 'go' }]).then(ok => {
+      if (!ok) return;
+      const f = FUNDS.find(x => x.k === pick) || FUNDS[0];
+      const name = (window.__fdName || '').trim() || PLAIN(f.t) + 'の投資信託';
+      const c = { id: 'f' + Date.now().toString(36), name, ind: 'fund', fund: f.k, avm: 'ic', ic: f.ic, icc: f.c, met: { from: 'fund' }, word: (window.__fdWhy || '').trim(), at: new Date().toISOString() };
+      INV().cards.push(c); save(); logEv('card', c.id); toast('投資信託{とうししんたく}を入{い}れたよ。今日{きょう}の基準価額{きじゅんかがく}を入{い}れよう'); investPage(c.id);
+    });
+    setTimeout(() => {
+      window.__fdName = ''; window.__fdWhy = '';
+      $$('[data-fk]').forEach(b => b.addEventListener('click', () => { pick = b.dataset.fk; $$('[data-fk]').forEach(x => x.setAttribute('aria-checked', x === b)); }));
+      const n = $('#fdName'), w = $('#fdWhy'); if (n) n.addEventListener('input', () => { window.__fdName = n.value; }); if (w) w.addEventListener('input', () => { window.__fdWhy = w.value; });
+    }, 0);
+  }
   function investPage(focusId) {
     if (DB.grade === 'kiso') { cardsPage(); ftSet('invest'); return; }
     stopAll(); setHash('invest'); document.body.classList.remove('in-lesson'); applyFuri();
@@ -18260,6 +18539,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         ${S.cards.length ? `<details class="iv-flt"${ivFlt ? ' open' : ''}><summary><span class="ic">${icon('search', 22)}</span><b>${R('しぼりこみ')}</b><small>${R({ all: 'すべて', held: '持{も}っている', like: '気{き}になる' }[ivTab])}・${R({ none: 'わけない', lesson: '授業{じゅぎょう}・出会{であ}いごと', ind: '仲間{なかま}ごと' }[ivGroup])}</small></summary><div class="iv-ctl"><div><span class="cf-sub">${R('見{み}る会社{かいしゃ}')}</span>${seg('tab', ivTab, [['all', `すべて ${S.cards.length}`], ['held', `持{も}っている ${held.length}`], ['like', `気{き}になる ${S.cards.length - held.length}`]])}</div>
           <div><span class="cf-sub">${R('わけ方{かた}')}</span>${seg('group', ivGroup, [['none', 'わけない'], ['lesson', '授業{じゅぎょう}・出会{であ}いごと'], ['ind', '仲間{なかま}ごと']])}</div></details>
           ${groups.length ? groups.map(g => `${g.k ? `<h2 class="iv-gh">${R(g.k)}<small>${g.items.length}${R('社{しゃ}')}</small></h2>` : ''}<ul class="iv-cards">${g.items.map(card).join('')}</ul>`).join('') : `<p class="note">${R('ここに入{はい}る会社{かいしゃ}は、まだないよ。')}</p>`}` : `<section class="rv-start sheet">${face('sota')}<div><h2>${R('まず、企業{きぎょう}カードをつくろう')}</h2><p>${R('カードをつくった会社{かいしゃ}の株価{かぶか}を入{い}れて、仮想{かそう}のお金{かね}で投資{とうし}できるよ。')}</p></div></section>`}
+        <section class="fd-box" aria-label="投資信託"><span class="ic">${icon('globe', 30)}</span><div><b>${R('投資信託{とうししんたく}も入{い}れられるよ')}</b><small>${R('たくさんの会社{かいしゃ}にまとめて投資{とうし}する商品{しょうひん}。1口{くち}＝1万口{まんくち}のねだん（基準価額{きじゅんかがく}）で売{う}り買{か}いするよ。')}</small></div><button class="btn" type="button" id="ivFund">${R('投資信託{とうししんたく}を入{い}れる')}</button></section>
         <button class="btn go cf-go" type="button" id="ivCards">${R(S.cards.length ? '調{しら}べた会社{かいしゃ}から投資{とうし}する' : '企業{きぎょう}カードをつくる')}</button>
         ${S.trades.length ? `<section class="mn-sec" aria-labelledby="ivLH"><h2 id="ivLH">${R('売{う}り買{か}いの記録{きろく}')}</h2><ul class="iv-log">${S.trades.slice().reverse().map(t => { const c = cardById(t.co) || { name: '' }; return `<li><span class="tr-s ${t.side}">${R(t.side === 'buy' ? '買{か}った' : '売{う}った')}</span><span>${t.d.slice(5).replace('-', '/')}　${esc0(c.name)}　${t.qty}${R('株{かぶ}')}・${yen(t.price)}</span><p><em>${R('理由{りゆう}')}</em>${esc0(t.reason)}</p></li>`; }).join('')}</ul></section>` : ''}
       </div></div>`;
@@ -18275,6 +18555,8 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     $$('[data-card]').forEach(b => b.addEventListener('click', () => cardDetail(b.dataset.card)));
     $$('[data-trade]').forEach(b => b.addEventListener('click', () => tradePage(b.dataset.trade, b.dataset.side)));
     $('#ivCards').addEventListener('click', () => (S.cards.length ? cardsPage() : cardEdit(null, () => investPage())));
+    $('#ivFund').addEventListener('click', fundAdd);
+    S.cards.filter(isFund).forEach(c => fundify($('#ivp-' + c.id)));
     bindWho(); ftSet('invest'); scrollTop();
     if (focusId) { const el = $('#ivp-' + focusId); if (el) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} const i = $('input', el); if (i && !i.value) i.focus(); } }
   }
@@ -18306,6 +18588,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           <button class="btn go cf-go" type="button" id="trGo"${price > 0 && max >= 1 && reason.trim() ? '' : ' disabled'}>${R(`${qty}株{かぶ}を${side === 'buy' ? '買{か}う' : '売{う}る'}`)}</button>
           <p class="note ctr" id="trHint">${R(max < 1 ? (side === 'buy' ? '使{つか}えるお金{かね}が足{た}りないよ。' : '持{も}っている株{かぶ}がないよ。') : side === 'buy' ? '' : '')}</p>`}
         </section></div></div>`;
+      if (isFund(c)) fundify($('.mn.iv'));
       $('#ivBack').addEventListener('click', () => investPage(id));
       $$('[data-card]').forEach(b => b.addEventListener('click', () => cardDetail(id)));
       $$('[data-per]').forEach(b => b.addEventListener('click', () => { const ta = $('#trWhy'); if (ta) reason = ta.value; per = +b.dataset.per; paint(); const f = $(`[data-per="${per}"]`); if (f) f.focus(); }));
@@ -19311,10 +19594,16 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       updateNav();
     }));
   }
+  /* v31：クイズの「正解！」「ヒント」も録音の声で（端末の読み上げ＝機械の声は使わない） */
+  const FB_COMMON = new Set(['正解{せいかい}！ 下{した}の解説{かいせつ}も読{よ}んでおこう。', 'せいかい！', 'できたね！ 下{した}の解説{かいせつ}も読{よ}んでおこう。', '正解{せいかい}！ 計算{けいさん}の考{かんが}え方{かた}も下{した}でたしかめておこう。', '正解{せいかい}！', 'なるほど！ いっしょにたしかめよう。', 'おしい！ いっしょにたしかめよう。']);
+  function fbLine(l) {
+    const M = window.MEDIA; if (!M || !L || !L.lv) return l;
+    return [l[0], l[1], Object.assign({}, l[2] || {}, { aud: FB_COMMON.has(l[1]) ? '_common' : 'fb-' + L.lv.key, aid: M.lid(l[0], l[1]), noTts: true })];
+  }
   function appendTalk(lines) {
     if (L.allMode) toggleAll(false);
     const from = L.lines.length;
-    L.lines.push(...lines);
+    L.lines.push(...lines.map(fbLine));
     showLine(from);
   }
 
@@ -19356,7 +19645,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     let tries = 0, mark = false;
     const seed = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     const pool = bl.filter(b => b.ans).map(b => b.ans).concat(w.look.dist || []);
-    const shuf = pool.map((v, i) => [(seed ^ ((i + 1) * 2654435761)) >>> 0, v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    /* v31：答えの場所がいつも同じにならないよう、選択肢はあなごと・やり直しごとにまぜる */
+    const mixA = (arr, salt) => arr.map((v, i) => [(Math.imul(seed ^ (salt * 40503), 2654435761) ^ Math.imul(i + 1, 2246822519) ^ [...PLAIN(v)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261)) >>> 0, v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    let shuf = mixA(pool, 0);
     const sentence = () => { let k = 0; return parts.map(p => p.t ? PLAIN(p.t) : (PLAIN(picks[k++] || '') || '＿＿')).join(''); };
     const keep = () => { r.wsp[id] = picks.slice(); r.ws[id] = picks.every(Boolean) ? sentence() : ''; save(); };
     const okAt = i => !bl[i].ans || PLAIN(picks[i]) === PLAIN(bl[i].ans);
@@ -19366,7 +19657,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         const st = mark && v ? (okAt(i) ? ' ok' : ' ng') : '';
         return `<button type="button" class="cz-b${i === act ? ' on' : ''}${v ? ' f' : ''}${bl[i].pick ? ' pk' : ''}${st}" data-cb="${i}" aria-label="${i + 1}ばんめの あな">${v ? R(v) : '&#12288;'}</button>`; }).join('');
       const b = act >= 0 ? bl[act] : null;
-      const opts = b ? (b.pick || shuf) : shuf;
+      const opts = b ? (b.pick ? mixA(b.pick, act + 1 + tries * 7) : shuf) : shuf;
       const used = picks.filter((v, i) => i !== act && v && !bl[i].pick);
       $('.cz-ch', host).innerHTML = (act < 0 ? '' : opts.map(o => `<button type="button" data-co="${ESC(o)}"${!b.pick && used.includes(o) ? ' disabled' : ''}>${R(o)}</button>`).join(''));
       $('.cz-ch', host).hidden = act < 0;
@@ -19379,7 +19670,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       check() {
         if (picks.some(v => !v)) { act = picks.findIndex(v => !v); draw(); toast('あいているところを うめよう'); return false; }
         if (bl.every((b, i) => okAt(i))) { mark = true; act = -1; draw(); return true; }
-        tries++; mark = false; act = -1;
+        tries++; mark = false; act = -1; shuf = mixA(pool, tries);
         const nNg = bl.filter((b, i) => !okAt(i)).length;
         draw(); toast(`${nNg}か所{しょ} ちがうよ。スライドを もう一度{いちど} 見{み}て、なおそう`); return false;
       }
@@ -20344,6 +20635,36 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label || ''}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e4ecf7" stroke-width="${sw}"/>${v > 0 ? '' : '<!--'}<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c * v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>${v > 0 ? '' : '-->'}</svg>`;
   }
   const v3Done = c => withCur(c, () => SN().filter(n => { const lv = lessonFor(n), r = lv && DB.levels[lv.key]; return r && r.done; }).length);
+  /* v31：ニュースのレベル別ポイント。記事の goal（know / mechanism / say / apply）と探究問題から、レベルに合わせて出す。
+     先生は「レベル別に直す」で、その記事のポイントと問いをレベルごとに書きかえられる（この端末に保存） */
+  const NW_LV = [['kiso', '基礎{きそ}'], ['shokyu', '初級{しょきゅう}'], ['chukyu', '中級{ちゅうきゅう}'], ['jokyu', '上級{じょうきゅう}']];
+  const NWE_K = 'miradas-news-edit-v1';
+  const nwEd = () => { try { return JSON.parse(localStorage.getItem(NWE_K) || '{}') || {}; } catch (e) { return {}; } };
+  const nwLvNow = () => (NW_LV.some(x => x[0] === DB.nwLv) ? DB.nwLv : NW_LV.some(x => x[0] === DB.grade) ? DB.grade : 'shokyu');
+  function nwLvAuto(a, lv) {
+    const g = a.goal || {}, qs = a.q || [], qOf = t => (qs.find(q => q.t === t) || {}).q || '';
+    const pt = { kiso: g.know ? `${g.know}が わかれば OK` : '', shokyu: g.mechanism || g.know || '', chukyu: g.mechanism ? `${g.mechanism}。${g.say || ''}` : g.say || '', jokyu: g.apply || g.mechanism || '' }[lv] || '';
+    const q = { kiso: qOf('read'), shokyu: qOf('read') || qOf('search'), chukyu: qOf('search') || qOf('think'), jokyu: qOf('think') || qOf('search') }[lv] || '';
+    return { pt, q };
+  }
+  const nwLvGet = (a, lv) => { const e = (nwEd()[a.id] || {})[lv] || {}, d = nwLvAuto(a, lv); return { pt: e.pt != null && e.pt !== '' ? e.pt : d.pt, q: e.q != null && e.q !== '' ? e.q : d.q, ed: !!(e.pt || e.q) }; };
+  function nwLvBox(a) {
+    const lv = nwLvNow(), x = nwLvGet(a, lv);
+    return `<div class="nwlv"><div class="nwlv-t" role="group" aria-label="レベル">${NW_LV.map(l => `<button type="button" data-nwlv="${l[0]}" aria-pressed="${l[0] === lv}">${R(l[1])}</button>`).join('')}</div>
+      ${x.pt ? `<p class="nwlv-p"><b>${R('ここがポイント')}</b>${R(x.pt)}</p>` : ''}${x.q ? `<p class="nwlv-q"><b>${R('考{かんが}えてみよう')}</b>${R(x.q)}</p>` : ''}
+      <div class="nwlv-b"><button type="button" class="nwlv-o" data-nwopen="1">${R('記事{きじ}をくわしく読{よ}む')}</button>${isT() ? `<button type="button" class="nwlv-e" data-nwed="1">✏️ レベル別に直す</button>` : ''}</div></div>`;
+  }
+  function nwEdit(a, after) {
+    const E = nwEd(), cur = E[a.id] || {};
+    modal(`<div class="nwed"><h2>レベル別に直す</h2><p class="nwed-l">${esc0(PLAIN(a.title || ''))}</p><p class="nwed-n">空のままなら、記事のデータから自動で出します。ふりがなは「漢字{かんじ}」の形で書けます。</p>
+      ${NW_LV.map(l => { const d = nwLvAuto(a, l[0]), e = cur[l[0]] || {}; return `<fieldset><legend>${PLAIN(l[1])}</legend>
+        <label><span>ここがポイント</span><textarea rows="2" data-ne="${l[0]}:pt" placeholder="${esc0(PLAIN(d.pt))}">${esc0(e.pt || '')}</textarea></label>
+        <label><span>考えてみよう（問い）</span><textarea rows="2" data-ne="${l[0]}:q" placeholder="${esc0(PLAIN(d.q))}">${esc0(e.q || '')}</textarea></label></fieldset>`; }).join('')}</div>`,
+      [{ t: 'やめる', v: 0 }, { t: '保存する', v: 1, cls: 'go' }]).then(ok => {
+      if (!ok) return; const E2 = nwEd(); E2[a.id] = window.__nwe || cur; try { localStorage.setItem(NWE_K, JSON.stringify(E2)); } catch (e) {} toast('保存しました'); if (after) after();
+    });
+    setTimeout(() => { window.__nwe = JSON.parse(JSON.stringify(cur)); $$('[data-ne]').forEach(t => t.addEventListener('input', () => { const [lv, k] = t.dataset.ne.split(':'); (window.__nwe[lv] = window.__nwe[lv] || {})[k] = t.value.trim(); })); }, 0);
+  }
   /* きょうのニュース（ミラダス新聞の最新号の記事を、丸い写真で並べる） */
   function v3News() {
     const N = window.NEWS; if (!N || !N.issues || !N.issues.length || !NW) return '';
@@ -20351,10 +20672,12 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     (is.pages || []).forEach(pd => { (pd.layout ? Object.values(pd.slots || {}) : (pd.spots || []).map(x => x.a)).forEach(id => { if (id && N.articles[id] && !ids.includes(id)) ids.push(id); }); });
     const seen = id => !!((DB.nwSeen || {})[id]);
     return `<section class="v3-news" aria-labelledby="v3NwH"><div class="v3-h"><h2 id="v3NwH">${R('きょうのニュース')}</h2>${is.range ? `<small>${R(is.range)}</small>` : ''}</div>
-      <ul class="v3-stories"><li><button type="button" class="v3-st paper" data-nw="top"><span class="v3-rg">${icon('paper', 36)}</span><span>${R('新聞{しんぶん}')}</span></button></li>
-      ${ids.slice(0, 10).map(id => { const a = N.articles[id], f = a.fig || {}, src = f.t === 'img' && f.src ? f.src : '', NPc = window.NewsPaper ? window.NewsPaper({ PLAIN, fig: () => '', url: x => x }) : null, cc = NPc ? NPc.catOf(a.cat)[2] : '#1d3a78', ci = /企業/.test(PLAIN(a.cat || '')) ? 'factory' : /コラム/.test(PLAIN(a.cat || '')) ? 'light' : /お金|経済/.test(PLAIN(a.cat || '')) ? 'coin' : /くらし/.test(PLAIN(a.cat || '')) ? 'family' : 'paper'; return `<li><button type="button" class="v3-st${seen(id) ? ' seen' : ''}" data-nw="${esc0(id)}" aria-label="${ESC(PLAIN(a.title || ''))}"><span class="v3-rg"${src ? '' : ` style="--sc:${cc}"`}>${src ? `<img src="${ESC(src)}" alt="" loading="lazy">` : `<span class="v3-sti">${icon(ci, 34)}</span>`}</span><span>${R(PLAIN(a.cat || 'ニュース').replace(/・経済コラム$/, 'コラム'))}</span></button></li>`; }).join('')}</ul></section>`;
+      <ul class="v3-nl">${ids.slice(0, 4).map(id => { const a = N.articles[id], f = a.fig || {}, src = f.t === 'img' && f.src ? f.src : '', NPc = window.NewsPaper ? window.NewsPaper({ PLAIN, fig: () => '', url: x => x }) : null, cc = NPc ? NPc.catOf(a.cat)[2] : '#1d3a78';
+        const th = src ? `<img src="${ESC(src)}" alt="" loading="lazy">` : (a.fig && NPc ? `<span class="v3-nlf">${NPc.figOnly(a.fig, '', 240)}</span>` : `<span class="v3-nli">${icon('paper', 30)}</span>`);
+        return `<li><button type="button" class="v3-nlb${seen(id) ? ' seen' : ''}" data-nw="${esc0(id)}" style="--sc:${cc}"><span class="v3-nlt">${th}</span><span class="v3-nlx"><em>${R(PLAIN(a.cat || 'ニュース').replace(/・経済コラム$/, 'コラム'))}</em><b>${R(String(a.title || '').replace(/　/g, ''))}</b></span></button></li>`; }).join('')}
+      </ul><button type="button" class="v3-nlall" data-nwtop="1">${icon('paper', 20)}<span>${R('新聞{しんぶん}を開{ひら}く・ニュース探究{たんきゅう}')}</span></button></section>`;
   }
-  function bindV3News() { $$('[data-nw]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.nw; if (!NW) return; if (id === 'top') { const ids = v3NewsIds(); if (ids.length) v3Story(ids, 0); } else v3Story(v3NewsIds(), Math.max(0, v3NewsIds().indexOf(id))); })); }
+  function bindV3News() { $$('[data-nwtop]').forEach(b => b.addEventListener('click', () => { if (NW) NW.route('news'); })); $$('[data-nw]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.nw; if (!NW) return; if (id === 'top') { const ids = v3NewsIds(); if (ids.length) v3Story(ids, 0); } else v3Story(v3NewsIds(), Math.max(0, v3NewsIds().indexOf(id))); })); }
   function v3NewsIds() {
     const N = window.NEWS; if (!N || !N.issues || !N.issues.length) return [];
     const is = N.issues.slice().sort((a, b) => b.no - a.no)[0], ids = [];
@@ -20385,9 +20708,12 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           <div class="bars" aria-hidden="true">${ids.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
           <div class="hd"><span class="pi">${icon('paper', 20)}</span><span>${R(`ミラダス新聞{しんぶん}　第{だい}${is.no}号{ごう}`)}</span><button class="x" type="button" data-sx="close" aria-label="とじる">×</button></div>
           <button class="tap l" type="button" data-sx="prev" aria-label="まえのニュース"></button><button class="tap r" type="button" data-sx="next" aria-label="つぎのニュース"></button></div>
-        <div class="sh">${a.cat ? `<span class="cat" style="--sc:${cc}">${R(a.cat)}</span>` : ''}<h2>${R(a.title || '')}</h2><p>${R(lead(a))}</p>
+        <div class="sh">${a.cat ? `<span class="cat" style="--sc:${cc}">${R(a.cat)}</span>` : ''}<h2>${R(a.title || '')}</h2><p>${R(lead(a))}</p>${nwLvBox(a)}
           <div class="nv"><button class="pv" type="button" data-sx="prev"${i ? '' : ' disabled'}>${R('まえへ')}</button><button class="nx" type="button" data-sx="next">${R(i < ids.length - 1 ? 'つぎのニュース' : 'おわる')}</button></div></div>`;
       $$('[data-sx]', box).forEach(b => b.addEventListener('click', () => { const k = b.dataset.sx; if (k === 'close') close(); else go(k === 'next' ? i + 1 : i - 1); }));
+      $$('[data-nwlv]', box).forEach(b => b.addEventListener('click', () => { DB.nwLv = b.dataset.nwlv; save(); paint(); }));
+      { const e = $('[data-nwed]', box); if (e) e.addEventListener('click', () => nwEdit(a, paint)); }
+      { const o = $('[data-nwopen]', box); if (o) o.addEventListener('click', () => { close(); if (NW) NW.route('news-art-' + a.id); }); }
       const f0 = $('[data-sx="next"].nx', box) || $('.x', box); if (f0) f0.focus({ preventScroll: true });
     }
     document.addEventListener('keydown', key);
@@ -20406,7 +20732,8 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     $$('[data-v3go]').forEach(b => b.addEventListener('click', () => v3Go(x)));
     $$('[data-v3sess]').forEach(b => b.addEventListener('click', () => { const c = CURS.find(k => k.id === b.dataset.v3cur); if (c) setCur(c); sessionPage(+b.dataset.v3sess); }));
   }
-  function home() {
+  function home(o) {
+    if (isT() && !(o && o.stu)) { portal(); return; }
     if (!gradeNow() && !isT()) { gradePick(); return; }   /* 初めて開いたら、まず級をえらぶ */
     stopAll(); setHash(''); document.body.classList.remove('in-lesson'); applyFuri();
     const g0 = gradeNow(), x = v3Next();
@@ -20426,9 +20753,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
           <button class="btn go" type="button" data-go="class">${icon('school', 24)}<span><b>生徒を見る</b><small>${YBT() ? '生徒一覧・授業形態・初期資金・記録' : 'クラスの記録をまとめて見る'}</small></span></button>
           <button class="btn" type="button" data-go="learn">${icon('notebook', 24)}<span><b>授業の進め方</b><small>導入の説明と各回の流れ</small></span></button>
           <button class="btn" type="button" data-go="report">${icon('paper', 24)}<span><b>保護者むけの報告</b><small>授業報告書（A4で印刷）・週のレポート</small></span></button></section>` : ''}
-        ${v3News()}
         ${g0 ? (x ? v3NextCard(x) : `<section class="v3-card"><div class="v3-cb"><h2>${R('よくがんばったね！')}</h2><button class="v3-go" type="button" data-go="learn2">${R('授業{じゅぎょう}をえらぶ')}</button></div></section>`)
           : `<section class="v3-card"><div class="v3-cb"><h2>${R('まずは級{きゅう}をえらぼう')}</h2><button class="v3-go" type="button" data-go="grade">${R('級{きゅう}をえらぶ')}</button></div></section>`}
+        ${v3News()}
         <ul class="v3-apps" aria-label="できること" style="grid-template-columns:repeat(${apps.length},minmax(0,1fr))">${apps.map(a => `<li><button class="v3-app" type="button" data-v3app="${a.id}"><span class="ic" style="--hb:${a.bg}">${icon(a.ic, 34)}</span><span>${R(a.t)}</span></button></li>`).join('')}</ul>
         <footer class="top-foot v3-foot"><img src="${IMG.logo}" alt="MIRADAS" width="560" height="108"><span>${R('実践型{じっせんがた}ファイナンススクール ミラダス')}</span></footer>
       </div>
@@ -20715,7 +21042,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     let h = location.hash.replace('#', '');
     const mm = h.match(/^([a-z]+)\/(.*)$/);
     if (mm && CURS.some(c => c.id === mm[1])) { setCur(CURS.find(c => c.id === mm[1])); h = mm[2]; }
-    else if (h && !['class', 'teacher', 'learn', 'books', 'menu', 'progress', 'home', 'review', 'report', 'cards', 'card-new', 'invest', 'map3d', 'lp'].concat(/^(card|trade)\//.test(h) ? [h] : []).includes(h) && !/^book\//.test(h)) setCur(CURS[0]);
+    else if (h && !['class', 'teacher', 'portal', 'learn', 'books', 'menu', 'progress', 'home', 'review', 'report', 'cards', 'card-new', 'invest', 'map3d', 'lp'].concat(/^(card|trade)\//.test(h) ? [h] : []).includes(h) && !/^book\//.test(h)) setCur(CURS[0]);
     if (h === 'intro') course('intro');
     else if (h === 'course') course('sessions');
     else if (h === 'codes') { if (isT()) codesPage(); else menuPage(); }
@@ -20750,6 +21077,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     else if (h === 'report') { if (isT()) reportPage(); else { home(); enterTeacher(reportPage); } }
     else if (h === 'lreport') { if (isT()) lessonReport(); else { home(); enterTeacher(() => lessonReport()); } }
     else if (h === 'books') shelf();
+    else if (h === 'portal') { if (isT()) portal(); else home(); }
     else if (/^book\/[a-z][a-z0-9]*$/.test(h)) bookView(h.slice(5));
     else home();
   }
