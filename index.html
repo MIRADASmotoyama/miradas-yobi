@@ -5049,6 +5049,12 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .pt-wx{display:flex;flex-wrap:wrap;gap:4px}
 .pt-wx button{min-height:34px;padding:3px 10px;border:1.5px solid #f3c99a;border-radius:999px;background:#fffaf3;font:inherit;font-size:13px;cursor:pointer;color:#5a3a10;text-align:left}
 .pt-opt{display:grid;gap:2px;font-size:13px;font-weight:700;color:#1f7a5a}
+.pt-row{margin:0}
+.pt-rb{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:3px solid #1f7a5a;border-radius:18px;background:#f1f8f4;font:inherit;color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 4px 0 #1f7a5a}
+.pt-rb.ok{background:#e3f4ea}
+.pt-ri{flex:none;width:44px;height:44px;border-radius:50%;background:#1f7a5a;display:grid;place-items:center;font-size:22px}
+.pt-rb .tx{display:grid;flex:1;min-width:0}.pt-rb .tx b{font-size:17px}.pt-rb .tx small{font-size:13px;color:#3d5249}
+.pt-rb .mt{flex:none;font-weight:800;color:#1f7a5a}
 .pt-full{position:fixed;inset:0;z-index:9999;background:#fbfaf6;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,4vw,48px);overflow:auto}
 .pt-fw{max-width:1000px;margin:0 auto;display:grid;gap:14px}.pt-fw p{margin:0;font-size:clamp(22px,3.6vw,40px);line-height:1.8;font-weight:800;color:#14553e}.pt-fw small{color:#5a6480;font-size:14px}
 .pt-fx{align-self:center;min-width:160px;min-height:52px;font-size:18px}
@@ -16890,6 +16896,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         <nav class="s-pick" aria-label="回をえらぶ">${SN().map(k => `<button type="button" data-spk="${k}"${k === n ? ' aria-current="page"' : ''}${sessState(k) === 'done' ? ' class="ok"' : ''}>${k}</button>`).join('')}</nav>
         <div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}`)}</small><h1 class="v3-h1" style="line-height:1.4">${R(s.t)}</h1>${MO ? ybModeChips() : ''}</div>
         ${MO && MO.includes('sl') && !od ? `<div class="yb-slide">${icon('present', 40)}<b>${R('前{まえ}のスクリーンを見{み}てね')}</b><small>${R('今日{きょう}は先生{せんせい}がスライドを映{うつ}すよ。この画面{がめん}では、探究{たんきゅう}とふりかえりを使{つか}うよ。')}</small></div>` : ''}
+        ${pitchRow(n)}
         ${x ? `<button class="v3-go" type="button" data-v3go="1">▶ ${R(lab[0])}${lab[1] ? `<small>${R(lab[1])}</small>` : ''}</button>` : `<p class="v3-lbl" style="margin:0">${R('この回{かい}は、ぜんぶできたよ！')}</p>`}
         <section class="v3-steps" aria-label="この回でやること">
           ${MO ? ybRows(n, J, plv, preMeta, row, kiso, bkL) : row('pre', 1, kiso ? 'じぜん学習{がくしゅう}' : '事前{じぜん}学習{がくしゅう}', 'スライドを見{み}て、問題{もんだい}にこたえる', preMeta, plv ? `data-start="${plv.key}" data-mode="${J.pre === 'go' ? 'resume' : 'fresh'}"` : '', !plv)}
@@ -16912,6 +16919,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     $$('[data-go1]').forEach(b => b.addEventListener('click', () => sessionPage(1)));
     $$('[data-bkp]').forEach(b => b.addEventListener('click', () => bookView(CUR.id, +b.dataset.bkp)));
     $$('[data-wsq]').forEach(b => b.addEventListener('click', () => worksheetPage(+b.dataset.wsq, true)));
+    $$('[data-pitch]').forEach(b => b.addEventListener('click', () => pitchPage(+b.dataset.pitch)));
     $$('[data-start]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.start, r = rec(k);
       if (b.dataset.mode === 'fresh') { r.idx = 0; save(); }
@@ -16925,6 +16933,27 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     scrollTop();
   }
   const session1 = () => sessionPage(1);
+  /* v34：発表シート（その回の授業に発表ワークシートがあるとき、各回のページに枠を出し、単独のページで開く。書いた内容は授業の中と同じ記録） */
+  const pitchOf = n => { const lv = lessonFor(n), sl = lv ? wsItems(lv).find(x => x.ws && x.ws.pitch) : null; return sl ? { lv, sl } : null; };
+  function pitchRow(n) {
+    const pc = pitchOf(n); if (!pc) return '';
+    const r = (DB.levels[pc.lv.key] || {}), st = ((r.pitch || {})[pc.sl.id] || { v: {} }).v, items = pc.sl.ws.pitch.items || [];
+    const got = items.filter(it => String(st[it.f[0].id] || '').trim()).length;
+    return `<section class="pt-row" aria-label="発表シート"><button type="button" class="pt-rb${got === items.length ? ' ok' : ''}" data-pitch="${n}"><span class="pt-ri" aria-hidden="true">🎤</span><span class="tx"><b>${R(`${n}回目{かいめ}の発表{はっぴょう}シート`)}</b><small>${R('選{えら}んで理由{りゆう}を書{か}くと、発表{はっぴょう}原稿{げんこう}ができるよ')}</small></span><span class="mt">${got === items.length ? R('できた') : `${got}／${items.length}`}</span></button></section>`;
+  }
+  function pitchPage(n) {
+    if (!sessOpen(CUR, n)) { sessionPage(n); return; }
+    const pc = pitchOf(n); if (!pc) { sessionPage(n); return; }
+    stopAll(); setHash(HP('pitch' + n)); document.body.classList.remove('in-lesson'); applyFuri();
+    app.innerHTML = `<div class="page wsp" style="--sc:${SCOL[n]}">${tBar()}
+      <div class="topbar"><button class="back up" type="button" id="ptBack">← ${R(`第{だい}${n}回{かい}`)}</button>${logoH()}</div>
+      <div class="v3"><div><small style="font-size:13px;font-weight:700;color:#178581">${R(`第{だい}${n}回{かい}　${(CUR.course.sessions[n - 1] || {}).t || ''}`)}</small><h1 class="v3-h1">${R(`${n}回目{かいめ}の発表{はっぴょう}シート`)}</h1>
+        <p class="v3-lbl" style="margin:4px 0 0">${R(PLAIN(pc.sl.ws.pitch.title || '').replace(/^発表ワークシート：/, ''))}</p></div>
+        <div class="pt" id="ptHost"></div></div></div>`;
+    $('#ptBack').addEventListener('click', () => sessionPage(n));
+    pitchMount($('#ptHost'), pc.sl, pc.lv.key, rec(pc.lv.key), { page: true });
+    ftSet('lesson'); scrollTop();
+  }
 
   /* =======================================================
      下部タブ（授業・探究・新聞・企業・投資）　クラス名は ft-（タブバー）／tq-（探究）
@@ -19364,7 +19393,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     const own = {};
     const paint = () => {
       const nDone = P.items.filter(filled).length, F = facts();
-      host.innerHTML = `<div class="pt-h">${o.lesson ? `<b>${R('タップして選{えら}ぶだけ')}</b>` : `<b>📝 ${R(P.title || '発表{はっぴょう}ワークシート')}</b>`}<small>${nDone}／${P.items.length}</small></div>
+      host.innerHTML = `<div class="pt-h">${o.lesson || o.page ? `<b>${R('選{えら}んで、理由{りゆう}を書{か}こう')}</b>` : `<b>📝 ${R(P.title || '発表{はっぴょう}ワークシート')}</b>`}<small>${nDone}／${P.items.length}</small></div>
         <ol class="pt-l">${P.items.map(it => { const f = it.f[0], cur = v[f.id] || '', custom = cur && !(f.o || []).includes(cur); return `<li class="pt-it${filled(it) ? ' ok' : ''}">
           <div class="pt-ih"><span class="n">${filled(it) ? '✓' : it.no}</span><b>${R(it.t)}</b>${(it.ref || []).length ? `<button type="button" class="pt-sl" data-zs="${ESC(base + it.ref[0])}" aria-label="${PLAIN('スライドを見{み}る')}"><img src="${base + it.ref[0]}" alt="" loading="lazy"><span>${R('スライド')}</span></button>` : ''}</div>
           <div class="pt-ch" role="group">${(f.o || []).map(x => `<button type="button" data-pf="${f.id}" data-pv="${ESC(x)}" aria-pressed="${cur === x}">${R(x)}</button>`).join('')}<button type="button" class="pt-own" data-po="${f.id}" aria-pressed="${!!(custom || own[f.id])}">✏️ ${R('自分{じぶん}で書{か}く')}</button></div>
@@ -20647,6 +20676,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     else if (/^tk[1-8]$/.test(h)) teachPage(+h.slice(2));
     else if (/^ws[1-8]$/.test(h)) worksheetPage(+h.slice(2));
     else if (/^wsq[1-8]$/.test(h)) worksheetPage(+h.slice(3), true);
+    else if (/^pitch[1-8]$/.test(h)) pitchPage(+h.slice(5));
     else if (/^news(-|$)/.test(h) && NW) NW.route(h);
     else if (FT_IDS.includes(h) && h !== 'lesson') ftPage(h);
     else if (h === 'session1') session1();
