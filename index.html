@@ -5077,6 +5077,28 @@ body.in-lesson #yobiSt:not(.warn){display:none!important}
 .wsdr .pt-imgs{grid-template-columns:1fr}
 </style>
 <style id="v31">
+/* v32 自動の書き込み教科書 */
+.bpage .sec.auto{margin-bottom:10px}
+.bpage .sec.auto .bfig{width:84%;margin:4px auto 6px}
+.bpage .sec.auto.small .bfig{width:62%}
+.bpage .sec-talk{display:flex;flex-direction:column;gap:4px}
+.bpage .btl{margin:0;display:grid;grid-template-columns:4.6em 1fr;gap:6px;font-size:13.5px;line-height:1.85}
+.bpage .btl b{font:800 11.5px var(--ui,sans-serif);padding-top:3px;color:#6b7a93}
+.bpage .btl-mira b{color:#1d3a78}.bpage .btl-mio b{color:#d0457a}.bpage .btl-sota b{color:#2b8a5c}
+.bpage .btl-mio span,.bpage .btl-sota span{color:#3a4660}
+
+/* v32 大きな問いのステップ */
+.bqs{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}
+.bqs-h{margin:4px 0 0;font:800 13.5px var(--ui,sans-serif);color:#0f264d}
+.bqs-r,.bqs-c{display:flex;flex-wrap:wrap;gap:6px}
+.bqs-r button,.bqs-c button,.bqs-s button{border:2px solid #c9d3e3;background:#fff;border-radius:999px;padding:5px 14px;font:800 13px var(--ui,sans-serif);color:#1d3a78;cursor:pointer;text-align:left}
+.bqs-c button{border-radius:12px;display:inline-flex;align-items:center;gap:6px}
+.bqs-c button i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eef2f8;font-size:11px}
+.bqs-r button[aria-pressed="true"],.bqs-c button[aria-pressed="true"]{background:#1d3a78;border-color:#1d3a78;color:#fff}
+.bqs-c button[aria-pressed="true"] i{background:#fff;color:#1d3a78}
+.bqs-s{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 12px var(--ui,sans-serif);color:#6b7a93}
+.bqs-s button{padding:3px 10px;font-size:12px;border-style:dashed}
+
 .bpage .sec-b.top{display:flex;flex-direction:column;gap:8px}
 .bpage .sec-b.top .bfig{width:100%;margin:0}
 .bpage .sec-b.top .bfig img{width:100%;height:auto}
@@ -16138,19 +16160,34 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       const talk = (sl.talk || []).filter(l => l && l[1]);
       const nx = lv.slides[lv.slides.indexOf(sl) + 1];
       const nextChecks = nx && (nx.type === 'quiz' || (nx.type === 'write' && nx.ws && nx.ws.look));   /* 次が穴うめ・クイズなら、そこで確かめる */
-      if (plainOk && !nextChecks && talk.length && !(L.r.seen[sl.id] && !(L.r.ask || {})[sl.id])) {
+      const plainIdx = lv.slides.filter(x => !x.type || ['slide', 'info', 'video'].includes(x.type)).indexOf(sl);
+      if (plainOk && !nextChecks && talk.length && !(L.r.seen[sl.id] && !(L.r.ask || {})[sl.id]) && plainIdx % 2 === 1) {
+        /* v32：2枚に1回は「あなたは？」の問い（正解なし）。その人のことを聞く */
+        const h = aqHash(lv.key + sl.id), terms = [];
+        talk.filter(l => l[0] === 'mira').forEach(l => aqTerms(l[1]).forEach(tm => { if (!terms.some(x => x.p === tm.p) && aqKind(tm.p) === 'w' && tm.p.length >= 2 && tm.p.length <= 8) terms.push(tm); }));
+        const P = [
+          terms.length >= 3 ? { q: AQP[0], opts: terms.slice(0, 3).map(t => ({ t: t.m })).concat([{ t: 'とくにない' }]) } : null,
+          { q: AQP[1], opts: ['よくある', 'たまにある', 'まだない', 'わからない'].map(t => ({ t })) },
+          { q: AQP[2], opts: ['家族{かぞく}', '友{とも}だち', '先生{せんせい}', 'まだ話{はな}さない'].map(t => ({ t })) },
+          { q: AQP[3], opts: ['よくわかった', 'だいたいわかった', 'もう一度{いちど}見{み}たい'].map(t => ({ t })) }
+        ].filter(Boolean);
+        const c = P[h % P.length], who = ['mio', 'sota', 'mira'][h % 3];
+        a = { auto: 1, kind: 'guess', who, q: c.q, opts: c.opts, personal: 1 };
+      } else if (plainOk && !nextChecks && talk.length && !(L.r.seen[sl.id] && !(L.r.ask || {})[sl.id])) {
         const txt = x => PLAIN([x.title || '', ...(x.talk || []).map(l => l[1] || '')].join(' ') + ' ' + String(x.v || '').replace(/<[^>]+>/g, ' '));
         const others = lv.slides.filter(x => x !== sl);
         const df = p => others.filter(x => txt(x).includes(p)).length;
         const mine = txt(sl);
         const cands = [];
-        talk.forEach(l => { if (PLAIN(l[1]).length > 80) return; aqTerms(l[1]).forEach(tm => cands.push({ tm, l, d: df(tm.p) })); });
-        cands.sort((x, y) => x.d - y.d || y.tm.p.length - x.tm.p.length);
+        const head = PLAIN((sl.title || '') + ' ' + (sl.alt || ''));
+        talk.forEach(l => { const pl = PLAIN(l[1]); if (pl.length > 70 || /[？?]\s*$/.test(pl) || l[0] !== 'mira') return; aqTerms(l[1]).forEach(tm => cands.push({ tm, l, d: df(tm.p), hd: head.includes(tm.p) ? 0 : 1 })); });
+        if (!cands.length) talk.forEach(l => { if (PLAIN(l[1]).length > 80) return; aqTerms(l[1]).forEach(tm => cands.push({ tm, l, d: df(tm.p), hd: 1 })); });
+        cands.sort((x, y) => x.hd - y.hd || x.d - y.d || y.tm.p.length - x.tm.p.length);
         const pick = cands.find(c => c.d <= Math.max(1, Math.floor(others.length * 0.35)));
         if (pick) {
           const pool = [];
           others.forEach(x => (x.talk || []).forEach(l => aqTerms(l[1]).forEach(tm => { if (!mine.includes(tm.p) && !pool.some(y => y.p === tm.p)) pool.push(tm); })));
-          const same = pool.filter(t => aqKind(t.p) === aqKind(pick.tm.p));
+          const same = pool.filter(t => aqKind(t.p) === aqKind(pick.tm.p) && !PLAIN(pick.l[1]).includes(t.p) && Math.abs(t.p.length - pick.tm.p.length) <= 3);
           const dist = (same.length >= 4 ? same : pool);
           if (dist.length >= 2) {
             const who = pick.l[0] && CAST[pick.l[0]] ? pick.l[0] : 'mira';
@@ -16164,13 +16201,25 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
     } catch (e) { a = null; }
     L.autoQ[sl.id] = a; return a;
   }
+  const AQP = ['このスライドで、いちばん「へえ！」と思{おも}ったのはどれ？', 'この話{はなし}、あなたのくらしで見{み}たり聞{き}いたりしたことある？', 'この話{はなし}を、だれに話{はな}してみたい？', 'ここまで、どれくらいわかった？'];
+  /* v32：ミオとソウタも話す。ミラ博士だけが話すスライドに、2人のひとことをはさむ（録音の声） */
+  const MS_POOL = { mio: ['へえ、知{し}らなかった！', 'なるほど、そういうことなんだ。', 'えっ、そうなの？ もう少{すこ}し聞{き}きたい！', 'わたしのくらしにも、関係{かんけい}ありそう。', 'ここ、大事{だいじ}そうだからメモしておこう。'],
+    sota: ['ふむふむ。つづきが気{き}になる！', 'ぼくの予想{よそう}とちがった！', 'ぼくも自分{じぶん}で考{かんが}えてみよう。', 'たしかに、言{い}われてみればそうだね。', 'これ、友{とも}だちにも教{おし}えたい！'] };
+  function withPals(lv, sl, t) {
+    if (!sl || (sl.type && !['slide', 'info', 'video'].includes(sl.type)) || t.length < 2 || t.some(l => l[0] === 'mio' || l[0] === 'sota')) return t;
+    const h = aqHash(lv.key + sl.id), a = h % 2 ? 'mio' : 'sota', b = a === 'mio' ? 'sota' : 'mio', M = window.MEDIA;
+    const mk = (w, k) => { const x = MS_POOL[w][k % MS_POOL[w].length]; return [w, x, M ? { aud: '_common', aid: M.lid(w, x), noTts: true } : {}]; };
+    const out = t.slice(); out.splice(1, 0, mk(a, h));
+    if (t.length >= 4) out.splice(out.length - 1, 0, mk(b, h >>> 3));
+    return out;
+  }
   function aqOpts(a, k) {
     const d = aqMix(a.dist, a.seed + k * 97).slice(0, 2);
     return aqMix([{ t: a.ans, ok: true }].concat(d.map(t => ({ t }))), a.seed + k * 131);
   }
   const ASKX = (lv, sl) => ASK(lv, sl) || autoAsk(lv, sl);
   function talkWithAsk(lv, sl) {
-    const t = (sl.talk || []).slice(), a = ASKX(lv, sl);
+    const t = withPals(lv, sl, (sl.talk || []).slice()), a = ASKX(lv, sl);
     if (!a || L.review != null) return t;
     const at = a.at == null ? t.length : Math.max(0, Math.min(a.at, t.length));
     t.splice(at, 0, [a.who || 'mira', a.q, a.auto && window.MEDIA ? { ask: a, aud: '_common', aid: window.MEDIA.lid(a.who || 'mira', a.q) } : { ask: a }]);
@@ -16206,7 +16255,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         setTimeout(() => { a._ng = -1; a._lock = false; a.opts = a.auto ? aqOpts(a, a._try) : aqMix(a.opts, aqHash(sl.id) + a._try * 77); if (askOf(L.li) === a) renderAsk(); }, 1600);
         return;
       }
-      L.r.ask[sl.id] = { pick: i, ok, at: new Date().toISOString() }; save();
+      L.r.ask[sl.id] = Object.assign({ pick: i, ok, at: new Date().toISOString() }, a.personal ? { q: PLAIN(a.q), t: PLAIN(o.t) } : {}); save();
       if (ok || a.kind === 'guess') { sfx('ok'); cheer('ok'); if (ok) confetti(b, 18); } else { sfx('ng'); cheer('ng', who); }
       if (a.kind !== 'guess') streakHit(ok, b);
       bumpCoins(b);
@@ -16553,7 +16602,12 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       $('#recIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importRec(f); e.target.value = ''; });
       if (isT()) $('#tMode').addEventListener('click', () => { teacher = !teacher; try { localStorage.setItem(TKEY, teacher ? '1' : '0'); } catch (e) {} toast(teacher ? '講師{こうし}プレビューをONにしました' : '講師{こうし}プレビューをOFFにしました'); const d = $('details.adults'); course('intro'); const d2 = $('details.adults'); if (d2) { d2.open = true; d2.scrollIntoView({ block: 'center' }); } });
       const ta = $('#ansStart');
-      ta.addEventListener('input', () => { DB.answer = DB.answer || {}; DB.answer[ansKey()] = { text: ta.value.slice(0, 300), at: new Date().toISOString() }; save(); $('#ansSaved').innerHTML = R('この端末{たんまつ}に保存{ほぞん}しました'); });
+      const bqSave = () => { DB.answer = DB.answer || {}; const o = DB.answer[ansKey()] || {}; DB.answer[ansKey()] = Object.assign(o, { text: ta.value.slice(0, 300), at: new Date().toISOString() }); save(); $('#ansSaved').innerHTML = R('この端末{たんまつ}に保存{ほぞん}しました'); };
+      ta.addEventListener('input', bqSave);
+      $$('[data-bqk]').forEach(b => b.addEventListener('click', () => { DB.answer = DB.answer || {}; const o = DB.answer[ansKey()] = DB.answer[ansKey()] || { text: '' }; o.know = +b.dataset.bqk; save(); $$('[data-bqk]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ansSaved').innerHTML = R('この端末{たんまつ}に保存{ほぞん}しました'); }));
+      $$('[data-bqc]').forEach(b => b.addEventListener('click', () => { DB.answer = DB.answer || {}; const o = DB.answer[ansKey()] = DB.answer[ansKey()] || { text: '' }; let c = (o.cur || []).slice(); const v = +b.dataset.bqc;
+        c = c.includes(v) ? c.filter(x => x !== v) : c.concat(v).slice(-2); o.cur = c; save(); $$('[data-bqc]').forEach(x => x.setAttribute('aria-pressed', c.includes(+x.dataset.bqc))); $('#ansSaved').innerHTML = R('この端末{たんまつ}に保存{ほぞん}しました'); }));
+      $$('[data-bqs]').forEach(b => b.addEventListener('click', () => { if (ta.value.trim()) return; ta.value = PLAIN(b.dataset.bqs); ta.focus(); bqSave(); }));
     }
     if (tab !== 'map') $$('[data-sess]').forEach(b => b.addEventListener('click', () => sessionPage(+b.dataset.sess)));
     if (tab === 'sessions' || tab === 'prog') bindV3Next(v3Next(CUR));
@@ -16571,13 +16625,24 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       ${ts.map(x => `<a class="tool2" href="${esc0(x.u).replace(/"/g, '&quot;')}" target="_blank" rel="noopener"><span class="t2-ic">${icon(x.ic || 'present', 40)}</span><span class="t2-tx"><b>${R(x.t || 'サイトをひらく')}</b>${x.s ? `<small>${R(x.s)}</small>` : ''}</span><span class="t2-go">${R('ひらく')} ↗</span></a>`).join('')}
     </section>`;
   }
+  /* v32：大きな問いに、何も知らない最初でも答えられるように。①知っている度 ②気になる回（2つまで）を選んでから、③書けたら書く */
+  function bqStepsHTML() {
+    const o = (DB.answer && DB.answer[ansKey()]) || {}, cur = o.cur || [];
+    const st = ['たぶん〜だと思{おも}う。なぜなら〜', 'まだわからないけど、〜を知{し}りたい', '〜が関係{かんけい}していそう'];
+    return `<div class="bqs"><p class="bqs-h">${R('① この問{と}いについて、いまどれくらい知{し}ってる？')}</p>
+      <div class="bqs-r" role="group">${[['ぜんぜん', 0], ['少{すこ}し', 1], ['けっこう', 2]].map(x => `<button type="button" data-bqk="${x[1]}" aria-pressed="${o.know === x[1]}">${R(x[0])}</button>`).join('')}</div>
+      <p class="bqs-h">${R('② いちばん気{き}になる回{かい}は？（2つまで）')}</p>
+      <div class="bqs-c" role="group">${CUR.course.sessions.map(se => `<button type="button" data-bqc="${se.no}" aria-pressed="${cur.includes(se.no)}"><i>${se.no}</i>${R(se.t)}</button>`).join('')}</div>
+      <p class="bqs-s"><span>${R('書{か}き出{だ}しのヒント：')}</span>${st.map(x => `<button type="button" data-bqs="${ESC(x)}">${R(x)}</button>`).join('')}</p></div>`;
+  }
   function introHTML() {
     const m = MapStore.get('start'), has = m && (m.nodes || []).length;
     const ans = (DB.answer && DB.answer[ansKey()] && DB.answer[ansKey()].text) || '';
     return `<section class="bigq2 sheet"><span class="tape t1"></span>
         ${face('mira')}
         <div class="bq-main"><small>${R(`${NS()}回{かい}を通{とお}して` + '考{かんが}える、大{おお}きな問{と}い')}</small><p>${R(CUR.course.bigQ)}</p>
-          <label class="ans" for="ansStart"><span>${R('いまの自分{じぶん}の答{こた}え（わかるところだけでOK）')}</span>
+          ${bqStepsHTML()}
+          <label class="ans" for="ansStart"><span>${R('③ いまの考{かんが}え（書{か}けたらでOK・「たぶん〜」でいいよ）')}</span>
             <textarea id="ansStart" rows="3" maxlength="300" placeholder="${PLAIN(CUR.course.ansPh || 'れい：買{か}い物{もの}をするとお店{みせ}にお金{かね}が入{はい}って、お店{みせ}の人{ひと}の給料{きゅうりょう}になる……？')}">${ans.replace(/</g, '&lt;')}</textarea></label>
           <small class="ans-note" id="ansSaved">${R(`第{だい}${NS()}回{かい}で、` + 'もう一度{いちど}答{こた}えてくらべます')}</small>
         </div>
@@ -16713,7 +16778,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
   }
   /* 教科書のその回のページへ */
   function bookLink(n) {
-    const bk = (window.BOOKS || {})[CUR.id]; if (!bk) return '';
+    const bk = BOOKS()[CUR.id]; if (!bk) return '';
     let pg = 4;
     for (const ch of bk.chapters) { if (ch.no === n) return `<button class="btn bkl" type="button" data-bkp="${pg}">${icon('paper', 22)}<span>${R(`教科書{きょうかしょ}で読{よ}む（${pg}〜${pg + 1 + ch.read.length + (ch.work2 ? 1 : 0)}ページ）`)}</span></button>`; pg += 2 + ch.read.length + (ch.work2 ? 1 : 0); }
     return '';
@@ -20826,10 +20891,44 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
      教科書つきワークシート（本の中身は book-*.js の window.BOOKS）
      1ページ＝A4（794×1123px＝96dpiのA4）。画面では縮めて表示し、そのまま印刷できる。
      ======================================================= */
-  const BOOKS = () => window.BOOKS || {};
+  /* v32：教科書がまだないカリキュラムは、授業（事前学習）のデータから書き込み教科書を組む。
+     1節＝スライド1枚（大きく）＋その下にセリフの文。ワークシートの問いは「書こう」のわく、クイズは「たしかめよう」に */
+  const AUTOB = {};
+  function autoBook(c) {
+    const ns = (c.course && c.course.sessions || []).length; if (!ns) return null;
+    const lvs = []; for (let n = 1; n <= ns; n++) { const lv = withCur(c, () => lessonFor(n)); if (lv && lv.slides && lv.slides.some(s => s.v || (s.talk || []).length)) lvs.push([n, lv]); }
+    if (!lvs.length) return null;
+    const sig = lvs.map(x => x[1].key + ':' + x[1].slides.length).join(',');
+    if (AUTOB[c.id] && AUTOB[c.id].sig === sig) return AUTOB[c.id].bk;
+    const rows = t => Math.max(1, Math.ceil(PLAIN(t).length / 40));
+    const chapters = lvs.map(([n, lv]) => {
+      c.info = c.info || {}; const info = c.info[n] = c.info[n] || {}, se = c.course.sessions[n - 1] || {};
+      if (info.theme == null) info.theme = se.t || ''; if (info.hook == null) info.hook = lv.hook || se.t || ''; if (info.goal == null) info.goal = (lv.guide && lv.guide.aim) || ''; if (!Array.isArray(info.know)) info.know = [];
+      const secs = [], tests = []; let k = 0;
+      lv.slides.forEach(sl => {
+        const plain = !sl.type || ['slide', 'info', 'video'].includes(sl.type);
+        if (plain && (sl.v || (sl.talk || []).length)) {
+          const talk = (sl.talk || []).filter(l => l && l[1] && CAST[l[0]]).map(l => [l[0], l[1]]);
+          secs.push({ n: ++k, h: sl.title || `スライド${k}`, fig: sl.v ? { s: sl.id } : null, top: !!sl.v, t: [], talk, auto: 1 });
+        } else if (sl.type === 'write' && sl.ws && sl.ws.q && !sl.ws.pitch) {
+          const w = sl.ws; secs.push({ wb: { q: w.q, tpl: w.look ? '' : (w.tpl || ''), hint: w.hint || '', n: w.tpl && !w.look ? 0 : 2 } });
+        } else if (sl.type === 'quiz' && sl.q && (sl.opts || []).length && tests.length < (lv.mission || lv.slides.some(x => x.type === 'guess') ? 1 : 2)) tests.push({ q: sl.q, opts: sl.opts, scene: sl.scene });
+      });
+      /* ページ割り：見こみの高さで、1ページに入るだけ入れる */
+      const cost = s => s.wb ? 60 + rows(s.wb.q) * 26 + (s.wb.tpl ? rows(s.wb.tpl) * 38 : 0) + (s.wb.n || 0) * 30 + (s.wb.hint ? 20 : 0)
+        : 48 + (s.fig ? 360 : 0) + s.talk.reduce((a, l) => a + rows(l[1]) * 25 + 8, 0);
+      const pages = []; let pg = [], used = 0;
+      secs.forEach(s => { const cs = cost(s); if (pg.length && used + cs > 895 && !s.wb) { pages.push(pg); pg = []; used = 0; } if (!s.wb && cs > 930) s.small = 1; pg.push(s); used += cs; });
+      if (pg.length) pages.push(pg);
+      return { no: n, read: pages.length ? pages : [[]], work: { tests, sum: info.goal ? `めあて「${info.goal}」について、わかったことを自分{じぶん}のことばでまとめよう。` : '今日{きょう}わかったことを、自分{じぶん}のことばでまとめよう。' } };
+    });
+    const bk = { auto: 1, title: c.course.name.split('｜').pop(), catch: c.course.lead || '', tocLead: '授業{じゅぎょう}のスライドを見{み}ながら読{よ}んで、「書{か}こう」のわくに書{か}きこもう。', chapters, reflT: 'この本{ほん}のふり返{かえ}り', reflA: 'はじめの、わたしの答{こた}え', reflB: '学{まな}んだあとの、わたしの答{こた}え', reflPh: '授業{じゅぎょう}でつくったものや、発表{はっぴょう}の資料{しりょう}を印刷{いんさつ}して、ここにはろう' };
+    AUTOB[c.id] = { sig, bk }; return bk;
+  }
+  const BOOKS = () => { const b = Object.assign({}, window.BOOKS || {}); CURS.forEach(c => { if (!b[c.id]) { const a = autoBook(c); if (a) b[c.id] = a; } }); return b; };
   const withCur = (c, fn) => { const keep = CUR; CUR = c; try { return fn(); } finally { CUR = keep; } };
   const GLN = 22;
-  const glPages = bk => Math.max(1, Math.ceil(bk.chapters.reduce((a, ch) => a + ch.read.flat().reduce((x, sec) => x + (sec.terms ? sec.terms.length : 0), 0), 0) / GLN));
+  const glPages = bk => Math.max(bk.auto ? 0 : 1, Math.ceil(bk.chapters.reduce((a, ch) => a + ch.read.flat().reduce((x, sec) => x + (sec.terms ? sec.terms.length : 0), 0), 0) / GLN));
   const bookCount = bk => 3 + bk.chapters.reduce((a, ch) => a + 2 + ch.read.length + (ch.work2 ? 1 : 0), 0) + glPages(bk) + 2;
   const lines = (n, cls = '') => `<div class="wl ${cls}" style="--n:${n}"></div>`;
   function coverArt(c, bk) {
@@ -20870,7 +20969,7 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
       /* もくじ */
       P('btoc', `<header class="toc-h"><h2>${R('もくじ')}</h2><p>${R(bk.tocLead || '8回{かい}で、お金{かね}の流{なが}れの地図{ちず}を完成{かんせい}させよう。')}</p>${face('mira')}</header>
         <ol class="bk-toc">${bk.chapters.map(ch => { const s = c.course.sessions[ch.no - 1], info = c.info[ch.no], t = (ARTK.TH[c.id] || [])[ch.no], a = t ? (Array.isArray(t.a[0]) ? t.a[0] : [t.a[0]]) : null;
-          return `<li style="--sc:${SCOL[ch.no]}"><button type="button" data-page="${map[ch.no]}"><span class="toc-no">${R(`第{だい}${ch.no}回{かい}`)}</span>${a ? ARTK.scene([[a[0], 60, 60, .5, -6, a[1]]], '0 0 120 120', 'toc-art') : ''}<span class="toc-t"><b>${R(s.t)}</b><small>${R(info.theme)}${info.rq ? `<em>${R('RQ演習{えんしゅう}')}</em>` : ''}${info.final ? `<em>${R('発表{はっぴょう}')}</em>` : ''}</small></span><span class="toc-dots"></span><span class="toc-pg">${map[ch.no]}</span></button></li>`; }).join('')}</ol>
+          return `<li style="--sc:${SCOL[ch.no]}"><button type="button" data-page="${map[ch.no]}"><span class="toc-no">${R(`第{だい}${ch.no}回{かい}`)}</span>${a ? ARTK.scene([[a[0], 60, 60, .5, -6, a[1]]], '0 0 120 120', 'toc-art') : '<span class="toc-art"></span>'}<span class="toc-t"><b>${R(s.t)}</b><small>${R(info.theme)}${info.rq ? `<em>${R('RQ演習{えんしゅう}')}</em>` : ''}${info.final ? `<em>${R('発表{はっぴょう}')}</em>` : ''}</small></span><span class="toc-dots"></span><span class="toc-pg">${map[ch.no]}</span></button></li>`; }).join('')}</ol>
         <ul class="toc-x"><li><button type="button" data-page="3"><b>${R('この本{ほん}の使{つか}い方{かた}')}</b><span class="toc-dots"></span><span class="toc-pg">3</span></button></li><li><button type="button" data-page="${gl}"><b>${R('ことばのさくいん')}</b><span class="toc-dots"></span><span class="toc-pg">${gl}</span></button></li><li><button type="button" data-page="${rf}"><b>${R(bk.reflT || '8回{かい}のふり返{かえ}り')}</b><span class="toc-dots"></span><span class="toc-pg">${rf}</span></button></li></ul>`, { foot: 'もくじ' });
       /* この本の使い方 */
       P('bhow', howtoHTML(c, bk), { foot: 'この本{ほん}の使{つか}い方{かた}' });
@@ -20922,6 +21021,9 @@ window.MEET_YUTAI_CAT = [['all', 'すべて'], ['food', ' 食{た}べ物{もの}
         ${w.opts ? `<ul class="wb-o">${w.opts.map(o => `<li>${R(o)}</li>`).join('')}</ul>` : ''}${w.tpl ? `<p class="wb-t">${bl(w.tpl)}</p>` : ''}${w.n ? lines(w.n) : ''}
         ${w.hint ? `<small class="wb-h">${R('ヒント：' + w.hint)}</small>` : ''}${w.a ? `<p class="ans">${R('こたえ：' + w.a)}</p>` : ''}</div>`; }
     const terms = sec.terms ? `<aside class="terms"><b>${R('ことば')}</b><dl>${sec.terms.map(t => `<div><dt>${R(t[0])}</dt><dd>${R(t[1])}</dd></div>`).join('')}</dl></aside>` : '';
+    if (sec.auto) return `<article class="sec auto${sec.small ? ' small' : ''}"><h3><span class="sn">${sec.n}</span><span>${R(sec.h)}</span></h3>
+      ${sec.fig ? figHTML(sec.fig, lv, figNo, chNo, false) : ''}
+      <div class="sec-talk">${sec.talk.map(l => `<p class="btl btl-${l[0]}"><b>${R(CAST[l[0]].name)}</b><span>${R(l[1])}</span></p>`).join('')}</div></article>`;
     return `<article class="sec${sec.side ? ' side' : ''}${sec.wide ? ' wide' : ''}">
       <h3><span class="sn">${sec.n}</span><span>${R(sec.h)}</span></h3>
       ${sec.top && sec.fig ? `<div class="sec-b top">${figHTML(sec.fig, lv, figNo, chNo, false)}<div class="sec-t">${sec.t.map(p => `<p>${R(p)}</p>`).join('')}</div></div>` : `<div class="sec-b"><div class="sec-t">${sec.t.map(p => `<p>${R(p)}</p>`).join('')}${sec.side ? terms : ''}</div>${sec.fig ? figHTML(sec.fig, lv, figNo, chNo, sec.side) : ''}</div>`}
