@@ -182,6 +182,9 @@
     async update(id, patch) { const { error } = await sb.rpc('teacher_update_student', { p_student: id, p_patch: patch }); if (error) throw error; },
     async resetPin(id, pin) { const { error } = await sb.rpc('teacher_reset_pin', { p_student: id, p_pin: pin }); if (error) throw error; },
     async code() { const { data } = await sb.rpc('teacher_school_code'); return data || ''; },
+    async saveReport(key, name, d, data) { const { data: id, error } = await sb.rpc('teacher_save_report', { p_key: key, p_name: name, p_date: d, p_data: data }); if (error) throw error; return id; },
+    async listReports(key) { const { data, error } = await sb.rpc('teacher_list_reports', { p_key: key || null }); if (error) throw error; return data || []; },
+    async deleteReport(id) { const { error } = await sb.rpc('teacher_delete_report', { p_id: id }); if (error) throw error; },
     async logout() { await sb.auth.signOut(); T.cache = null; }
   };
   function teacherLogin() {
