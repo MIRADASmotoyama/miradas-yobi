@@ -3,7 +3,8 @@
   "cur-kodomonisa.json",
   "cur-mirai.json",
   "cur-biz.json",
-  "cur-shinbun.json"
+  "cur-shinbun.json",
+  "cur-sushi2.json"
  ],
  "packs": [
   "kodomonisa-s1.json",
@@ -24,7 +25,8 @@
   "stock.json",
   "asset.json",
   "mirai.json",
-  "biz.json"
+  "biz.json",
+  "sushi2.json"
  ],
  "audio": [
   "s2",
